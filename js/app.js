@@ -18,6 +18,7 @@ import {
   patchMissionRowInPlace,
   renderHeader,
   renderMainContent,
+  renderMapSheet,
   renderMissionPicker,
   renderSearchResults,
   renderSettingsDialog,
@@ -80,9 +81,19 @@ function openDialogAnimated(dialog) {
 
 function closeDialogAnimated(dialog) {
   if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+  const clearMapIfNeeded = () => {
+    if (dialog.id === 'map-dialog') {
+      const iframe = document.getElementById('map-iframe');
+      if (iframe) {
+        iframe.onload = null;
+        iframe.src = 'about:blank';
+      }
+    }
+  };
   if (REDUCED_MOTION()) {
     dialog.close();
     dialog.removeAttribute('open');
+    clearMapIfNeeded();
     return;
   }
   dialog.classList.add('is-closing');
@@ -90,6 +101,7 @@ function closeDialogAnimated(dialog) {
     dialog.classList.remove('is-closing');
     if (dialog.open) dialog.close();
     dialog.removeAttribute('open');
+    clearMapIfNeeded();
   };
   setTimeout(finish, 200);
 }
@@ -301,6 +313,7 @@ function bindEvents() {
   wireDialogLightDismiss('search-dialog');
   wireDialogLightDismiss('settings-dialog');
   wireDialogLightDismiss('confirm-dialog');
+  wireDialogLightDismiss('map-dialog');
   wireHoldToConfirmReset();
 
   // Mission Picker: filter, mark done, bulk mark before current, or select current mission
@@ -487,6 +500,17 @@ function bindEvents() {
     if (lootFilterBtn) {
       userState.lootFilter = lootFilterBtn.dataset.lootFilter;
       persistAndRender({ preserveScroll: true, transition: 'fade' });
+      return;
+    }
+
+    const openMapBtn = e.target.closest('[data-open-map]');
+    if (openMapBtn) {
+      const itemId = openMapBtn.dataset.openMap;
+      const item = chapter.items.find((i) => i.id === itemId);
+      if (item) {
+        renderMapSheet(item, db, lang);
+        openDialogAnimated(document.getElementById('map-dialog'));
+      }
       return;
     }
 

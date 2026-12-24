@@ -1,6 +1,7 @@
 import { normalizeLang, t } from './i18n.js';
 import {
   SAVINGS_CAP,
+  buildMapEmbedUrl,
   escapeHtml,
   evaluateSavings,
   filterMissions,
@@ -63,29 +64,24 @@ const SHORT_MAP_LABELS = {
   ign: 'IGN'
 };
 
-function renderMapLinksHtml(item, mapProviders, lang) {
+function renderMapActionHtml(item, lang) {
   const customUrl = sanitizeExternalUrl(item.mapUrl);
   if (!item.hasMapLinks && !customUrl) return '';
 
-  const links = [];
+  const parts = [];
+  if (item.hasMapLinks) {
+    const hasExactPin = Boolean(item.mapgenieId && /^\d+$/.test(String(item.mapgenieId)));
+    const label = hasExactPin ? t(lang, 'openMapPinBtn') : t(lang, 'openMapGeneralBtn');
+    parts.push(
+      `<button type="button" class="map-open-btn ${hasExactPin ? 'map-open-btn--exact' : ''}" data-open-map="${escapeHtml(item.id)}">${ICONS.pin}<span>${escapeHtml(label)}</span></button>`
+    );
+  }
   if (customUrl) {
-    links.push(
+    parts.push(
       `<a class="map-link" href="${escapeHtml(customUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t(lang, 'mapLinkCustom'))}</a>`
     );
   }
-  if (item.hasMapLinks && mapProviders) {
-    for (const key of ['gtabase', 'mapgenie', 'ign']) {
-      const provider = mapProviders[key];
-      const safeHref = sanitizeExternalUrl(provider?.url);
-      if (safeHref) {
-        const label = SHORT_MAP_LABELS[key] || provider.label;
-        links.push(
-          `<a class="map-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`
-        );
-      }
-    }
-  }
-  return links.length > 0 ? `<div class="map-links">${links.join('')}</div>` : '';
+  return parts.length > 0 ? `<div class="map-links">${parts.join('')}</div>` : '';
 }
 
 function renderItemCard(item, options) {
@@ -111,7 +107,7 @@ function renderItemCard(item, options) {
     `
     : '';
 
-  const mapLinksHtml = renderMapLinksHtml(item, mapProviders, lang);
+  const mapLinksHtml = renderMapActionHtml(item, lang);
   const doneBtnHtml = showCheckbox
     ? `
       <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
@@ -1081,6 +1077,73 @@ export function updateSavingsReadoutLive(rawAmount, lang = 'ms') {
     feedback.textContent = t(safeLang, 'savingsRemaining', {
       left: (SAVINGS_CAP - evalResult.amount).toLocaleString('en-US')
     });
+  }
+}
+
+export function renderMapSheet(item, db, lang = 'ms') {
+  const safeLang = normalizeLang(lang);
+  const titleEl = document.getElementById('map-dialog-title');
+  const badgeEl = document.getElementById('map-sheet-badge');
+  const hintEl = document.getElementById('map-sheet-hint');
+  const loadingEl = document.getElementById('map-loading');
+  const loadingText = document.getElementById('map-loading-text');
+  const offlineEl = document.getElementById('map-offline');
+  const offlineTitle = document.getElementById('map-offline-title');
+  const offlineBody = document.getElementById('map-offline-body');
+  const iframe = document.getElementById('map-iframe');
+  const extEl = document.getElementById('map-sheet-external');
+  const tipEl = document.getElementById('map-consent-tip');
+
+  const hasExactPin = Boolean(item?.mapgenieId && /^\d+$/.test(String(item.mapgenieId)));
+  const embedUrl = buildMapEmbedUrl(item, db.mapProviders);
+  const directMapGenieUrl = hasExactPin
+    ? `https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=${encodeURIComponent(String(item.mapgenieId))}`
+    : sanitizeExternalUrl(db.mapProviders?.mapgenie?.url) || 'https://mapgenie.io/grand-theft-auto-6';
+
+  titleEl.textContent = item?.title || t(safeLang, 'mapRegionBadge');
+  badgeEl.textContent = hasExactPin ? t(safeLang, 'mapExactBadge') : t(safeLang, 'mapRegionBadge');
+  badgeEl.className = `badge ${hasExactPin ? 'badge--verified' : 'badge--custom'}`;
+
+  if (item?.mapHint) {
+    hintEl.hidden = false;
+    hintEl.textContent = item.mapHint;
+  } else {
+    hintEl.hidden = true;
+    hintEl.textContent = '';
+  }
+
+  loadingText.textContent = t(safeLang, 'mapLoadingText');
+  offlineTitle.textContent = t(safeLang, 'mapOfflineTitle');
+  offlineBody.textContent = t(safeLang, 'mapOfflineBody');
+  tipEl.textContent = t(safeLang, 'mapConsentTip');
+
+  const extLinks = [
+    `<a class="map-link" href="${escapeHtml(directMapGenieUrl)}" target="_blank" rel="noopener noreferrer">MapGenie ↗</a>`
+  ];
+  for (const key of ['gtabase', 'ign']) {
+    const provider = db.mapProviders?.[key];
+    const safeHref = sanitizeExternalUrl(provider?.url);
+    if (safeHref) {
+      const label = SHORT_MAP_LABELS[key] || provider.label;
+      extLinks.push(
+        `<a class="map-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`
+      );
+    }
+  }
+  extEl.innerHTML = `<span>${escapeHtml(t(safeLang, 'mapExternalLabel'))}</span>${extLinks.join('')}`;
+
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if (isOffline) {
+    offlineEl.hidden = false;
+    loadingEl.classList.add('is-hidden');
+    iframe.src = 'about:blank';
+  } else {
+    offlineEl.hidden = true;
+    loadingEl.classList.remove('is-hidden');
+    iframe.onload = () => {
+      loadingEl.classList.add('is-hidden');
+    };
+    iframe.src = embedUrl;
   }
 }
 

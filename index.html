@@ -187,6 +187,44 @@
     </div>
   </dialog>
 
+  <!-- In-App MapGenie Dark Viewer Sheet -->
+  <dialog id="map-dialog" class="sheet-dialog sheet-dialog--map" aria-modal="true" aria-labelledby="map-dialog-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div class="map-sheet-title-wrap">
+        <h2 id="map-dialog-title">Peta Leonida</h2>
+        <span id="map-sheet-badge" class="badge badge--custom">Auto-Pinpoint</span>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="map-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <p id="map-sheet-hint" class="map-sheet-hint"></p>
+    <div class="map-stage">
+      <div id="map-loading" class="map-loading">
+        <span class="map-spinner" aria-hidden="true"></span>
+        <span id="map-loading-text">Memuatkan peta Leonida (Mod Gelap)…</span>
+      </div>
+      <div id="map-offline" class="map-offline" hidden>
+        <strong id="map-offline-title">Mod Offline — Peta Memerlukan Internet</strong>
+        <p id="map-offline-body">Sambung ke internet untuk buka peta interaktif MapGenie, atau ikut petunjuk mercu tanda di atas.</p>
+      </div>
+      <iframe
+        id="map-iframe"
+        class="map-iframe"
+        title="GTA 6 Leonida Interactive Map"
+        referrerpolicy="no-referrer"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="map-sheet-footer">
+      <div id="map-sheet-external" class="map-sheet-external"></div>
+      <p id="map-consent-tip" class="map-consent-tip"></p>
+    </div>
+  </dialog>
+
   <!-- Toast Notification Region -->
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 

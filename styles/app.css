@@ -944,6 +944,152 @@ select {
   transform: scale(0.95);
 }
 
+.map-open-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.map-open-btn:active {
+  transform: scale(0.95);
+}
+
+.map-open-btn--exact {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #67E8F9;
+}
+
+/* Full-Height In-App Map Sheet */
+.sheet-dialog--map {
+  height: 90dvh;
+  max-height: 92dvh;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.map-sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.map-sheet-title-wrap h2 {
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.map-sheet-hint {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.map-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: var(--bg-base);
+}
+
+.map-loading,
+.map-offline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  font-size: 13px;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.map-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-offline[hidden] {
+  display: none;
+}
+
+.map-offline strong {
+  color: var(--text-primary);
+  font-size: 14.5px;
+}
+
+.map-offline p {
+  margin: 0;
+  max-width: 300px;
+}
+
+.map-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(34, 211, 238, 0.2);
+  border-top-color: var(--accent-cyan);
+  animation: map-spin 700ms linear infinite;
+}
+
+@keyframes map-spin {
+  to { transform: rotate(360deg); }
+}
+
+.map-sheet-footer {
+  flex-shrink: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.map-sheet-external {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.map-consent-tip {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 /* Spoiler Shield Card + Unmask Animation */
 .spoiler-card {
   background:
@@ -1934,8 +2080,9 @@ select {
   }
 
   .lang-btn:hover,
-  .copy-btn:hover {
-    background-color: rgba(34, 211, 238, 0.2);
+  .copy-btn:hover,
+  .map-open-btn:hover {
+    background-color: rgba(34, 211, 238, 0.24);
   }
 
   .btn-primary:hover {

@@ -298,6 +298,18 @@ export function sanitizeExternalUrl(rawUrl) {
   }
 }
 
+export function buildMapEmbedUrl(item, mapProviders) {
+  const base =
+    sanitizeExternalUrl(mapProviders?.mapgenie?.embedUrl) ||
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida';
+  const rawId = item?.mapgenieId ? String(item.mapgenieId).trim() : '';
+  const safeId = /^\d+$/.test(rawId) ? rawId : null;
+  if (safeId) {
+    return `${base}?embed=dark&locationIds=${safeId}`;
+  }
+  return `${base}?embed=dark`;
+}
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')

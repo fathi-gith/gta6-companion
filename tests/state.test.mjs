@@ -18,6 +18,7 @@ import {
   evaluateSavings,
   searchItems,
   sanitizeExternalUrl,
+  buildMapEmbedUrl,
   escapeHtml
 } from '../js/state.js';
 
@@ -274,4 +275,30 @@ test('BM/EN localization translates all items, carry-over rows, savings warnings
   const parsed = parseBackupJson(exportBackupJson(enState));
   assert.equal(parsed.ok, true);
   assert.equal(parsed.state.lang, 'en');
+});
+
+test('buildMapEmbedUrl builds exact dark auto-pinpoint URLs and rejects invalid IDs', () => {
+  const nipper = ch1.items.find((i) => i.id === 'assassin_nipper');
+  assert.equal(
+    buildMapEmbedUrl(nipper, db.mapProviders),
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark&locationIds=1099321'
+  );
+
+  const apollo = ch1.items.find((i) => i.id === 'apollo_aggregates');
+  assert.equal(
+    buildMapEmbedUrl(apollo, db.mapProviders),
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark&locationIds=1098206'
+  );
+
+  const shirley = ch1.items.find((i) => i.id === 'shirley_rum');
+  assert.equal(
+    buildMapEmbedUrl(shirley, db.mapProviders),
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark'
+  );
+
+  // Rejects non-numeric/XSS IDs gracefully
+  assert.equal(
+    buildMapEmbedUrl({ mapgenieId: '123&evil=1' }, db.mapProviders),
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark'
+  );
 });

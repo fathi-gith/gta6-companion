@@ -21,6 +21,7 @@
     "mapgenie": {
       "label": "MapGenie",
       "url": "https://mapgenie.io/grand-theft-auto-6",
+      "embedUrl": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
       "note": "Penapis terperinci (had marker percuma)"
     },
     "ign": {
@@ -166,7 +167,8 @@
           "details": "Jika pergi jalan kaki, dia tidak mahu balik bersama. Ada laporan komuniti panggilan ini hanya keluar apabila tahap hubungan mencecah Crazy in Love (3/4 hati).",
           "confidence": "speculation",
           "confidenceLabel": "Syarat Hubungan Dilaporkan",
-          "mapHint": "Key Lento Community Center",
+          "mapHint": "Key Lento Community Center (pin di atas bangunan Community Center)",
+          "mapgenieId": "1089735",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -184,7 +186,8 @@
           "details": "Bayaran Donnie jauh lebih tinggi berbanding Brian, dan tempat drop-off Donnie akan ditutup terus selepas misi Swamped.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "4 zon sekitar Leonida Keys → Drop-off Donnie",
+          "mapHint": "4 zon sekitar Leonida Keys → Drop-off di Treler Donnie",
+          "mapgenieId": "1090295",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -203,6 +206,7 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "mapHint": "The Rusty Anchor, Key Lento",
+          "mapgenieId": "1089607",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -221,6 +225,9 @@
           "details": "Varian Kuning (kekal selamanya untuk Jason & Lucia). Hilang selamanya jika terlepas dalam misi Don Gone.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
+          "mapHint": "Treler Donnie — bonet kereta merah Donnie (semasa #18 Don Gone)",
+          "mapgenieId": "1146349",
+          "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
         },
@@ -237,6 +244,9 @@
           "details": "Tip penting (ConquestCapped): Selepas ambil, WAJIB singgah di almari (wardrobe) supaya ia kekal didaftarkan dalam koleksi pakaian.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
+          "mapHint": "Bilik air dalam treler Donnie (semasa #18 Don Gone)",
+          "mapgenieId": "1146347",
+          "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
         },
@@ -305,6 +315,7 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "mapHint": "Permit Keys (pulau panjang sempit timur Southwind / dekat Mile Zero Air Station — hujung selatan)",
+          "mapgenieId": "1099321",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -321,6 +332,7 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "mapHint": "Pulau kecil utara Permit Keys, timur Mile Zero Air Station",
+          "mapgenieId": "1099355",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -336,7 +348,8 @@
           "details": "Biasanya spawn waktu malam (ada lokasi ganti di Key Lento atau Watson Bay jika kosong). Di dalamnya ada 6 senjata (rocket launcher, MG, AR, 2 revolver) serta peti besi bilik tidur.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "Rumah bertiang 59m selatan The Rusty Anchor, Key Lento (waktu malam)",
+          "mapHint": "Rumah bertiang 59m selatan The Rusty Anchor, Key Lento (pin di The Rusty Anchor — gerak 59m ke selatan waktu malam)",
+          "mapgenieId": "1089607",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -352,7 +365,8 @@
           "details": "Senjata dibeli di kedai (Biru) dan varian unik kekal dibawa ke Chapter 2 — bagus untuk habiskan lebihan duit atas $5,000.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "Chuck's Tackle & Shot, Key Lento",
+          "mapHint": "Chuck's Tackle & Shot, Key Lento (pin Mahi Nipper .38)",
+          "mapgenieId": "1099297",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -367,7 +381,8 @@
           "details": "Ambil kokain, beg marked bills, senjata percuma & kad koleksi Leroy Rook (Silver) dalam peti besi kabinet (jual di pawn shop ~$6,000). Guna van kerja putih Apollo di luar (muat 10 beg berbanding 4 pada pikap). PATCH 1.003.000 (30 Nov 2026): Barang di sini TIDAK respawn lagi — sapu bersih pada lawatan pertama!",
           "confidence": "patch",
           "confidenceLabel": "Nota Patch 1.003.000",
-          "mapHint": "Timur Hamlet tepi lebuh raya — bangunan merah sebelah 3 kolam segi empat",
+          "mapHint": "Timur Hamlet tepi lebuh raya — gudang merah Apollo Aggregates (pin tepat di peti besi Leroy Rook)",
+          "mapgenieId": "1098206",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -384,7 +399,8 @@
           "copyCodeLabel": "Kata Laluan Komputer",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "Gullet Marsh (utara Key Lento — guna bot)",
+          "mapHint": "Gullet Marsh / Pelican Valley — pos penyelidikan terbiar (guna bot)",
+          "mapgenieId": "1099360",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false

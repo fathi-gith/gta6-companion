@@ -110,14 +110,16 @@
           "windowLabel": "During #18 Don Gone (auto-starts after Swamped)",
           "summary": "Open the trunk of Donnie's red car BEFORE destroying or abandoning it to grab this unique 6-shot revolver.",
           "details": "Yellow unique variant (permanently kept for both Jason & Lucia). Completely missable if skipped during Don Gone.",
-          "confidenceLabel": "Verified"
+          "confidenceLabel": "Verified",
+          "mapHint": "Donnie's Trailer — trunk of Donnie's red car (during #18 Don Gone)"
         },
         "donnie_aviators": {
           "title": "Donnie's Aviator Sunglasses",
           "windowLabel": "During #18 Don Gone",
           "summary": "Step into the bathroom inside Donnie's trailer and pick up the Aviator sunglasses off the shelf for Jason.",
           "details": "Important tip (ConquestCapped): Visit a wardrobe right after picking them up so they permanently register in your outfit collection.",
-          "confidenceLabel": "Verified"
+          "confidenceLabel": "Verified",
+          "mapHint": "Inside Donnie's trailer bathroom (during #18 Don Gone)"
         },
         "shirley_rum": {
           "title": "Get Shirley's Rum (+ ~$1,300 Stash)",
@@ -165,7 +167,7 @@
           "summary": "Stilt house 59m south of The Rusty Anchor in Key Lento — climb the stairs, break in, and grab the gun bag on the kitchen table.",
           "details": "Usually spawns at night (has alternate spawn spots in Key Lento or Watson Bay if empty). Inside are 6 weapons (rocket launcher, MG, AR, 2 revolvers) plus a bedroom safe.",
           "confidenceLabel": "Verified",
-          "mapHint": "Stilt house 59m south of The Rusty Anchor, Key Lento (nighttime)"
+          "mapHint": "Stilt house 59m south of The Rusty Anchor, Key Lento (pin at The Rusty Anchor — head 59m south at night)"
         },
         "mahi_nipper": {
           "title": "Mahi Nipper .38 (Store / Ultimate Variant)",
@@ -181,7 +183,7 @@
           "summary": "Red building (enterable dark-blue door) east of Hamlet by the highway, beside 3 rectangular ponds and an open teddy-bear van.",
           "details": "Grab cocaine, marked bills bags, free guns & the Leroy Rook (Silver) trading card in the cabinet safe (~$6,000 at pawn shop). Use the white Apollo work van outside (holds 10 bags vs 4 in a pickup). PATCH 1.003.000 (30 Nov 2026): Loot here NO LONGER respawns — sweep everything on your first visit!",
           "confidenceLabel": "Patch 1.003.000 Note",
-          "mapHint": "East of Hamlet by the highway — red warehouse beside 3 rectangular ponds"
+          "mapHint": "East of Hamlet by the highway — red Apollo Aggregates warehouse (pin directly on Leroy Rook safe)"
         },
         "pelican_valley": {
           "title": "Pelican Valley Outpost (Gullet Marsh Mystery)",
