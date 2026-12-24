@@ -1,0 +1,60 @@
+:root {
+  /* Leonida Vice Dark Surfaces */
+  --bg-base: #0B0D14;
+  --bg-surface: #131724;
+  --bg-elevated: #1B2133;
+  --bg-card-checked: #0F131E;
+  --bg-glass: rgba(11, 13, 20, 0.88);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --text-primary: #F3F5F9;
+  --text-secondary: #A6B0C6;
+  --text-muted: #727D96;
+
+  /* Vice Accents (restrained, high-contrast) */
+  --accent-coral: #FF4D8D;
+  --accent-coral-soft: rgba(255, 77, 141, 0.14);
+  --accent-coral-border: rgba(255, 77, 141, 0.38);
+
+  --accent-cyan: #22D3EE;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.12);
+  --accent-cyan-border: rgba(34, 211, 238, 0.34);
+
+  --accent-gold: #F5B841;
+  --accent-gold-soft: rgba(245, 184, 65, 0.14);
+  --accent-gold-border: rgba(245, 184, 65, 0.38);
+
+  --accent-emerald: #34D399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.14);
+  --accent-emerald-border: rgba(52, 211, 153, 0.36);
+
+  --accent-amber: #F59E0B;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-amber-border: rgba(245, 158, 11, 0.38);
+
+  --accent-blue: #60A5FA;
+  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+
+  /* Layout */
+  --max-width: 640px;
+  --nav-height: 66px;
+}

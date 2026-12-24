@@ -1,0 +1,308 @@
+import { normalizeLang, t } from './i18n.js';
+
+export const SAVINGS_CAP = 5000;
+
+export function createDefaultUserState(defaultMissionOrder = 16) {
+  return {
+    schemaVersion: 1,
+    lang: 'ms',
+    activeChapterId: 'ch1',
+    currentMissionOrder: defaultMissionOrder,
+    activeTab: 'timeline',
+    lootFilter: 'all',
+    missionFilter: 'all',
+    hideCompleted: false,
+    completedIds: [],
+    completedMissions: [],
+    revealedSpoilers: [],
+    savingsAmount: 0,
+    customItems: []
+  };
+}
+
+export function toggleMissionDone(completedMissions = [], missionOrder) {
+  const order = Number(missionOrder);
+  if (!Number.isInteger(order) || order < 1 || order > 22) {
+    return Array.isArray(completedMissions) ? [...completedMissions] : [];
+  }
+  const set = new Set(completedMissions || []);
+  if (set.has(order)) {
+    set.delete(order);
+  } else {
+    set.add(order);
+  }
+  return Array.from(set).sort((a, b) => a - b);
+}
+
+export function markMissionsBeforeDone(completedMissions = [], currentMissionOrder) {
+  const current = Number(currentMissionOrder) || 1;
+  const set = new Set(completedMissions || []);
+  for (let i = 1; i < current; i++) {
+    set.add(i);
+  }
+  return Array.from(set).sort((a, b) => a - b);
+}
+
+export function filterMissions(missions = [], completedMissions = [], filter = 'all') {
+  const doneSet = new Set(completedMissions || []);
+  if (filter === 'todo') {
+    return missions.filter((m) => !doneSet.has(m.order));
+  }
+  if (filter === 'done') {
+    return missions.filter((m) => doneSet.has(m.order));
+  }
+  return missions;
+}
+
+export function isSpoilerLocked(item, currentMissionOrder, revealedSpoilers = []) {
+  if (!item || !item.spoilerSensitive) return false;
+  const unlockAt = Number(item.availableFrom) || 999;
+  if (currentMissionOrder >= unlockAt) return false;
+  return !revealedSpoilers.includes(item.id);
+}
+
+export function classifyTimelineItem(item, currentMissionOrder, revealedSpoilers = []) {
+  const cutoffType = item.cutoffType || 'before';
+  const cutoffMission = Number(item.cutoffMission) || 999;
+  const availableFrom = Number(item.availableFrom) || 1;
+
+  if (cutoffType === 'during' && currentMissionOrder > cutoffMission) {
+    return 'dah_lepas';
+  }
+  if (cutoffType === 'before' && currentMissionOrder >= cutoffMission) {
+    return 'dah_lepas';
+  }
+
+  if (item.spoilerSensitive && currentMissionOrder < availableFrom) {
+    return 'spoiler_shield';
+  }
+
+  if (cutoffType === 'during' && currentMissionOrder === cutoffMission) {
+    return 'buat_sekarang';
+  }
+
+  return 'sebelum_lockout';
+}
+
+export function getTimelineBuckets(chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const current = Number(userState.currentMissionOrder) || chapter.defaultMissionOrder || 16;
+  const revealed = Array.isArray(userState.revealedSpoilers) ? userState.revealedSpoilers : [];
+  const missionsByOrder = new Map((chapter.missions || []).map((m) => [m.order, m]));
+
+  const officialTimeline = (chapter.items || []).filter((i) => i.tabs.includes('timeline'));
+  const customTimeline = (userState.customItems || [])
+    .filter((c) => c.targetTab === 'timeline')
+    .map((c) => ({
+      ...c,
+      tabs: ['timeline'],
+      category: 'custom',
+      availableFrom: 1,
+      cutoffType: 'before',
+      cutoffMission: Number(c.cutoffMission) || 20,
+      windowLabel: c.cutoffMission
+        ? `${t(lang, 'customBadge')} · ${t(lang, 'beforePrefix')} #${c.cutoffMission}`
+        : t(lang, 'customBadge'),
+      confidence: 'verified',
+      confidenceLabel: t(lang, 'customBadge'),
+      trackable: false,
+      spoilerSensitive: false,
+      isCustom: true
+    }));
+
+  const buatSekarang = [];
+  const lockoutMap = new Map();
+  const spoilerShield = [];
+  const dahLepas = [];
+
+  for (const item of [...officialTimeline, ...customTimeline]) {
+    const bucket = classifyTimelineItem(item, current, revealed);
+    if (bucket === 'buat_sekarang') {
+      buatSekarang.push(item);
+    } else if (bucket === 'spoiler_shield') {
+      spoilerShield.push({
+        ...item,
+        isRevealed: revealed.includes(item.id)
+      });
+    } else if (bucket === 'dah_lepas') {
+      dahLepas.push(item);
+    } else {
+      const cutoff = Number(item.cutoffMission) || 999;
+      const mission = missionsByOrder.get(cutoff);
+      const groupKey = `${item.cutoffType === 'during' ? 'during' : 'before'}_${cutoff}`;
+      if (!lockoutMap.has(groupKey)) {
+        const prefix = item.cutoffType === 'during' ? t(lang, 'duringPrefix') : t(lang, 'beforePrefix');
+        const title = mission ? `${prefix} #${mission.order} ${mission.title}` : t(lang, 'beforeChapterEnd');
+        const remaining = mission ? Math.max(0, mission.order - current) : 99;
+        lockoutMap.set(groupKey, {
+          key: groupKey,
+          cutoffMission: cutoff,
+          cutoffType: item.cutoffType || 'before',
+          title,
+          remaining,
+          urgent: remaining <= 1,
+          items: []
+        });
+      }
+      lockoutMap.get(groupKey).items.push(item);
+    }
+  }
+
+  const lockoutGroups = Array.from(lockoutMap.values()).sort((a, b) => a.cutoffMission - b.cutoffMission);
+
+  return {
+    buatSekarang,
+    lockoutGroups,
+    spoilerShield,
+    dahLepas
+  };
+}
+
+export function getLockoutSummary(chapter, currentMissionOrder) {
+  const current = Number(currentMissionOrder) || 1;
+  return (chapter.missions || [])
+    .filter((m) => (m.lockout === 'major' || m.lockout === 'point_of_no_return') && m.order > current)
+    .map((m) => ({
+      missionOrder: m.order,
+      title: m.title,
+      remaining: m.order - current,
+      severity: m.lockout
+    }));
+}
+
+export function getChapterProgress(chapter, userState) {
+  const current = Number(userState.currentMissionOrder) || chapter.defaultMissionOrder || 16;
+  const completedSet = new Set(userState.completedIds || []);
+  const revealed = userState.revealedSpoilers || [];
+
+  let total = 0;
+  let completed = 0;
+
+  for (const item of chapter.items || []) {
+    if (!item.trackable) continue;
+
+    // Exclude locked future spoilers until revealed or reached
+    if (isSpoilerLocked(item, current, revealed)) continue;
+
+    // Exclude already-passed timeline/prep items unless user already checked them
+    const hasCutoff = typeof item.cutoffMission === 'number';
+    if (hasCutoff) {
+      const bucket = classifyTimelineItem(item, current, revealed);
+      if (bucket === 'dah_lepas' && !completedSet.has(item.id)) {
+        continue;
+      }
+    }
+
+    total += 1;
+    if (completedSet.has(item.id)) {
+      completed += 1;
+    }
+  }
+
+  const percent = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+  return { completed, total, percent };
+}
+
+export function evaluateSavings(rawAmount, lang = 'ms') {
+  const parsed = Number(rawAmount);
+  const amount = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
+  const clampedPercent = Math.min(100, Math.round((amount / SAVINGS_CAP) * 100));
+
+  if (amount === 0) {
+    return { amount, clampedPercent: 0, status: 'empty', warning: null };
+  }
+  if (amount < SAVINGS_CAP) {
+    return { amount, clampedPercent, status: 'in_progress', warning: null };
+  }
+  if (amount === SAVINGS_CAP) {
+    return { amount, clampedPercent: 100, status: 'optimal', warning: null };
+  }
+
+  const overflow = amount - SAVINGS_CAP;
+  return {
+    amount,
+    clampedPercent: 100,
+    status: 'overflow',
+    warning: t(lang, 'savingsOverflow', { over: overflow.toLocaleString('en-US') })
+  };
+}
+
+export function searchItems(chapter, userState, query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return [];
+
+  const current = Number(userState.currentMissionOrder) || chapter.defaultMissionOrder || 16;
+  const revealed = userState.revealedSpoilers || [];
+  const hits = [];
+
+  for (const item of chapter.items || []) {
+    // Strictly block unrevealed future spoilers from matching search queries
+    if (isSpoilerLocked(item, current, revealed)) {
+      continue;
+    }
+
+    const haystack = [
+      item.title,
+      item.summary,
+      item.details,
+      item.windowLabel,
+      item.mapHint,
+      item.copyCode
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    if (haystack.includes(q)) {
+      hits.push({
+        id: item.id,
+        title: item.title,
+        summary: item.summary,
+        tabs: item.tabs,
+        windowLabel: item.windowLabel || '',
+        copyCode: item.copyCode || null,
+        isCustom: false
+      });
+    }
+  }
+
+  for (const c of userState.customItems || []) {
+    const haystack = [c.title, c.summary].filter(Boolean).join(' ').toLowerCase();
+    if (haystack.includes(q)) {
+      hits.push({
+        id: c.id,
+        title: c.title,
+        summary: c.summary || '',
+        tabs: [c.targetTab || 'notes'],
+        windowLabel: 'Nota Sendiri',
+        copyCode: null,
+        isCustom: true
+      });
+    }
+  }
+
+  return hits;
+}
+
+export function sanitizeExternalUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}

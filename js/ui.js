@@ -1,0 +1,961 @@
+import { normalizeLang, t } from './i18n.js';
+import {
+  SAVINGS_CAP,
+  escapeHtml,
+  evaluateSavings,
+  filterMissions,
+  getChapterProgress,
+  getLockoutSummary,
+  getTimelineBuckets,
+  sanitizeExternalUrl
+} from './state.js';
+
+const CHECK_ICON = `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHEVRON_ICON = `<svg class="accordion-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function renderConfidenceBadge(item, lang) {
+  const cls =
+    item.confidence === 'patch'
+      ? 'badge--patch'
+      : item.confidence === 'speculation'
+        ? 'badge--speculation'
+        : 'badge--verified';
+  const icon = item.confidence === 'patch' ? '🔧' : item.confidence === 'speculation' ? '⚠️' : '✅';
+  const fallback = lang === 'en' ? 'Verified' : 'Disahkan';
+  return `<span class="badge ${cls}">${icon} ${escapeHtml(item.confidenceLabel || fallback)}</span>`;
+}
+
+function renderWeaponBadge(item, lang) {
+  if (item.weaponTier === 'yellow') {
+    return `<span class="badge badge--yellow">${escapeHtml(t(lang, 'uniqueYellow'))}</span>`;
+  }
+  if (item.weaponTier === 'blue') {
+    return `<span class="badge badge--blue">${escapeHtml(t(lang, 'storeBlue'))}</span>`;
+  }
+  return '';
+}
+
+function renderMapBlock(item, mapProviders, lang) {
+  const customUrl = sanitizeExternalUrl(item.mapUrl);
+  if (!item.hasMapLinks && !customUrl) return '';
+
+  const links = [];
+  if (customUrl) {
+    links.push(
+      `<a class="map-link" href="${escapeHtml(customUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t(lang, 'mapLinkCustom'))}</a>`
+    );
+  }
+  if (item.hasMapLinks && mapProviders) {
+    for (const key of ['gtabase', 'mapgenie', 'ign']) {
+      const provider = mapProviders[key];
+      const safeHref = sanitizeExternalUrl(provider?.url);
+      if (safeHref) {
+        links.push(
+          `<a class="map-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(provider.label)} ↗</a>`
+        );
+      }
+    }
+  }
+
+  return `
+    <div class="map-block">
+      ${item.mapHint ? `<p class="map-hint">📍 ${escapeHtml(item.mapHint)}</p>` : ''}
+      <div class="map-links">${links.join('')}</div>
+    </div>
+  `;
+}
+
+function renderItemCard(item, options) {
+  const { isChecked, tone = '', mapProviders, showCheckbox = true, lang = 'ms' } = options;
+  const toneClass = isChecked
+    ? 'item-card--checked'
+    : tone
+      ? `item-card--${tone}`
+      : item.weaponTier === 'yellow'
+        ? 'item-card--gold'
+        : item.weaponTier === 'blue'
+          ? 'item-card--blue'
+          : '';
+
+  const copyBlock = item.copyCode
+    ? `
+      <div class="code-strip">
+        <div class="code-meta">
+          <span class="code-label">${escapeHtml(item.copyCodeLabel || t(lang, 'codeFallbackLabel'))}</span>
+          <span class="code-value">${escapeHtml(item.copyCode)}</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-code="${escapeHtml(item.copyCode)}">${escapeHtml(t(lang, 'copyCodeBtn'))}</button>
+      </div>
+    `
+    : '';
+
+  return `
+    <article class="item-card ${toneClass}" data-item-id="${escapeHtml(item.id)}">
+      <div class="card-main">
+        ${
+          showCheckbox
+            ? `<button type="button" class="check-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}" aria-label="${escapeHtml(t(lang, 'markDone'))} ${escapeHtml(item.title)}">${CHECK_ICON}</button>`
+            : ''
+        }
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${
+              item.isCustom
+                ? `<button type="button" class="delete-btn" data-delete-custom="${escapeHtml(item.id)}">${escapeHtml(t(lang, 'deleteBtn'))}</button>`
+                : ''
+            }
+          </div>
+          <div class="badge-row">
+            ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
+            ${renderWeaponBadge(item, lang)}
+            ${item.windowLabel ? `<span class="badge badge--window">${escapeHtml(item.windowLabel)}</span>` : ''}
+          </div>
+          ${item.summary ? `<p class="card-summary">${escapeHtml(item.summary)}</p>` : ''}
+          ${item.details ? `<p class="card-details">${escapeHtml(item.details)}</p>` : ''}
+          ${copyBlock}
+          ${renderMapBlock(item, mapProviders, lang)}
+          ${
+            showCheckbox
+              ? `
+                <div class="card-action-row">
+                  <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
+                    ${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}
+                  </button>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function renderChrome(lang) {
+  const safeLang = normalizeLang(lang);
+  document.documentElement.lang = safeLang;
+
+  const langBtn = document.getElementById('lang-toggle-btn');
+  if (langBtn) {
+    langBtn.textContent = safeLang === 'en' ? 'EN' : 'BM';
+    langBtn.setAttribute('aria-label', t(safeLang, 'langAria'));
+  }
+
+  document.getElementById('open-search-btn')?.setAttribute('aria-label', t(safeLang, 'searchAria'));
+  document.getElementById('open-settings-btn')?.setAttribute('aria-label', t(safeLang, 'settingsAria'));
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  setText('nav-label-timeline', t(safeLang, 'navTimeline'));
+  setText('nav-label-loot', t(safeLang, 'navLoot'));
+  setText('nav-label-prep', t(safeLang, 'navPrep'));
+  setText('nav-label-notes', t(safeLang, 'navNotes'));
+
+  setText('mission-dialog-kicker', t(safeLang, 'missionDialogKicker'));
+  setHtml('mission-dialog-hint', t(safeLang, 'missionDialogHint'));
+  setText('settings-dialog-kicker', t(safeLang, 'settingsDialogKicker'));
+  setText('search-dialog-kicker', t(safeLang, 'searchDialogKicker'));
+  setText('search-dialog-title', t(safeLang, 'searchDialogTitle'));
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) searchInput.placeholder = t(safeLang, 'searchPlaceholder');
+
+  setText('confirm-dialog-title', t(safeLang, 'confirmTitle'));
+  setText('confirm-dialog-body', t(safeLang, 'confirmBody'));
+  setText('confirm-cancel-btn', t(safeLang, 'confirmCancel'));
+  setText('confirm-reset-btn', t(safeLang, 'confirmReset'));
+}
+
+export function renderHeader(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  renderChrome(lang);
+
+  const mission =
+    chapter.missions.find((m) => m.order === userState.currentMissionOrder) || chapter.missions[0];
+  document.getElementById('header-chapter-kicker').textContent =
+    `CH ${chapter.number} · ${chapter.title.toUpperCase()}`;
+  document.getElementById('header-mission-num').textContent = `#${mission.order}`;
+  document.getElementById('header-mission-title').textContent = mission.title;
+
+  const lockouts = getLockoutSummary(chapter, userState.currentMissionOrder);
+  const stripEl = document.getElementById('lockout-strip');
+  if (lockouts.length === 0) {
+    stripEl.innerHTML = `<span class="lockout-pill lockout-pill--critical">${escapeHtml(t(lang, 'finalPhase'))}</span>`;
+  } else {
+    stripEl.innerHTML = lockouts
+      .map((l) => {
+        const cls =
+          l.severity === 'point_of_no_return' || l.remaining <= 1 ? 'lockout-pill--critical' : '';
+        const icon = l.severity === 'point_of_no_return' ? '🚨' : '⚡';
+        return `<span class="lockout-pill ${cls}">${icon} ${escapeHtml(t(lang, 'missionsTo', { count: l.remaining, title: l.title }))}</span>`;
+      })
+      .join('');
+  }
+
+  const progress = getChapterProgress(chapter, userState);
+  const bar = document.getElementById('header-progress-bar');
+  const fill = document.getElementById('header-progress-fill');
+  const label = document.getElementById('header-progress-text');
+  bar.setAttribute('aria-valuenow', String(progress.percent));
+  fill.style.width = `${progress.percent}%`;
+  label.textContent = t(lang, 'progressLabel', {
+    done: progress.completed,
+    total: progress.total,
+    percent: progress.percent
+  });
+}
+
+function renderTimelineTab(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const buckets = getTimelineBuckets(chapter, userState);
+  const completedSet = new Set(userState.completedIds || []);
+  const hideDone = Boolean(userState.hideCompleted);
+  const filterVisible = (arr) => (hideDone ? arr.filter((i) => !completedSet.has(i.id)) : arr);
+
+  const nowItems = filterVisible(buckets.buatSekarang);
+  const ch2 = db.chapters.find((c) => c.id === 'ch2');
+
+  const nowSection = `
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(t(lang, 'doNow'))}</h2>
+        <span class="section-count">${escapeHtml(t(lang, 'itemCount', { count: nowItems.length }))}</span>
+      </div>
+      <div class="card-stack">
+        ${
+          nowItems.length > 0
+            ? nowItems
+                .map((item) =>
+                  renderItemCard(item, {
+                    isChecked: completedSet.has(item.id),
+                    tone: 'now',
+                    mapProviders: db.mapProviders,
+                    lang
+                  })
+                )
+                .join('')
+            : `<div class="empty-state">${t(lang, 'emptyNow')}</div>`
+        }
+      </div>
+    </section>
+  `;
+
+  const lockoutSections = buckets.lockoutGroups
+    .map((group) => {
+      const visible = filterVisible(group.items);
+      if (visible.length === 0 && hideDone) return '';
+      return `
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(group.title)}</h2>
+            <span class="section-count">${escapeHtml(group.remaining === 0 ? t(lang, 'activeNow') : t(lang, 'missionsLeft', { count: group.remaining }))}</span>
+          </div>
+          <div class="card-stack">
+            ${visible
+              .map((item) =>
+                renderItemCard(item, {
+                  isChecked: completedSet.has(item.id),
+                  tone: group.urgent ? 'urgent' : '',
+                  mapProviders: db.mapProviders,
+                  lang
+                })
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    })
+    .join('');
+
+  const spoilerSection = `
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--shield"></span>${escapeHtml(t(lang, 'spoilerShieldTitle'))}</h2>
+        <span class="section-count">${escapeHtml(t(lang, 'lockedCount', { count: buckets.spoilerShield.length }))}</span>
+      </div>
+      <div class="card-stack">
+        ${buckets.spoilerShield
+          .map((item) => {
+            if (!item.isRevealed) {
+              return `
+                <article class="spoiler-card" data-item-id="${escapeHtml(item.id)}">
+                  <div class="spoiler-top">
+                    <h3 class="spoiler-title">🔒 ${escapeHtml(item.spoilerMaskTitle || t(lang, 'spoilerMaskFallback'))}</h3>
+                    <button type="button" class="btn btn-ghost" data-toggle-spoiler="${escapeHtml(item.id)}">${escapeHtml(t(lang, 'revealDetails'))}</button>
+                  </div>
+                  <p class="spoiler-note">${t(lang, 'spoilerLockHint', { mission: item.availableFrom })}</p>
+                </article>
+              `;
+            }
+            return `
+              <div class="spoiler-card">
+                <div class="spoiler-top" style="margin-bottom: 10px;">
+                  <span class="badge badge--speculation">${escapeHtml(t(lang, 'spoilerRevealedBadge'))}</span>
+                  <button type="button" class="btn btn-ghost" data-toggle-spoiler="${escapeHtml(item.id)}">${escapeHtml(t(lang, 'hideAgain'))}</button>
+                </div>
+                ${renderItemCard(item, {
+                  isChecked: completedSet.has(item.id),
+                  tone: 'urgent',
+                  mapProviders: db.mapProviders,
+                  lang
+                })}
+              </div>
+            `;
+          })
+          .join('')}
+        ${
+          ch2
+            ? `
+              <div class="chapter-locked-card">
+                <div>
+                  <strong style="color: var(--text-secondary);">🔒 Chapter ${ch2.number}: ${escapeHtml(ch2.title)}</strong>
+                  <div style="font-size: 12px; margin-top: 2px;">${escapeHtml(t(lang, 'chapterLockedNote', { region: ch2.region }))}</div>
+                </div>
+                <span class="badge badge--window">${escapeHtml(t(lang, 'lockedPill'))}</span>
+              </div>
+            `
+            : ''
+        }
+      </div>
+    </section>
+  `;
+
+  const pastSection =
+    buckets.dahLepas.length > 0
+      ? `
+        <section class="section-block">
+          <details class="accordion">
+            <summary>
+              <span>${escapeHtml(t(lang, 'pastAccordion', { count: buckets.dahLepas.length }))}</span>
+              ${CHEVRON_ICON}
+            </summary>
+            <div class="accordion-body">
+              <p class="card-details" style="margin: 0 0 10px;">${escapeHtml(t(lang, 'pastReassurance'))}</p>
+              <div class="card-stack">
+                ${buckets.dahLepas
+                  .map((item) =>
+                    renderItemCard(item, {
+                      isChecked: completedSet.has(item.id),
+                      tone: 'past',
+                      mapProviders: db.mapProviders,
+                      showCheckbox: item.trackable !== false,
+                      lang
+                    })
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </details>
+        </section>
+      `
+      : '';
+
+  return `
+    <div class="tab-toolbar">
+      <h1 class="tab-heading">${escapeHtml(t(lang, 'timelineHeading'))}</h1>
+      <button type="button" class="toggle-pill ${hideDone ? 'is-active' : ''}" data-toggle-hide-completed>
+        ${escapeHtml(hideDone ? t(lang, 'showAll') : t(lang, 'hideDone'))}
+      </button>
+    </div>
+    ${nowSection}
+    ${lockoutSections}
+    ${spoilerSection}
+    ${pastSection}
+  `;
+}
+
+function renderLootTab(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const completedSet = new Set(userState.completedIds || []);
+  const activeFilter = userState.lootFilter || 'all';
+
+  const officialLoot = chapter.items.filter((i) => i.tabs.includes('loot'));
+  const customLoot = (userState.customItems || [])
+    .filter((c) => c.targetTab === 'loot')
+    .map((c) => ({
+      ...c,
+      tabs: ['loot'],
+      category: 'loot',
+      windowLabel: c.cutoffMission
+        ? `${t(lang, 'customBadge')} · ${t(lang, 'beforePrefix')} #${c.cutoffMission}`
+        : t(lang, 'customBadge'),
+      confidence: 'verified',
+      confidenceLabel: t(lang, 'customBadge'),
+      isCustom: true
+    }));
+
+  const allLoot = [...officialLoot, ...customLoot];
+  const filtered = allLoot.filter((item) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'incomplete') return !completedSet.has(item.id);
+    return item.category === activeFilter;
+  });
+
+  const filters = [
+    { id: 'all', label: t(lang, 'filterAll', { count: allLoot.length }) },
+    { id: 'weapon', label: t(lang, 'filterWeapon') },
+    { id: 'loot', label: t(lang, 'filterLoot') },
+    { id: 'mystery', label: t(lang, 'filterMystery') },
+    { id: 'incomplete', label: t(lang, 'filterIncomplete') }
+  ];
+
+  return `
+    <div class="tab-toolbar">
+      <h1 class="tab-heading">${escapeHtml(t(lang, 'lootHeading'))}</h1>
+    </div>
+
+    <div class="legend-bar">
+      <div class="legend-pill legend-pill--gold"><strong>${escapeHtml(t(lang, 'legendGoldTitle'))}</strong>${escapeHtml(t(lang, 'legendGoldDesc'))}</div>
+      <div class="legend-pill legend-pill--blue"><strong>${escapeHtml(t(lang, 'legendBlueTitle'))}</strong>${escapeHtml(t(lang, 'legendBlueDesc'))}</div>
+      <div class="legend-pill legend-pill--white"><strong>${escapeHtml(t(lang, 'legendWhiteTitle'))}</strong>${escapeHtml(t(lang, 'legendWhiteDesc'))}</div>
+    </div>
+
+    <section class="section-block">
+      <details class="accordion">
+        <summary>
+          <span>${escapeHtml(t(lang, 'quickRouteTitle'))}</span>
+          ${CHEVRON_ICON}
+        </summary>
+        <div class="accordion-body">
+          <ol class="route-list">
+            ${chapter.quickRoute
+              .map(
+                (r) => `
+                  <li class="route-step">
+                    <span class="route-num">${r.step}</span>
+                    <div>
+                      <strong>${escapeHtml(r.place)}</strong>
+                      <p>${escapeHtml(r.action)}</p>
+                    </div>
+                  </li>
+                `
+              )
+              .join('')}
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <div class="chip-row" role="tablist">
+      ${filters
+        .map(
+          (f) => `
+            <button type="button" class="chip ${activeFilter === f.id ? 'is-active' : ''}" data-loot-filter="${f.id}">
+              ${escapeHtml(f.label)}
+            </button>
+          `
+        )
+        .join('')}
+    </div>
+
+    <div class="card-stack">
+      ${
+        filtered.length > 0
+          ? filtered
+              .map((item) =>
+                renderItemCard(item, {
+                  isChecked: completedSet.has(item.id),
+                  mapProviders: db.mapProviders,
+                  showCheckbox: item.trackable !== false || item.isCustom,
+                  lang
+                })
+              )
+              .join('')
+          : `<div class="empty-state">${escapeHtml(t(lang, 'emptyFilter'))}</div>`
+      }
+    </div>
+  `;
+}
+
+function renderPrepTab(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const completedSet = new Set(userState.completedIds || []);
+  const books = chapter.items.filter((i) => i.category === 'book');
+  const prepTasks = chapter.items.filter((i) => i.category === 'prep');
+  const savingsEval = evaluateSavings(userState.savingsAmount, lang);
+
+  const figClass =
+    savingsEval.status === 'overflow'
+      ? 'savings-figure--overflow'
+      : savingsEval.status === 'optimal'
+        ? 'savings-figure--optimal'
+        : '';
+  const fillClass =
+    savingsEval.status === 'overflow'
+      ? 'savings-bar-fill--overflow'
+      : savingsEval.status === 'optimal'
+        ? 'savings-bar-fill--optimal'
+        : '';
+
+  const savingsFeedback =
+    savingsEval.status === 'overflow'
+      ? `<div class="callout callout--danger" id="savings-feedback">${escapeHtml(savingsEval.warning)}</div>`
+      : savingsEval.status === 'optimal'
+        ? `<div class="callout callout--ok" id="savings-feedback">${escapeHtml(t(lang, 'savingsOptimal'))}</div>`
+        : `<div class="callout callout--warn" id="savings-feedback">${escapeHtml(t(lang, 'savingsRemaining', { left: (SAVINGS_CAP - savingsEval.amount).toLocaleString('en-US') }))}</div>`;
+
+  return `
+    <div class="tab-toolbar">
+      <h1 class="tab-heading">${escapeHtml(t(lang, 'prepHeading'))}</h1>
+    </div>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(t(lang, 'savingsSection'))}</h2>
+        <span class="section-count">${escapeHtml(t(lang, 'carryOverBadge'))}</span>
+      </div>
+      <div class="savings-card">
+        <div class="savings-top">
+          <span style="font-size: 13px; color: var(--text-secondary); font-weight: 700;">${escapeHtml(t(lang, 'savingsSavedLabel'))}</span>
+          <span class="savings-figure ${figClass}" id="savings-figure">$${savingsEval.amount.toLocaleString('en-US')} / $5,000</span>
+        </div>
+        <div class="savings-bar">
+          <div class="savings-bar-fill ${fillClass}" id="savings-bar-fill" style="width: ${savingsEval.clampedPercent}%"></div>
+        </div>
+        <div class="savings-controls">
+          <div class="savings-input-wrap">
+            <span class="currency-prefix">$</span>
+            <input
+              type="number"
+              id="savings-input"
+              class="savings-input"
+              inputmode="numeric"
+              min="0"
+              step="100"
+              value="${savingsEval.amount || ''}"
+              placeholder="0"
+              aria-label="${escapeHtml(t(lang, 'savingsSection'))}"
+            />
+          </div>
+          <button type="button" class="btn btn-secondary" data-set-savings="5000">${escapeHtml(t(lang, 'set5000Btn'))}</button>
+        </div>
+        ${savingsFeedback}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(t(lang, 'booksSection'))}</h2>
+        <span class="section-count">${books.filter((b) => completedSet.has(b.id)).length} / ${books.length}</span>
+      </div>
+      <div class="card-stack">
+        ${books
+          .map((item) =>
+            renderItemCard(item, {
+              isChecked: completedSet.has(item.id),
+              tone: 'urgent',
+              mapProviders: db.mapProviders,
+              lang
+            })
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(t(lang, 'finalPrepSection'))}</h2>
+      </div>
+      <div class="card-stack">
+        ${prepTasks
+          .map((item) =>
+            renderItemCard(item, {
+              isChecked: completedSet.has(item.id),
+              tone: 'now',
+              mapProviders: db.mapProviders,
+              lang
+            })
+          )
+          .join('')}
+      </div>
+      <div class="callout callout--ok" style="margin-top: 10px;">
+        🏆 <strong>${escapeHtml(t(lang, 'platinumLabel'))}</strong> ${escapeHtml(chapter.platinumNote)}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--shield"></span>${escapeHtml(t(lang, 'carryOverSection'))}</h2>
+      </div>
+      <div class="carryover-list">
+        ${chapter.carryOver
+          .map((row) => {
+            const isKept = row.status === 'KEKAL' || row.status === 'KEPT';
+            const isLost = row.status === 'HANGUS' || row.status === 'LOST';
+            const pillCls = isKept
+              ? 'status-pill--kekal'
+              : isLost
+                ? 'status-pill--hangus'
+                : 'status-pill--ch1';
+            return `
+              <div class="carryover-row">
+                <div class="carryover-head">
+                  <span class="carryover-cat">${escapeHtml(row.category)}</span>
+                  <span class="status-pill ${pillCls}">${escapeHtml(row.status)}</span>
+                </div>
+                <p class="carryover-action">${escapeHtml(row.action)}</p>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+
+      <div class="callout callout--warn" style="margin-top: 12px;">
+        <strong>⚠️ ${escapeHtml(chapter.brianMailboxNote.title)} (${escapeHtml(chapter.brianMailboxNote.badge)}):</strong><br/>
+        ${escapeHtml(chapter.brianMailboxNote.body)}
+      </div>
+    </section>
+  `;
+}
+
+function renderNotesTab(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const completedSet = new Set(userState.completedIds || []);
+  const customItems = userState.customItems || [];
+
+  return `
+    <div class="tab-toolbar">
+      <h1 class="tab-heading">${escapeHtml(t(lang, 'notesHeading'))}</h1>
+    </div>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--shield"></span>${escapeHtml(t(lang, 'addCustomSection'))}</h2>
+      </div>
+      <form id="custom-item-form" class="panel-card form-grid">
+        <div class="field">
+          <label for="custom-title">${escapeHtml(t(lang, 'customTitleLabel'))}</label>
+          <input type="text" id="custom-title" class="text-input" required maxlength="140" placeholder="${escapeHtml(t(lang, 'customTitlePlaceholder'))}" />
+        </div>
+        <div class="field">
+          <label for="custom-tab">${escapeHtml(t(lang, 'customTabLabel'))}</label>
+          <select id="custom-tab" class="select-input">
+            <option value="timeline">${escapeHtml(t(lang, 'customTabTimeline'))}</option>
+            <option value="loot">${escapeHtml(t(lang, 'customTabLoot'))}</option>
+            <option value="notes" selected>${escapeHtml(t(lang, 'customTabNotes'))}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="custom-cutoff">${escapeHtml(t(lang, 'customCutoffLabel'))}</label>
+          <select id="custom-cutoff" class="select-input">
+            <option value="">${escapeHtml(t(lang, 'customCutoffNone'))}</option>
+            <option value="17">${escapeHtml(t(lang, 'customCutoff17'))}</option>
+            <option value="20">${escapeHtml(t(lang, 'customCutoff20'))}</option>
+            <option value="22">${escapeHtml(t(lang, 'customCutoff22'))}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="custom-summary">${escapeHtml(t(lang, 'customSummaryLabel'))}</label>
+          <textarea id="custom-summary" class="textarea-input" maxlength="600" placeholder="${escapeHtml(t(lang, 'customSummaryPlaceholder'))}"></textarea>
+        </div>
+        <div class="field">
+          <label for="custom-url">${escapeHtml(t(lang, 'customUrlLabel'))}</label>
+          <input type="url" id="custom-url" class="text-input" placeholder="https://www.gtabase.com/gta-6/map" />
+        </div>
+        <button type="submit" class="btn btn-primary">${escapeHtml(t(lang, 'customSubmitBtn'))}</button>
+      </form>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(t(lang, 'customListSection'))}</h2>
+        <span class="section-count">${escapeHtml(t(lang, 'itemCount', { count: customItems.length }))}</span>
+      </div>
+      <div class="card-stack">
+        ${
+          customItems.length > 0
+            ? customItems
+                .map((c) =>
+                  renderItemCard(
+                    {
+                      ...c,
+                      windowLabel:
+                        c.targetTab === 'timeline'
+                          ? `${t(lang, 'navTimeline')}${c.cutoffMission ? ` · ${t(lang, 'beforePrefix')} #${c.cutoffMission}` : ''}`
+                          : c.targetTab === 'loot'
+                            ? t(lang, 'navLoot')
+                            : t(lang, 'customTabNotes'),
+                      isCustom: true
+                    },
+                    {
+                      isChecked: completedSet.has(c.id),
+                      mapProviders: db.mapProviders,
+                      lang
+                    }
+                  )
+                )
+                .join('')
+            : `<div class="empty-state">${escapeHtml(t(lang, 'customEmpty'))}</div>`
+        }
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(t(lang, 'backupSection'))}</h2>
+      </div>
+      <div class="panel-card">
+        <p class="card-details" style="margin: 0 0 12px;">${t(lang, 'backupHint')}</p>
+        <div class="btn-row">
+          <button type="button" id="export-backup-btn" class="btn btn-secondary">${escapeHtml(t(lang, 'exportBtn'))}</button>
+          <label class="btn btn-secondary" for="import-backup-input" style="cursor: pointer;">
+            ${escapeHtml(t(lang, 'importBtn'))}
+            <input type="file" id="import-backup-input" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <div style="margin-top: 10px;">
+          <button type="button" id="open-reset-btn" class="btn btn-danger" style="width: 100%;">${escapeHtml(t(lang, 'resetBtn'))}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-dot section-dot--past"></span>${escapeHtml(t(lang, 'dbInfoSection'))}</h2>
+      </div>
+      <div class="panel-card">
+        <p class="card-details" style="margin: 0 0 6px;"><strong>${escapeHtml(t(lang, 'lastVerifiedLabel'))}</strong> ${escapeHtml(db.lastVerified)} · <strong>${escapeHtml(db.patchBaseline)}</strong></p>
+        <p class="card-details" style="margin: 0 0 6px;"><strong>${escapeHtml(t(lang, 'sourcesLabel'))}</strong> ${escapeHtml(db.sources.join(', '))}</p>
+        <p class="card-details" style="margin: 0;">${t(lang, 'ch2UpdateHint')}</p>
+      </div>
+    </section>
+  `;
+}
+
+export function renderMainContent(db, chapter, userState) {
+  const main = document.getElementById('main-content');
+  if (userState.activeTab === 'loot') {
+    main.innerHTML = renderLootTab(db, chapter, userState);
+  } else if (userState.activeTab === 'prep') {
+    main.innerHTML = renderPrepTab(db, chapter, userState);
+  } else if (userState.activeTab === 'notes') {
+    main.innerHTML = renderNotesTab(db, chapter, userState);
+  } else {
+    main.innerHTML = renderTimelineTab(db, chapter, userState);
+  }
+
+  document.querySelectorAll('#bottom-nav .nav-tab').forEach((btn) => {
+    const active = btn.dataset.tab === userState.activeTab;
+    btn.classList.toggle('is-active', active);
+    if (active) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+export function renderMissionPicker(chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const currentMissionOrder = userState.currentMissionOrder;
+  const completedSet = new Set(userState.completedMissions || []);
+  const activeFilter = userState.missionFilter || 'all';
+  const totalCount = chapter.missions.length;
+  const doneCount = completedSet.size;
+  const todoCount = totalCount - doneCount;
+
+  const toolbar = document.getElementById('mission-toolbar');
+  const hasUnmarkedBefore =
+    currentMissionOrder > 1 &&
+    Array.from({ length: currentMissionOrder - 1 }, (_, idx) => idx + 1).some((n) => !completedSet.has(n));
+
+  toolbar.innerHTML = `
+    <div class="chip-row" role="tablist">
+      <button type="button" class="chip ${activeFilter === 'all' ? 'is-active' : ''}" data-mission-filter="all">${escapeHtml(t(lang, 'missionFilterAll', { count: totalCount }))}</button>
+      <button type="button" class="chip ${activeFilter === 'todo' ? 'is-active' : ''}" data-mission-filter="todo">${escapeHtml(t(lang, 'missionFilterTodo', { count: todoCount }))}</button>
+      <button type="button" class="chip ${activeFilter === 'done' ? 'is-active' : ''}" data-mission-filter="done">${escapeHtml(t(lang, 'missionFilterDone', { count: doneCount }))}</button>
+    </div>
+    ${
+      hasUnmarkedBefore
+        ? `<button type="button" class="mission-quick-btn" data-mark-missions-before="${currentMissionOrder}">${escapeHtml(t(lang, 'missionBulkDone', { end: currentMissionOrder - 1 }))}</button>`
+        : ''
+    }
+  `;
+
+  const visibleMissions = filterMissions(chapter.missions, userState.completedMissions, activeFilter);
+  const list = document.getElementById('mission-list');
+
+  if (visibleMissions.length === 0) {
+    list.innerHTML = `<div class="empty-state">${escapeHtml(t(lang, 'missionEmptyFilter'))}</div>`;
+    return;
+  }
+
+  list.innerHTML = visibleMissions
+    .map((m) => {
+      const selected = m.order === currentMissionOrder;
+      const isDone = completedSet.has(m.order);
+      const badges = [];
+      if (selected) badges.push(`<span class="badge badge--patch">${escapeHtml(t(lang, 'missionCurrentBadge'))}</span>`);
+      if (isDone) badges.push(`<span class="badge badge--verified">${escapeHtml(t(lang, 'missionDoneBadge'))}</span>`);
+      if (m.lockout === 'point_of_no_return') {
+        badges.push(`<span class="badge badge--patch">${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
+      } else if (m.lockout === 'major') {
+        badges.push(`<span class="badge badge--speculation">${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
+      } else if (m.order === 21) {
+        badges.push(`<span class="badge badge--custom">${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
+      }
+
+      return `
+        <div class="mission-row ${selected ? 'is-selected' : ''} ${isDone ? 'is-done' : ''}">
+          <button
+            type="button"
+            class="check-btn ${isDone ? 'is-checked' : ''}"
+            data-toggle-mission-done="${m.order}"
+            aria-pressed="${isDone ? 'true' : 'false'}"
+            aria-label="#${m.order} ${escapeHtml(m.title)}"
+          >${CHECK_ICON}</button>
+          <button type="button" class="mission-select-btn" data-select-mission="${m.order}">
+            <div class="mission-row-left">
+              <span class="mission-row-num">#${m.order}</span>
+              <div>
+                <span class="mission-row-title">${escapeHtml(m.title)}</span>
+                ${m.note ? `<span class="mission-row-note">${escapeHtml(m.note)}</span>` : ''}
+              </div>
+            </div>
+            <div class="mission-row-badges">${badges.join('')}</div>
+          </button>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+export function renderSettingsDialog(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const container = document.getElementById('settings-content');
+  if (!container) return;
+  const doneMissionsCount = (userState.completedMissions || []).length;
+  const hideDone = Boolean(userState.hideCompleted);
+
+  container.innerHTML = `
+    <div class="settings-row">
+      <div>
+        <strong style="font-size: 14px;">${escapeHtml(t(lang, 'settingsLangTitle'))}</strong>
+        <div style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(t(lang, 'settingsLangDesc'))}</div>
+      </div>
+      <div class="lang-segmented" role="group" aria-label="Language">
+        <button type="button" class="lang-seg-btn ${lang === 'ms' ? 'is-active' : ''}" data-set-lang="ms">BM</button>
+        <button type="button" class="lang-seg-btn ${lang === 'en' ? 'is-active' : ''}" data-set-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong style="font-size: 14px;">${escapeHtml(t(lang, 'settingsHideTitle'))}</strong>
+        <div style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(t(lang, 'settingsHideDesc'))}</div>
+      </div>
+      <button type="button" class="toggle-pill ${hideDone ? 'is-active' : ''}" data-toggle-hide-completed>
+        ${escapeHtml(hideDone ? t(lang, 'settingsOn') : t(lang, 'settingsOff'))}
+      </button>
+    </div>
+
+    <div class="panel-card">
+      <p class="card-details" style="margin: 0 0 10px;">${t(lang, 'settingsStats', {
+        items: (userState.completedIds || []).length,
+        missions: doneMissionsCount,
+        totalMissions: chapter.missions.length,
+        custom: (userState.customItems || []).length
+      })}</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" data-export-backup>${escapeHtml(t(lang, 'exportBtn'))}</button>
+        <label class="btn btn-secondary" for="settings-import-input" style="cursor: pointer;">
+          ${escapeHtml(t(lang, 'importBtn'))}
+          <input type="file" id="settings-import-input" class="import-backup-file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn btn-danger" data-open-reset style="width: 100%;">${escapeHtml(t(lang, 'resetBtn'))}</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <p class="card-details" style="margin: 0 0 6px;"><strong>${escapeHtml(t(lang, 'lastVerifiedLabel'))}</strong> ${escapeHtml(db.lastVerified)} · <strong>${escapeHtml(db.patchBaseline)}</strong></p>
+      <p class="card-details" style="margin: 0;"><strong>${escapeHtml(t(lang, 'sourcesLabel'))}</strong> ${escapeHtml(db.sources.join(', '))}</p>
+    </div>
+
+    <button type="button" class="btn btn-secondary" data-close-dialog="settings-dialog">${escapeHtml(t(lang, 'settingsCloseBtn'))}</button>
+  `;
+}
+
+export function renderSearchResults(hits, query, lang = 'ms') {
+  const safeLang = normalizeLang(lang);
+  const container = document.getElementById('search-results');
+  if (!String(query || '').trim()) {
+    container.innerHTML = `<div class="empty-state">${t(safeLang, 'searchPrompt')}</div>`;
+    return;
+  }
+  if (hits.length === 0) {
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t(safeLang, 'searchEmpty', { query }))}</div>`;
+    return;
+  }
+  container.innerHTML = hits
+    .map((hit) => {
+      const primaryTab = hit.tabs[0] || 'timeline';
+      return `
+        <button type="button" class="search-hit" data-jump-item="${escapeHtml(hit.id)}" data-jump-tab="${escapeHtml(primaryTab)}">
+          <strong>${escapeHtml(hit.title)}</strong>
+          <p>${escapeHtml(hit.summary)}</p>
+        </button>
+      `;
+    })
+    .join('');
+}
+
+export function updateSavingsReadoutLive(rawAmount, lang = 'ms') {
+  const safeLang = normalizeLang(lang);
+  const evalResult = evaluateSavings(rawAmount, safeLang);
+  const fig = document.getElementById('savings-figure');
+  const fill = document.getElementById('savings-bar-fill');
+  const feedback = document.getElementById('savings-feedback');
+  if (!fig || !fill || !feedback) return;
+
+  fig.textContent = `$${evalResult.amount.toLocaleString('en-US')} / $5,000`;
+  fig.className = `savings-figure ${
+    evalResult.status === 'overflow'
+      ? 'savings-figure--overflow'
+      : evalResult.status === 'optimal'
+        ? 'savings-figure--optimal'
+        : ''
+  }`;
+
+  fill.style.width = `${evalResult.clampedPercent}%`;
+  fill.className = `savings-bar-fill ${
+    evalResult.status === 'overflow'
+      ? 'savings-bar-fill--overflow'
+      : evalResult.status === 'optimal'
+        ? 'savings-bar-fill--optimal'
+        : ''
+  }`;
+
+  if (evalResult.status === 'overflow') {
+    feedback.className = 'callout callout--danger';
+    feedback.textContent = evalResult.warning;
+  } else if (evalResult.status === 'optimal') {
+    feedback.className = 'callout callout--ok';
+    feedback.textContent = t(safeLang, 'savingsOptimal');
+  } else {
+    feedback.className = 'callout callout--warn';
+    feedback.textContent = t(safeLang, 'savingsRemaining', {
+      left: (SAVINGS_CAP - evalResult.amount).toLocaleString('en-US')
+    });
+  }
+}
+
+export function showToast(message) {
+  const region = document.getElementById('toast-region');
+  if (!region) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  region.appendChild(el);
+  setTimeout(() => {
+    el.remove();
+  }, 2600);
+}

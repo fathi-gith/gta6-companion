@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D14" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0B0D14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="GTA 6 Leonida Companion — Checklist garis masa anti-spoiler, senjata unik, loot & carry-over Chapter 1 dalam Bahasa Melayu." />
+  <title>GTA 6 Leonida Companion</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Mission Header -->
+    <header id="app-header" class="app-header" aria-label="Status Misi Semasa">
+      <div class="header-top">
+        <div class="brand-block">
+          <span class="chapter-kicker" id="header-chapter-kicker">CH 1 · JUST LIKE PARADISE</span>
+          <button type="button" id="mission-picker-btn" class="mission-picker-btn" aria-haspopup="dialog" aria-controls="mission-dialog">
+            <span class="mission-num" id="header-mission-num">#16</span>
+            <span class="mission-name" id="header-mission-title">Day Release</span>
+            <svg class="icon-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="lang-toggle-btn" class="lang-btn" aria-label="Tukar bahasa">BM</button>
+          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Cari item atau kod">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" id="open-settings-btn" class="icon-btn" aria-label="Tetapan & Backup" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div id="lockout-strip" class="lockout-strip" aria-live="polite"></div>
+        <div class="progress-row">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-progress-bar">
+            <div class="progress-fill" id="header-progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-label" id="header-progress-text">0 / 0 selesai</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div class="loading-state" id="loading-state">Memuatkan pangkalan data Leonida…</div>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi Utama">
+      <button type="button" class="nav-tab is-active" data-tab="timeline" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span id="nav-label-timeline">Garis Masa</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="loot">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span id="nav-label-loot">Loot &amp; Peta</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="prep">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="nav-label-prep">Persediaan</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="notes">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 4h10l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span id="nav-label-notes">Nota</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mission Picker Bottom Sheet -->
+  <dialog id="mission-dialog" class="sheet-dialog" aria-labelledby="mission-dialog-title">
+    <div class="sheet-header">
+      <div>
+        <p class="sheet-kicker" id="mission-dialog-kicker">PILIH POSISI SEMASA</p>
+        <h2 id="mission-dialog-title">Chapter 1 · Just Like Paradise</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="mission-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <p class="sheet-hint" id="mission-dialog-hint">Ketik nama misi untuk tukar <strong>Posisi Semasa</strong>, atau tekan kotak <strong>✓</strong> untuk tanda misi yang sudah selesai.</p>
+    <div id="mission-toolbar" class="mission-toolbar"></div>
+    <div id="mission-list" class="sheet-scroll mission-list"></div>
+  </dialog>
+
+  <!-- Settings & Backup Dialog -->
+  <dialog id="settings-dialog" class="sheet-dialog" aria-labelledby="settings-dialog-title">
+    <div class="sheet-header">
+      <div>
+        <p class="sheet-kicker" id="settings-dialog-kicker">TETAPAN &amp; BACKUP</p>
+        <h2 id="settings-dialog-title">GTA 6 Leonida Companion</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="settings-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div id="settings-content" class="sheet-scroll settings-content"></div>
+  </dialog>
+
+  <!-- Global Search Dialog -->
+  <dialog id="search-dialog" class="sheet-dialog sheet-dialog--top" aria-labelledby="search-dialog-title">
+    <div class="sheet-header">
+      <div>
+        <p class="sheet-kicker" id="search-dialog-kicker">CARIAN PANTAS · KALIS SPOILER</p>
+        <h2 id="search-dialog-title">Cari Item, Senjata atau Kod</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="search-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="search-input-wrap">
+      <input
+        type="search"
+        id="search-input"
+        class="text-input"
+        placeholder="Taip: CLEAVES, Donnie, Nipper, 5000, Shirley…"
+        autocomplete="off"
+        autocorrect="off"
+        enterkeyhint="search"
+      />
+    </div>
+    <div id="search-results" class="sheet-scroll search-results"></div>
+  </dialog>
+
+  <!-- Confirm Reset Dialog -->
+  <dialog id="confirm-dialog" class="sheet-dialog sheet-dialog--compact" aria-labelledby="confirm-dialog-title">
+    <div class="sheet-header">
+      <h2 id="confirm-dialog-title">Set Semula Semua Progres?</h2>
+      <button type="button" class="icon-btn" data-close-dialog="confirm-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <p class="confirm-body" id="confirm-dialog-body">Semua tanda selesai, jumlah simpanan BuckMe, spoiler yang didedahkan, dan nota sendiri akan dipadam dari peranti ini. Muat turun backup dahulu jika mahu simpan.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-secondary" id="confirm-cancel-btn" data-close-dialog="confirm-dialog">Batal</button>
+      <button type="button" id="confirm-reset-btn" class="btn btn-danger">Ya, Padam Semua</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

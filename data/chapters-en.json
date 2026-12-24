@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "lang": "en",
+  "lastVerified": "23 Dec 2026",
+  "patchBaseline": "Patch 1.003.000+",
+  "sources": [
+    "IGN",
+    "PowerPyx",
+    "GTABase",
+    "MapGenie",
+    "Output Lag",
+    "ESO",
+    "ConquestCapped",
+    "Reddit Community (r/GTA6)"
+  ],
+  "chapters": {
+    "ch1": {
+      "missionNotes": {
+        "1": "Story opening.",
+        "3": "Unlocks Chuck's Tackle & Shot (Mahi Nipper .38).",
+        "7": "Macizo Cigar at Mandy's house.",
+        "11": "Cutoff to buy Lucia's Necklace ($475).",
+        "12": "Unlocks BuckMe account & Family Savings.",
+        "14": "Balcony meditation after this (NOT required for Platinum).",
+        "16": "Lucia's missable sunglasses on the yacht!",
+        "17": "Donnie's drug drop-off closes after this; finish Ring the Bell! & sell drugs beforehand.",
+        "18": "Auto-starts after Swamped — grab Donnie's Revolver & Aviators!",
+        "19": "Best time to make a separate Manual Backup Save.",
+        "20": "POINT OF NO RETURN (appears as 'Take Up Mattia's Offer') — locks straight into #21 → #22 with zero free roam!",
+        "21": "Final Chapter 1 chain (contains spoiler-shielded Lucia missable).",
+        "22": "Ends Chapter 1 → transitions into Chapter 2."
+      },
+      "quickRoute": {
+        "1": {
+          "place": "Key Lento (Nighttime)",
+          "action": "Stilt house 59m south of The Rusty Anchor — break in for Gun Nut SMS-01 on the kitchen table + 6 other weapons & bedroom safe."
+        },
+        "2": {
+          "place": "Permit Keys (Southern Tip)",
+          "action": "East of Southwind / near Mile Zero Air Station — climb the wooden boat wreck on the beach and open the deck hatch for Assassin Nipper .38 (permanent silenced pistol)."
+        },
+        "3": {
+          "place": "Permit Keys (Northern Islet)",
+          "action": "Same trip to the small northern island — check the smuggler boat wreck with La Polilla Negra markings for the Smuggler Gorse 425 stubby shotgun."
+        },
+        "4": {
+          "place": "East of Hamlet — Apollo Aggregates",
+          "action": "Red warehouse by the highway (next to 3 rectangular ponds & open teddy-bear van). Use the white Apollo work van outside (holds 10 bags vs 4 in a pickup) to clear cocaine, marked bills, weapons & Leroy Rook (Silver) card (~$6,000 at pawn shop)."
+        },
+        "5": {
+          "place": "Donnie's Drop-off (BEFORE #17 Swamped)",
+          "action": "Sell all drug packages (including the 8 Find the Lost Drugs pickups) to Donnie before starting Swamped — he pays more than Brian and closes permanently afterward."
+        }
+      },
+      "items": {
+        "macizo_cigar": {
+          "title": "Macizo Cigar at Mandy's House",
+          "windowLabel": "During #7 Pipework",
+          "summary": "Free cigar (boosts Focus) tossed by the roadside after the plumbing job at Mandy's house.",
+          "details": "Minor item — don't stress or restart if you already passed it.",
+          "confidenceLabel": "Verified"
+        },
+        "lucia_necklace": {
+          "title": "Lucia's Necklace ($475)",
+          "windowLabel": "Before #11 Coming Home",
+          "summary": "Engraved necklace ($475) sold at The Siren's Chest in Key Lento before starting Coming Home.",
+          "details": "Early gift/cosmetic only — does not affect Platinum or 100% completion.",
+          "confidenceLabel": "Verified"
+        },
+        "balcony_meditation": {
+          "title": "Balcony Meditation with Lucia",
+          "windowLabel": "After #14 Down to Earth",
+          "summary": "Early balcony meditation session with Lucia at the Key Lento house.",
+          "details": "Important community correction: NOT required for the Positive Mental Attitude trophy or Platinum. More meditation invites appear after Chapter 2.",
+          "confidenceLabel": "Community Correction"
+        },
+        "lucia_yacht_sunglasses": {
+          "title": "Lucia's Designer Sunglasses (Yacht)",
+          "windowLabel": "During #16 Day Release",
+          "summary": "On the yacht's middle deck after picking an outfit, head toward the forward stairs going down and chat with the couple by the railing.",
+          "details": "The only chance in the entire game to get these designer sunglasses for Lucia for free.",
+          "confidenceLabel": "Verified"
+        },
+        "clock_out_lucia": {
+          "title": "Clock Out — Pick Up Lucia Before 4:00 PM",
+          "windowLabel": "After Day Release · Before #17 Swamped",
+          "summary": "Answer Lucia's call when she gets off work early, and pick her up at Key Lento Community Center before 4:00 PM IN A CAR.",
+          "details": "If you show up on foot, she won't come home with you. Community reports say this call only triggers once your relationship reaches Crazy in Love (3/4 hearts).",
+          "confidenceLabel": "Relationship Req. Reported",
+          "mapHint": "Key Lento Community Center"
+        },
+        "lost_drugs_donnie": {
+          "title": "Find the Lost Drugs → Sell to Donnie",
+          "windowLabel": "Before #17 Swamped",
+          "summary": "Collect all lost drug packages (8 pickups across 4 zones) and sell them directly to Donnie before starting Swamped.",
+          "details": "Donnie pays significantly more than Brian, and Donnie's drop-off shuts down permanently after Swamped.",
+          "confidenceLabel": "Verified",
+          "mapHint": "4 zones around Leonida Keys → Donnie's Drop-off"
+        },
+        "ring_the_bell_cal": {
+          "title": "Ring the Bell! (Cal's Text — The Rusty Anchor)",
+          "windowLabel": "Driving to #17 Swamped",
+          "summary": "Reply to Cal's text and stop by The Rusty Anchor before meeting Brian. Don't decline twice — drive Cal home.",
+          "details": "Permanently unlocks the White Rusty Anchor T-Shirt & Cap. Some players report the text can reappear after Swamped before Tourist Trap, but doing it right away is safest.",
+          "confidenceLabel": "Verified",
+          "mapHint": "The Rusty Anchor, Key Lento"
+        },
+        "donnie_revolver": {
+          "title": "Donnie's H&L .38 Revolver",
+          "windowLabel": "During #18 Don Gone (auto-starts after Swamped)",
+          "summary": "Open the trunk of Donnie's red car BEFORE destroying or abandoning it to grab this unique 6-shot revolver.",
+          "details": "Yellow unique variant (permanently kept for both Jason & Lucia). Completely missable if skipped during Don Gone.",
+          "confidenceLabel": "Verified"
+        },
+        "donnie_aviators": {
+          "title": "Donnie's Aviator Sunglasses",
+          "windowLabel": "During #18 Don Gone",
+          "summary": "Step into the bathroom inside Donnie's trailer and pick up the Aviator sunglasses off the shelf for Jason.",
+          "details": "Important tip (ConquestCapped): Visit a wardrobe right after picking them up so they permanently register in your outfit collection.",
+          "confidenceLabel": "Verified"
+        },
+        "shirley_rum": {
+          "title": "Get Shirley's Rum (+ ~$1,300 Stash)",
+          "windowLabel": "Before #20 Tourist Trap",
+          "summary": "Help neighbor Shirley fetch rum for a permanent Focus stat boost.",
+          "details": "Hidden bonus: Check the parrot cage area behind the liquor store for a hidden cash stash worth ~$1,300.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Key Lento — behind the liquor store (parrot cage area)"
+        },
+        "shirley_scooter": {
+          "title": "Steal the Scooter (Shirley Errand #2)",
+          "windowLabel": "Before #20 Tourist Trap",
+          "summary": "Steal Peggy's mobility scooter for Shirley so you can borrow her pink Penumbra car throughout Chapter 1.",
+          "details": "Note: The Penumbra is a Chapter 1 loan only, not permanently owned into Chapter 2.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Key Lento — neighbor Shirley Baker"
+        },
+        "andy_jacket": {
+          "title": "Andy's Jacket (\"Don't Trip\" Jacket — Lucia)",
+          "spoilerMaskTitle": "Unique Missable Clothing for Lucia",
+          "windowLabel": "During #21 Home Sweet Home",
+          "summary": "While escaping the burning house, sneak away without alerting police, call Andy on your phone, and reach her station wagon undetected.",
+          "details": "Andy drives Lucia past the checkpoint to the hospital and rewards her with Andy's Jacket (\"Don't Trip\"). Running straight away or missing the call permanently locks it out.",
+          "confidenceLabel": "Verified"
+        },
+        "assassin_nipper": {
+          "title": "Assassin Nipper .38 (Silenced Pistol)",
+          "windowLabel": "Best Early Grab · Ch 1 Free Roam",
+          "summary": "Permanent unique silenced pistol at the southern tip of Permit Keys — climb the beached wooden boat wreck and open the deck hatch.",
+          "details": "Huge help for Lucia at the start of Chapter 2 when she won't have enough cash for a suppressor. Grab on the same trip as Smuggler Gorse 425.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Permit Keys (long narrow island east of Southwind / near Mile Zero Air Station — southern tip)"
+        },
+        "smuggler_gorse": {
+          "title": "Smuggler Gorse 425 (Stubby Shotgun)",
+          "windowLabel": "Ch 1 Free Roam (Same Trip as Assassin Nipper)",
+          "summary": "Unique stubby shotgun on the small northern island of Permit Keys (east of Mile Zero Air Station), inside the La Polilla Negra smuggler wreck.",
+          "details": "Yellow unique variant — permanently kept for Jason & Lucia even if dropped or swapped.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Small northern islet of Permit Keys, east of Mile Zero Air Station"
+        },
+        "gun_nut_sms01": {
+          "title": "Gun Nut SMS-01 (Unique Sniper + 6 Weapons)",
+          "windowLabel": "Nighttime · Key Lento",
+          "summary": "Stilt house 59m south of The Rusty Anchor in Key Lento — climb the stairs, break in, and grab the gun bag on the kitchen table.",
+          "details": "Usually spawns at night (has alternate spawn spots in Key Lento or Watson Bay if empty). Inside are 6 weapons (rocket launcher, MG, AR, 2 revolvers) plus a bedroom safe.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Stilt house 59m south of The Rusty Anchor, Key Lento (nighttime)"
+        },
+        "mahi_nipper": {
+          "title": "Mahi Nipper .38 (Store / Ultimate Variant)",
+          "windowLabel": "After #3 Gear Up",
+          "summary": "Special Scorpio Nipper .38 variant available to buy at Chuck's Tackle & Shot in Key Lento (or included free with Ultimate Edition).",
+          "details": "Store-bought (Blue) and unique weapons carry over into Chapter 2 — great way to spend excess cash over $5,000.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Chuck's Tackle & Shot, Key Lento"
+        },
+        "apollo_aggregates": {
+          "title": "Raid Apollo Aggregates Warehouse (~$6,000 + Drugs)",
+          "windowLabel": "ONE-TIME ONLY · Sell Before Swamped",
+          "summary": "Red building (enterable dark-blue door) east of Hamlet by the highway, beside 3 rectangular ponds and an open teddy-bear van.",
+          "details": "Grab cocaine, marked bills bags, free guns & the Leroy Rook (Silver) trading card in the cabinet safe (~$6,000 at pawn shop). Use the white Apollo work van outside (holds 10 bags vs 4 in a pickup). PATCH 1.003.000 (30 Nov 2026): Loot here NO LONGER respawns — sweep everything on your first visit!",
+          "confidenceLabel": "Patch 1.003.000 Note",
+          "mapHint": "East of Hamlet by the highway — red warehouse beside 3 rectangular ponds"
+        },
+        "pelican_valley": {
+          "title": "Pelican Valley Outpost (Gullet Marsh Mystery)",
+          "windowLabel": "Free Roam · Not Missable",
+          "summary": "Take a boat to Gullet Marsh (north of Key Lento — watch out for gators!). Flip the outside gray electrical switch and unlock the computer with password CLEAVES.",
+          "details": "CLEAVES is carved into the bedroom floor. Safe code = 2× the successful experiment number. Be ready for a QTE escape from a giant mutant crab ambush for cash + a unique weapon.",
+          "copyCodeLabel": "Computer Password",
+          "confidenceLabel": "Verified",
+          "mapHint": "Gullet Marsh (north of Key Lento — bring a boat)"
+        },
+        "kenton_treasures": {
+          "title": "Kenton's Treasures / Shipwrecks (Hold Until Ch 2!)",
+          "windowLabel": "Economy Tip · No Need to Rush",
+          "summary": "All collected shipwreck treasures carry over, and in Chapter 2 Kenton texts you again paying MUCH more than the small Chapter 1 advance.",
+          "details": "No need to grind these out in Chapter 1 — focus on true missables and cash in bigger in Chapter 2.",
+          "confidenceLabel": "Verified Tip",
+          "mapHint": "Waters around the Leonida Keys"
+        },
+        "book_off_the_hook": {
+          "title": "Book 1: Off the Hook",
+          "windowLabel": "Jason's House · Missable after Tourist Trap",
+          "summary": "On the workbench in the tool shed underneath Jason's Key Lento house.",
+          "details": "MUST flip to the fishing locations page to permanently mark 5 fishing spots on your map!",
+          "confidenceLabel": "Verified"
+        },
+        "book_lethal_by_design": {
+          "title": "Book 2: Lethal by Design",
+          "windowLabel": "Jason's House · Missable after Tourist Trap",
+          "summary": "On the round table in the living room of Jason's Key Lento house.",
+          "details": "Read before starting Tourist Trap while you still have house access.",
+          "confidenceLabel": "Verified"
+        },
+        "book_orca": {
+          "title": "Book 3: Orca: A Whole Different Animal",
+          "windowLabel": "Jason's House · Before Tourist Trap",
+          "summary": "On the side table by the east living room window.",
+          "details": "Read to complete Jason's house book collection.",
+          "confidenceLabel": "Verified"
+        },
+        "book_ashes_of_glory": {
+          "title": "Book 4: Ashes of Glory",
+          "windowLabel": "Jason's House · Before Tourist Trap",
+          "summary": "On the bedside nightstand in Jason's bedroom.",
+          "details": "Read before starting Tourist Trap.",
+          "confidenceLabel": "Verified"
+        },
+        "book_body_copy": {
+          "title": "Book 5: Body Copy",
+          "windowLabel": "Jason's House · Before Tourist Trap",
+          "summary": "On the back deck near the weight-lifting equipment.",
+          "details": "Read to finish all 5 books at Jason's Key Lento house.",
+          "confidenceLabel": "Verified"
+        },
+        "prep_family_savings": {
+          "title": "Lock Exactly $5,000 in BuckMe Family Savings",
+          "windowLabel": "Before #20 Tourist Trap",
+          "summary": "Deposit exactly $5,000 — anything over $5,000 is wiped and cannot be withdrawn. Spend all remaining cash on Blue store guns, suppressors, extended mags & tattoos.",
+          "details": "Chapter 1 checking balance caps at $15,000 — large sales may stay pending until you spend cash to make room.",
+          "confidenceLabel": "Verified"
+        },
+        "prep_manual_save": {
+          "title": "Create a Separate Manual Save Before Tourist Trap",
+          "windowLabel": "Essential · Before #20 Tourist Trap (Take Up Mattia's Offer)",
+          "summary": "Use 1 of your 15 Manual Save slots right after Recalibration and before starting Tourist Trap.",
+          "details": "GTA 6 has NO mission replay or chapter select. Starting Tourist Trap locks you into Home Sweet Home → Discharge Time with zero free roam. Never activate cheat codes (they disable trophies & saving).",
+          "confidenceLabel": "Verified"
+        }
+      },
+      "carryOver": {
+        "family_savings": {
+          "category": "BuckMe Family Savings",
+          "status": "KEPT",
+          "action": "Deposit exactly $5,000 — anything above $5,000 is wiped and cannot be withdrawn."
+        },
+        "liquid_cash": {
+          "category": "Pocket cash, BuckMe checking balance & floor stashes",
+          "status": "LOST",
+          "action": "Spend everything above $5,000. Ch 1 checking cap is $15,000 (big sales can go pending)."
+        },
+        "weapons_tattoos": {
+          "category": "Ammu-Nation weapons (Blue) + attachments, unique weapons (Yellow), tattoos",
+          "status": "KEPT",
+          "action": "Prioritize pistols/SMGs (great in cars), suppressors, extended mags & tattoos."
+        },
+        "relationships_collections": {
+          "category": "Lucia relationship, Criminal Profile choices & trading cards",
+          "status": "KEPT",
+          "action": "All trading cards stay recorded under Progress → Collections."
+        },
+        "store_clothes": {
+          "category": "Regular store-bought clothes",
+          "status": "LOST",
+          "action": "Don't waste cash on clothes! Confirmed by Reddit: your Ch 1 wardrobe burns/empties in Ch 2 (some early IGN/PowerPyx guides got this wrong)."
+        },
+        "ganado_car": {
+          "category": "Jason's Ganado car (+ mods)",
+          "status": "LOST",
+          "action": "Don't waste money upgrading the Ganado in Chapter 1."
+        },
+        "jason_house": {
+          "category": "Jason's house & house repairs",
+          "status": "LOST",
+          "action": "Don't spend money repairing the Key Lento house — access ends after Tourist Trap."
+        },
+        "ultimate_extras": {
+          "category": "Ultimate Edition extras (Dinka Enduro, Crest Kayak, Ganado Retro Build)",
+          "status": "CH 1 ONLY",
+          "action": "Enjoy them in Ch 1 (Retro Build can be installed free at Coastal Auto Care, Key Lento) before Tourist Trap."
+        }
+      },
+      "brianMailboxNote": {
+        "title": "Brian's Mailbox Trick",
+        "badge": "Risky Speculation",
+        "body": "Some Reddit players (21 Dec 2026) claim that leaving Brian's lockup payout uncollected in the mailbox lets you grab it in Chapter 2. However, guides like Output Lag advise collecting it before Tourist Trap. Treat this as risky speculation — the safest play is still locking $5,000 in Family Savings and converting the rest into permanent guns & tattoos."
+      },
+      "platinumNote": "0 missable trophies for Platinum (confirmed by PowerPyx & community). Missing 1–2 Chapter 1 cosmetics won't lock you out of 100% or Platinum."
+    }
+  }
+}
