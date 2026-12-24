@@ -1,0 +1,67 @@
+name: GTA 6 Weekly Discovery Radar
+
+on:
+  schedule:
+    # Runs every Sunday at 09:00 MYT (01:00 UTC)
+    - cron: '0 1 * * 0'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Chapter scope (unlocked_only prevents spoilers from locked chapters)'
+        type: choice
+        default: unlocked_only
+        options:
+          - unlocked_only
+          - all_chapters
+      model:
+        description: 'Gemini model with Google Search grounding'
+        type: string
+        default: 'gemini-3.5-flash-lite'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Gemini Discovery Radar
+        id: radar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          RADAR_SCOPE: ${{ inputs.scope || 'unlocked_only' }}
+        run: node scripts/radar.mjs
+
+      - name: PR Gate — Validate JSON Schema, Translations & Unit Tests
+        if: steps.radar.outputs.changed == 'true'
+        run: node --test tests/data.test.mjs tests/state.test.mjs tests/radar.test.mjs
+
+      - name: Open Pull Request for Human Review
+        if: steps.radar.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT_VERSION: ${{ steps.radar.outputs.next_version }}
+          ADDED_COUNT: ${{ steps.radar.outputs.added_count }}
+        run: |
+          BRANCH="radar/$(date -u +%Y-%m-%d)-${GITHUB_RUN_NUMBER}"
+          git config user.name "leonida-radar[bot]"
+          git config user.email "leonida-radar[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/chapters.json data/chapters-en.json
+          git commit -m "data(radar): update v${NEXT_VERSION} (${ADDED_COUNT} new discoveries)"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "GTA 6 Radar Update v${NEXT_VERSION} (+${ADDED_COUNT} discoveries)" \
+            --body-file radar-pr-body.md

@@ -775,6 +775,117 @@ select {
   color: #67E8F9;
 }
 
+.badge--new {
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.28), rgba(34, 211, 238, 0.24));
+  border: 1px solid var(--accent-coral-border);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Non-Blocking Update Banner */
+.update-banner {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 0% 50%, rgba(255, 77, 141, 0.16), transparent 60%),
+    radial-gradient(circle at 100% 50%, rgba(34, 211, 238, 0.14), transparent 60%),
+    var(--bg-surface);
+  border: 1px solid var(--accent-cyan-border);
+  box-shadow: var(--inner-highlight), var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.update-banner-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.update-banner-text strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.update-banner-text span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.update-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.update-view-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-fast) ease;
+}
+
+.update-view-btn:active {
+  transform: scale(0.95);
+}
+
+.update-dismiss-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.updates-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 6px;
+}
+
+.changelog-entry {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}
+
+.changelog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  margin-bottom: 5px;
+}
+
+.changelog-summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
 .tier-dot {
   width: 7px;
   height: 7px;

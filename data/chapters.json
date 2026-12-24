@@ -1,7 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "23 Dis 2026",
+  "dataVersion": 1,
+  "lastVerified": "24 Dis 2026",
   "patchBaseline": "Patch 1.003.000+",
+  "changelog": [],
   "sources": [
     "IGN",
     "PowerPyx",

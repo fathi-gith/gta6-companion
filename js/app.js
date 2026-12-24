@@ -2,6 +2,7 @@ import { localizeChapter, localizeDbMetadata, normalizeLang, t } from './i18n.js
 import {
   createDefaultUserState,
   evaluateSavings,
+  getUnseenUpdateSummary,
   markMissionsBeforeDone,
   sanitizeExternalUrl,
   searchItems,
@@ -22,6 +23,7 @@ import {
   renderMissionPicker,
   renderSearchResults,
   renderSettingsDialog,
+  renderUpdatesDialog,
   showToast,
   updateSavingsReadoutLive
 } from './ui.js';
@@ -314,6 +316,7 @@ function bindEvents() {
   wireDialogLightDismiss('settings-dialog');
   wireDialogLightDismiss('confirm-dialog');
   wireDialogLightDismiss('map-dialog');
+  wireDialogLightDismiss('updates-dialog');
   wireHoldToConfirmReset();
 
   // Mission Picker: filter, mark done, bulk mark before current, or select current mission
@@ -432,6 +435,41 @@ function bindEvents() {
     });
   });
 
+  // Updates Dialog actions (jump to new item or mark all read)
+  const updatesDialog = document.getElementById('updates-dialog');
+  updatesDialog.addEventListener('click', (e) => {
+    const { lang, db, chapter } = getViewModels();
+    const jumpBtn = e.target.closest('[data-update-jump-item]');
+    if (jumpBtn) {
+      const targetTab = jumpBtn.dataset.updateJumpTab || 'timeline';
+      const itemId = jumpBtn.dataset.updateJumpItem;
+      closeDialogAnimated(updatesDialog);
+      userState.activeTab = targetTab;
+      userState.hideCompleted = false;
+      persistAndRender({ preserveScroll: false, transition: 'fade' });
+      requestAnimationFrame(() => {
+        const card = document.querySelector(`[data-item-id="${CSS.escape(itemId)}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('item-card--flash');
+          setTimeout(() => card.classList.remove('item-card--flash'), 400);
+        }
+      });
+      return;
+    }
+
+    if (e.target.closest('[data-mark-updates-read]')) {
+      const summary = getUnseenUpdateSummary(db, chapter, userState);
+      userState.lastSeenDataVersion = summary.latestVersion;
+      userState.dismissedNewIds = Array.from(
+        new Set([...(userState.dismissedNewIds || []), ...summary.allActiveNewIds])
+      );
+      closeDialogAnimated(updatesDialog);
+      persistAndRender({ preserveScroll: true });
+      showToast(t(lang, 'toastUpdatesRead'));
+    }
+  });
+
   // Main content delegated clicks
   const main = document.getElementById('main-content');
   main.addEventListener('click', (e) => {
@@ -500,6 +538,18 @@ function bindEvents() {
     if (lootFilterBtn) {
       userState.lootFilter = lootFilterBtn.dataset.lootFilter;
       persistAndRender({ preserveScroll: true, transition: 'fade' });
+      return;
+    }
+
+    if (e.target.closest('[data-open-updates]')) {
+      renderUpdatesDialog(db, chapter, userState);
+      openDialogAnimated(document.getElementById('updates-dialog'));
+      return;
+    }
+
+    if (e.target.closest('[data-dismiss-update-banner]')) {
+      userState.lastSeenDataVersion = Number(db.dataVersion) || 1;
+      persistAndRender({ preserveScroll: true });
       return;
     }
 

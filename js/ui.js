@@ -8,6 +8,8 @@ import {
   getChapterProgress,
   getLockoutSummary,
   getTimelineBuckets,
+  getUnseenUpdateSummary,
+  isItemNew,
   sanitizeExternalUrl
 } from './state.js';
 
@@ -85,7 +87,7 @@ function renderMapActionHtml(item, lang) {
 }
 
 function renderItemCard(item, options) {
-  const { isChecked, tone = '', mapProviders, showCheckbox = true, lang = 'ms' } = options;
+  const { isChecked, isNew = false, tone = '', mapProviders, showCheckbox = true, lang = 'ms' } = options;
   const baseTone = tone
     ? `item-card--${tone}`
     : item.weaponTier === 'yellow'
@@ -145,6 +147,7 @@ function renderItemCard(item, options) {
             }
           </div>
           <div class="badge-row">
+            ${isNew ? `<span class="badge badge--new">${escapeHtml(t(lang, 'newBadge'))}</span>` : ''}
             ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
             ${!showCheckbox ? `<span class="badge badge--window">${escapeHtml(t(lang, 'optionalInfoBadge'))}</span>` : ''}
             ${renderWeaponBadge(item, lang)}
@@ -169,6 +172,7 @@ export function patchItemCheckInPlace(itemId, isChecked, lang = 'ms') {
     if (isChecked) {
       if (baseTone) card.classList.remove(baseTone);
       card.classList.add('item-card--checked', 'item-card--flash');
+      card.querySelector('.badge--new')?.remove();
       setTimeout(() => card.classList.remove('item-card--flash'), 360);
     } else {
       card.classList.remove('item-card--checked', 'item-card--flash');
@@ -243,6 +247,7 @@ export function renderChrome(lang) {
 
   setHtml('mission-dialog-hint', t(safeLang, 'missionDialogHint'));
   setText('settings-dialog-title', t(safeLang, 'settingsDialogTitle'));
+  setText('updates-dialog-title', t(safeLang, 'updatesDialogTitle'));
   setText('search-dialog-title', t(safeLang, 'searchDialogTitle'));
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.placeholder = t(safeLang, 'searchPlaceholder');
@@ -315,6 +320,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                 .map((item) =>
                   renderItemCard(item, {
                     isChecked: completedSet.has(item.id),
+                    isNew: isItemNew(item, db, userState),
                     tone: 'now',
                     mapProviders: db.mapProviders,
                     showCheckbox: item.trackable !== false || item.isCustom,
@@ -343,6 +349,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
               .map((item) =>
                 renderItemCard(item, {
                   isChecked: completedSet.has(item.id),
+                  isNew: isItemNew(item, db, userState),
                   tone: group.urgent ? 'urgent' : '',
                   mapProviders: db.mapProviders,
                   showCheckbox: item.trackable !== false || item.isCustom,
@@ -545,6 +552,7 @@ function renderLootTab(db, chapter, userState) {
               .map((item) =>
                 renderItemCard(item, {
                   isChecked: completedSet.has(item.id),
+                  isNew: isItemNew(item, db, userState),
                   mapProviders: db.mapProviders,
                   showCheckbox: item.trackable !== false || item.isCustom,
                   lang
@@ -812,6 +820,71 @@ function renderNotesTab(db, chapter, userState) {
   `;
 }
 
+function renderUpdateBanner(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const summary = getUnseenUpdateSummary(db, chapter, userState);
+  if (!summary.hasUpdate) return '';
+  const desc =
+    summary.visibleNewItems.length > 0
+      ? t(lang, 'updateBannerDesc', { count: summary.visibleNewItems.length })
+      : t(lang, 'updateBannerPatchOnly');
+  return `
+    <div class="update-banner" role="region" aria-label="${escapeHtml(t(lang, 'updatesDialogTitle'))}">
+      <div class="update-banner-text">
+        <strong>${escapeHtml(t(lang, 'updateBannerTitle', { version: summary.latestVersion }))}</strong>
+        <span>${escapeHtml(desc)}</span>
+      </div>
+      <div class="update-banner-actions">
+        <button type="button" class="update-view-btn" data-open-updates>${escapeHtml(t(lang, 'updateViewBtn'))}</button>
+        <button type="button" class="update-dismiss-btn" data-dismiss-update-banner aria-label="Tutup">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderUpdatesDialog(db, chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const container = document.getElementById('updates-content');
+  if (!container) return;
+  const summary = getUnseenUpdateSummary(db, chapter, userState);
+
+  const entriesHtml = summary.entries
+    .map((entry) => {
+      const text = lang === 'en' ? entry.summaryEn || entry.summaryMs : entry.summaryMs || entry.summaryEn;
+      return `
+        <div class="changelog-entry">
+          <div class="changelog-meta">
+            <span>v${entry.version} · ${escapeHtml(entry.patchBaseline || db.patchBaseline)}</span>
+            <span>${escapeHtml(entry.date || '')}</span>
+          </div>
+          <p class="changelog-summary">${escapeHtml(text || '')}</p>
+        </div>
+      `;
+    })
+    .join('');
+
+  const itemsHtml = summary.visibleNewItems
+    .map((item) => {
+      const primaryTab = item.tabs?.[0] || 'timeline';
+      return `
+        <button type="button" class="search-hit" data-update-jump-item="${escapeHtml(item.id)}" data-update-jump-tab="${escapeHtml(primaryTab)}">
+          <strong>${escapeHtml(item.title)}</strong>
+          <p>${escapeHtml(item.summary || '')}</p>
+        </button>
+      `;
+    })
+    .join('');
+
+  container.innerHTML = `
+    ${entriesHtml}
+    ${itemsHtml ? `<div class="card-stack">${itemsHtml}</div>` : ''}
+    <p class="card-details" style="margin: 0;">${escapeHtml(t(lang, 'updatesSpoilerSafeNote'))}</p>
+    <button type="button" class="btn btn-primary" data-mark-updates-read>${escapeHtml(t(lang, 'updatesMarkReadBtn'))}</button>
+  `;
+}
+
 export function renderMainContent(db, chapter, userState, options = {}) {
   const { transition = 'none', justUnmaskedId = null } = options;
   const main = document.getElementById('main-content');
@@ -826,6 +899,8 @@ export function renderMainContent(db, chapter, userState, options = {}) {
     html = renderTimelineTab(db, chapter, userState, justUnmaskedId);
   }
 
+  const bannerHtml = renderUpdateBanner(db, chapter, userState);
+
   const stageCls =
     transition === 'right'
       ? 'tab-stage tab-stage--from-right'
@@ -835,7 +910,7 @@ export function renderMainContent(db, chapter, userState, options = {}) {
           ? 'tab-stage tab-stage--fade'
           : 'tab-stage';
 
-  main.innerHTML = `<div class="${stageCls}">${html}</div>`;
+  main.innerHTML = `<div class="${stageCls}">${bannerHtml}${html}</div>`;
   updateNavIndicator(userState.activeTab);
 }
 

@@ -35,6 +35,15 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
 
   base.hideCompleted = Boolean(raw.hideCompleted);
 
+  const seenVer = Number(raw.lastSeenDataVersion);
+  if (Number.isInteger(seenVer) && seenVer >= 1) {
+    base.lastSeenDataVersion = seenVer;
+  }
+
+  if (Array.isArray(raw.dismissedNewIds)) {
+    base.dismissedNewIds = [...new Set(raw.dismissedNewIds.filter((x) => typeof x === 'string' && x.length > 0))];
+  }
+
   if (Array.isArray(raw.completedIds)) {
     base.completedIds = [...new Set(raw.completedIds.filter((x) => typeof x === 'string' && x.length > 0))];
   }

@@ -19,6 +19,8 @@ import {
   searchItems,
   sanitizeExternalUrl,
   buildMapEmbedUrl,
+  isItemNew,
+  getUnseenUpdateSummary,
   escapeHtml
 } from '../js/state.js';
 
@@ -301,4 +303,68 @@ test('buildMapEmbedUrl builds exact dark auto-pinpoint URLs and rejects invalid 
     buildMapEmbedUrl({ mapgenieId: '123&evil=1' }, db.mapProviders),
     'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark'
   );
+});
+
+test('Smart NEW badge & unseen update summary respect completion, dismiss, 14-day expiry, and Spoiler Shield', () => {
+  const mockDb = {
+    dataVersion: 2,
+    changelog: [
+      {
+        version: 2,
+        date: '2026-12-28',
+        patchBaseline: 'Patch 1.004.000',
+        summaryMs: '2 penemuan baru ditambah',
+        summaryEn: '2 new discoveries added',
+        addedIds: ['new_safe_item', 'new_spoiler_item']
+      }
+    ]
+  };
+  const mockChapter = {
+    defaultMissionOrder: 16,
+    items: [
+      {
+        id: 'new_safe_item',
+        title: 'Key Lento Pier Stash',
+        tabs: ['loot'],
+        addedInVersion: 2,
+        addedAt: '2026-12-28',
+        spoilerSensitive: false
+      },
+      {
+        id: 'new_spoiler_item',
+        title: 'Secret #21 Item',
+        tabs: ['timeline'],
+        availableFrom: 21,
+        addedInVersion: 2,
+        addedAt: '2026-12-28',
+        spoilerSensitive: true
+      }
+    ]
+  };
+
+  const state = createDefaultUserState(16);
+  const nowDay5 = new Date('2027-01-02T12:00:00Z'); // 5 days later: still NEW!
+  const nowDay20 = new Date('2027-01-17T12:00:00Z'); // 20 days later: auto-expired!
+
+  // Day 5: visible safe item is NEW, future spoiler is strictly hidden
+  assert.equal(isItemNew(mockChapter.items[0], mockDb, state, nowDay5), true);
+  assert.equal(isItemNew(mockChapter.items[1], mockDb, state, nowDay5), false);
+
+  const summary = getUnseenUpdateSummary(mockDb, mockChapter, state, nowDay5);
+  assert.equal(summary.hasUpdate, true);
+  assert.equal(summary.visibleNewItems.length, 1);
+  assert.equal(summary.visibleNewItems[0].id, 'new_safe_item');
+
+  // Checking item off immediately clears its NEW badge
+  state.completedIds = ['new_safe_item'];
+  assert.equal(isItemNew(mockChapter.items[0], mockDb, state, nowDay5), false);
+
+  // Dismissing clears NEW badge even if unchecked
+  state.completedIds = [];
+  state.dismissedNewIds = ['new_safe_item'];
+  assert.equal(isItemNew(mockChapter.items[0], mockDb, state, nowDay5), false);
+
+  // Day 20 (>14 days): auto-expires even if untouched
+  state.dismissedNewIds = [];
+  assert.equal(isItemNew(mockChapter.items[0], mockDb, state, nowDay20), false);
 });

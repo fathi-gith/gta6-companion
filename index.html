@@ -225,6 +225,22 @@
     </div>
   </dialog>
 
+  <!-- What's New / Radar Update Top Sheet -->
+  <dialog id="updates-dialog" class="sheet-dialog sheet-dialog--top" aria-modal="true" aria-labelledby="updates-dialog-title">
+    <div class="sheet-header">
+      <h2 id="updates-dialog-title">Kemas Kini Terkini</h2>
+      <button type="button" class="icon-btn" data-close-dialog="updates-dialog" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-scroll">
+      <div id="updates-content" class="updates-content"></div>
+    </div>
+    <div class="sheet-handle sheet-handle--bottom" aria-hidden="true"></div>
+  </dialog>
+
   <!-- Toast Notification Region -->
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 

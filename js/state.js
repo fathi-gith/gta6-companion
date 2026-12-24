@@ -1,6 +1,7 @@
 import { normalizeLang, t } from './i18n.js';
 
 export const SAVINGS_CAP = 5000;
+export const NEW_BADGE_MAX_DAYS = 14;
 
 export function createDefaultUserState(defaultMissionOrder = 16) {
   return {
@@ -12,11 +13,80 @@ export function createDefaultUserState(defaultMissionOrder = 16) {
     lootFilter: 'all',
     missionFilter: 'all',
     hideCompleted: false,
+    lastSeenDataVersion: 1,
+    dismissedNewIds: [],
     completedIds: [],
     completedMissions: [],
     revealedSpoilers: [],
     savingsAmount: 0,
     customItems: []
+  };
+}
+
+export function isItemNew(item, db, userState, nowDate = new Date()) {
+  if (!item || item.isCustom) return false;
+  const addedIn = Number(item.addedInVersion);
+  if (!Number.isInteger(addedIn) || addedIn <= 1) return false;
+
+  const completed = userState?.completedIds || [];
+  if (completed.includes(item.id)) return false;
+
+  const dismissed = userState?.dismissedNewIds || [];
+  if (dismissed.includes(item.id)) return false;
+
+  const currentMission = Number(userState?.currentMissionOrder) || 16;
+  const revealed = userState?.revealedSpoilers || [];
+  if (isSpoilerLocked(item, currentMission, revealed)) return false;
+
+  if (typeof item.addedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.addedAt)) {
+    const addedMs = Date.parse(`${item.addedAt}T00:00:00Z`);
+    const nowMs = nowDate instanceof Date ? nowDate.getTime() : Date.parse(String(nowDate));
+    if (Number.isFinite(addedMs) && Number.isFinite(nowMs)) {
+      const ageDays = (nowMs - addedMs) / 86_400_000;
+      if (ageDays > NEW_BADGE_MAX_DAYS) return false;
+    }
+  }
+
+  return true;
+}
+
+export function getUnseenUpdateSummary(db, chapter, userState, nowDate = new Date()) {
+  const latestVersion = Number(db?.dataVersion) || 1;
+  const seenVersion = Number(userState?.lastSeenDataVersion) || 0;
+  const entries = (db?.changelog || []).filter((c) => Number(c.version) > seenVersion);
+
+  const currentMission = Number(userState?.currentMissionOrder) || chapter?.defaultMissionOrder || 16;
+  const revealed = userState?.revealedSpoilers || [];
+  const itemsById = new Map((chapter?.items || []).map((i) => [i.id, i]));
+
+  const addedIdSet = new Set();
+  for (const entry of entries) {
+    for (const id of entry.addedIds || []) {
+      addedIdSet.add(id);
+    }
+  }
+
+  const visibleNewItems = [];
+  for (const id of addedIdSet) {
+    const item = itemsById.get(id);
+    if (!item) continue;
+    // Strictly never leak spoiler-locked items in What's New
+    if (isSpoilerLocked(item, currentMission, revealed)) continue;
+    visibleNewItems.push(item);
+  }
+
+  // Also include any active isItemNew items for badge-dismiss helper
+  const allActiveNewIds = (chapter?.items || [])
+    .filter((i) => isItemNew(i, db, userState, nowDate))
+    .map((i) => i.id);
+
+  const hasUpdate = latestVersion > seenVersion && (entries.length > 0 || visibleNewItems.length > 0);
+  return {
+    hasUpdate,
+    latestVersion,
+    entries,
+    visibleNewItems,
+    allActiveNewIds
   };
 }
 
