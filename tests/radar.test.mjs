@@ -86,10 +86,11 @@ test('applyRadarFindings deduplicates existing items, rejects locked chapters, s
     ]
   };
 
+  const expectedNext = (Number(db.dataVersion) || 1) + 1;
   const result = applyRadarFindings(db, enPack, findings, '2026-12-28');
   assert.equal(result.changed, true);
-  assert.equal(result.nextVersion, 2);
-  assert.equal(result.db.dataVersion, 2);
+  assert.equal(result.nextVersion, expectedNext);
+  assert.equal(result.db.dataVersion, expectedNext);
   assert.equal(result.db.patchBaseline, 'Patch 1.004.000');
   assert.equal(result.addedItems.length, 1);
   assert.equal(result.rejectedItems.length, 2);
@@ -98,19 +99,19 @@ test('applyRadarFindings deduplicates existing items, rejects locked chapters, s
   const added = result.db.chapters[0].items.find((i) => i.id === 'key_lento_jetty_safe');
   assert.ok(added);
   assert.equal(added.addedAt, '2026-12-28');
-  assert.equal(added.addedInVersion, 2);
+  assert.equal(added.addedInVersion, expectedNext);
   assert.equal(result.enPack.chapters.ch1.items.key_lento_jetty_safe.title, 'Hidden Safe Under Key Lento Jetty');
 
   // Unsafe source stripped
   assert.deepEqual(result.addedItems[0].sources, ['https://www.ign.com/wikis/gta-6']);
 
   // Changelog populated
-  assert.equal(result.db.changelog[0].version, 2);
+  assert.equal(result.db.changelog[0].version, expectedNext);
   assert.deepEqual(result.db.changelog[0].addedIds, ['key_lento_jetty_safe']);
 
   // PR markdown renders cleanly
   const md = buildPrMarkdown(result, findings, ['https://powerpyx.com/gta-6']);
-  assert.ok(md.includes('Data v2'));
+  assert.ok(md.includes(`Data v${expectedNext}`));
   assert.ok(md.includes('key_lento_jetty_safe'));
   assert.ok(md.includes('https://powerpyx.com/gta-6'));
 });
