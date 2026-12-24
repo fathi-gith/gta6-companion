@@ -10,8 +10,25 @@ import {
   sanitizeExternalUrl
 } from './state.js';
 
-const CHECK_ICON = `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const CHEVRON_ICON = `<svg class="accordion-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICONS = {
+  check: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  circle: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2"/></svg>`,
+  chevron: `<svg class="accordion-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  verified: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L16 5v5c0 3.7-2.6 6.4-6 7.5-3.4-1.1-6-3.8-6-7.5V5l6-2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 10.2l1.8 1.8 3.6-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  warn: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2L17.5 16.5H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.2v3.6M10 14.3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  patch: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.8 4.2a3.8 3.8 0 0 0-4.9 4.9L3.8 13.2a1.7 1.7 0 1 0 2.4 2.4l4.1-4.1a3.8 3.8 0 0 0 4.9-4.9l-2 2-2.4-2.4 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  bolt: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 2.5L4.5 11h5l-1 6.5L15.5 9h-5l.5-6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  lock: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  unlock: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 5.6-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  pin: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17.2s5.2-4.6 5.2-8.7a5.2 5.2 0 1 0-10.4 0c0 4.1 5.2 8.7 5.2 8.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="1.8" stroke="currentColor" stroke-width="1.7"/></svg>`,
+  route: `<svg class="ui-icon ui-icon--md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="5" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 15h3a2 2 0 0 0 2-2V7a2 2 0 0 1 2-2h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  trophy: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 3.5h7v4a3.5 3.5 0 0 1-7 0v-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 5H4a1.5 1.5 0 0 0 0 3h2.5M13.5 5H16a1.5 1.5 0 0 1 0 3h-2.5M10 11v4.5M7 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  copy: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  play: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4.8L15.2 10l-8.7 5.2V4.8Z" fill="currentColor"/></svg>`,
+  history: `<svg class="ui-icon ui-icon--md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="M10 6.5V10l2.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
+};
+
+const TAB_INDEX = { timeline: 0, loot: 1, prep: 2, notes: 3 };
 
 function renderConfidenceBadge(item, lang) {
   const cls =
@@ -20,17 +37,22 @@ function renderConfidenceBadge(item, lang) {
       : item.confidence === 'speculation'
         ? 'badge--speculation'
         : 'badge--verified';
-  const icon = item.confidence === 'patch' ? '🔧' : item.confidence === 'speculation' ? '⚠️' : '✅';
+  const icon =
+    item.confidence === 'patch'
+      ? ICONS.patch
+      : item.confidence === 'speculation'
+        ? ICONS.warn
+        : ICONS.verified;
   const fallback = lang === 'en' ? 'Verified' : 'Disahkan';
   return `<span class="badge ${cls}">${icon} ${escapeHtml(item.confidenceLabel || fallback)}</span>`;
 }
 
 function renderWeaponBadge(item, lang) {
   if (item.weaponTier === 'yellow') {
-    return `<span class="badge badge--yellow">${escapeHtml(t(lang, 'uniqueYellow'))}</span>`;
+    return `<span class="badge badge--yellow"><span class="tier-dot tier-dot--gold"></span>${escapeHtml(t(lang, 'uniqueYellow'))}</span>`;
   }
   if (item.weaponTier === 'blue') {
-    return `<span class="badge badge--blue">${escapeHtml(t(lang, 'storeBlue'))}</span>`;
+    return `<span class="badge badge--blue"><span class="tier-dot tier-dot--blue"></span>${escapeHtml(t(lang, 'storeBlue'))}</span>`;
   }
   return '';
 }
@@ -59,7 +81,7 @@ function renderMapBlock(item, mapProviders, lang) {
 
   return `
     <div class="map-block">
-      ${item.mapHint ? `<p class="map-hint">📍 ${escapeHtml(item.mapHint)}</p>` : ''}
+      ${item.mapHint ? `<p class="map-hint">${ICONS.pin}<span>${escapeHtml(item.mapHint)}</span></p>` : ''}
       <div class="map-links">${links.join('')}</div>
     </div>
   `;
@@ -67,15 +89,14 @@ function renderMapBlock(item, mapProviders, lang) {
 
 function renderItemCard(item, options) {
   const { isChecked, tone = '', mapProviders, showCheckbox = true, lang = 'ms' } = options;
-  const toneClass = isChecked
-    ? 'item-card--checked'
-    : tone
-      ? `item-card--${tone}`
-      : item.weaponTier === 'yellow'
-        ? 'item-card--gold'
-        : item.weaponTier === 'blue'
-          ? 'item-card--blue'
-          : '';
+  const baseTone = tone
+    ? `item-card--${tone}`
+    : item.weaponTier === 'yellow'
+      ? 'item-card--gold'
+      : item.weaponTier === 'blue'
+        ? 'item-card--blue'
+        : '';
+  const stateClass = isChecked ? 'item-card--checked' : baseTone;
 
   const copyBlock = item.copyCode
     ? `
@@ -84,17 +105,17 @@ function renderItemCard(item, options) {
           <span class="code-label">${escapeHtml(item.copyCodeLabel || t(lang, 'codeFallbackLabel'))}</span>
           <span class="code-value">${escapeHtml(item.copyCode)}</span>
         </div>
-        <button type="button" class="copy-btn" data-copy-code="${escapeHtml(item.copyCode)}">${escapeHtml(t(lang, 'copyCodeBtn'))}</button>
+        <button type="button" class="copy-btn" data-copy-code="${escapeHtml(item.copyCode)}">${ICONS.copy}${escapeHtml(t(lang, 'copyCodeBtn'))}</button>
       </div>
     `
     : '';
 
   return `
-    <article class="item-card ${toneClass}" data-item-id="${escapeHtml(item.id)}">
+    <article class="item-card ${stateClass}" data-item-id="${escapeHtml(item.id)}" data-base-tone="${escapeHtml(baseTone)}">
       <div class="card-main">
         ${
           showCheckbox
-            ? `<button type="button" class="check-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}" aria-label="${escapeHtml(t(lang, 'markDone'))} ${escapeHtml(item.title)}">${CHECK_ICON}</button>`
+            ? `<button type="button" class="check-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}" aria-label="${escapeHtml(t(lang, 'markDone'))} ${escapeHtml(item.title)}">${ICONS.check}</button>`
             : ''
         }
         <div class="card-body">
@@ -120,7 +141,8 @@ function renderItemCard(item, options) {
               ? `
                 <div class="card-action-row">
                   <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
-                    ${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}
+                    ${isChecked ? ICONS.check : ICONS.circle}
+                    <span>${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}</span>
                   </button>
                 </div>
               `
@@ -130,6 +152,59 @@ function renderItemCard(item, options) {
       </div>
     </article>
   `;
+}
+
+export function patchItemCheckInPlace(itemId, isChecked, lang = 'ms') {
+  const safeLang = normalizeLang(lang);
+  const cards = document.querySelectorAll(`[data-item-id="${CSS.escape(itemId)}"]`);
+  cards.forEach((card) => {
+    const baseTone = card.dataset.baseTone || '';
+    if (isChecked) {
+      if (baseTone) card.classList.remove(baseTone);
+      card.classList.add('item-card--checked', 'item-card--flash');
+      setTimeout(() => card.classList.remove('item-card--flash'), 360);
+    } else {
+      card.classList.remove('item-card--checked', 'item-card--flash');
+      if (baseTone) card.classList.add(baseTone);
+    }
+
+    const checkBtn = card.querySelector('.check-btn[data-toggle-check]');
+    if (checkBtn) {
+      checkBtn.classList.toggle('is-checked', isChecked);
+      checkBtn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+      if (isChecked) {
+        checkBtn.classList.remove('is-just-checked');
+        void checkBtn.offsetWidth;
+        checkBtn.classList.add('is-just-checked');
+      } else {
+        checkBtn.classList.remove('is-just-checked');
+      }
+    }
+
+    const pillBtn = card.querySelector('.done-pill-btn[data-toggle-check]');
+    if (pillBtn) {
+      pillBtn.classList.toggle('is-checked', isChecked);
+      pillBtn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+      pillBtn.innerHTML = `${isChecked ? ICONS.check : ICONS.circle}<span>${escapeHtml(isChecked ? t(safeLang, 'doneCheck') : t(safeLang, 'markDone'))}</span>`;
+    }
+  });
+}
+
+export function updateNavIndicator(activeTab) {
+  const idx = TAB_INDEX[activeTab] ?? 0;
+  const indicator = document.getElementById('nav-indicator');
+  if (indicator) {
+    indicator.style.transform = `translateX(${idx * 100}%)`;
+  }
+  document.querySelectorAll('#bottom-nav .nav-tab').forEach((btn) => {
+    const active = btn.dataset.tab === activeTab;
+    btn.classList.toggle('is-active', active);
+    if (active) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
 }
 
 export function renderChrome(lang) {
@@ -159,10 +234,8 @@ export function renderChrome(lang) {
   setText('nav-label-prep', t(safeLang, 'navPrep'));
   setText('nav-label-notes', t(safeLang, 'navNotes'));
 
-  setText('mission-dialog-kicker', t(safeLang, 'missionDialogKicker'));
   setHtml('mission-dialog-hint', t(safeLang, 'missionDialogHint'));
-  setText('settings-dialog-kicker', t(safeLang, 'settingsDialogKicker'));
-  setText('search-dialog-kicker', t(safeLang, 'searchDialogKicker'));
+  setText('settings-dialog-title', t(safeLang, 'settingsDialogTitle'));
   setText('search-dialog-title', t(safeLang, 'searchDialogTitle'));
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.placeholder = t(safeLang, 'searchPlaceholder');
@@ -170,7 +243,7 @@ export function renderChrome(lang) {
   setText('confirm-dialog-title', t(safeLang, 'confirmTitle'));
   setText('confirm-dialog-body', t(safeLang, 'confirmBody'));
   setText('confirm-cancel-btn', t(safeLang, 'confirmCancel'));
-  setText('confirm-reset-btn', t(safeLang, 'confirmReset'));
+  setText('confirm-reset-label', t(safeLang, 'confirmReset'));
 }
 
 export function renderHeader(db, chapter, userState) {
@@ -187,14 +260,14 @@ export function renderHeader(db, chapter, userState) {
   const lockouts = getLockoutSummary(chapter, userState.currentMissionOrder);
   const stripEl = document.getElementById('lockout-strip');
   if (lockouts.length === 0) {
-    stripEl.innerHTML = `<span class="lockout-pill lockout-pill--critical">${escapeHtml(t(lang, 'finalPhase'))}</span>`;
+    stripEl.innerHTML = `<span class="lockout-pill lockout-pill--critical">${ICONS.warn}${escapeHtml(t(lang, 'finalPhase'))}</span>`;
   } else {
     stripEl.innerHTML = lockouts
       .map((l) => {
         const cls =
           l.severity === 'point_of_no_return' || l.remaining <= 1 ? 'lockout-pill--critical' : '';
-        const icon = l.severity === 'point_of_no_return' ? '🚨' : '⚡';
-        return `<span class="lockout-pill ${cls}">${icon} ${escapeHtml(t(lang, 'missionsTo', { count: l.remaining, title: l.title }))}</span>`;
+        const icon = l.severity === 'point_of_no_return' ? ICONS.warn : ICONS.bolt;
+        return `<span class="lockout-pill ${cls}">${icon}${escapeHtml(t(lang, 'missionsTo', { count: l.remaining, title: l.title }))}</span>`;
       })
       .join('');
   }
@@ -212,7 +285,7 @@ export function renderHeader(db, chapter, userState) {
   });
 }
 
-function renderTimelineTab(db, chapter, userState) {
+function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
   const lang = normalizeLang(userState.lang);
   const buckets = getTimelineBuckets(chapter, userState);
   const completedSet = new Set(userState.completedIds || []);
@@ -287,17 +360,18 @@ function renderTimelineTab(db, chapter, userState) {
               return `
                 <article class="spoiler-card" data-item-id="${escapeHtml(item.id)}">
                   <div class="spoiler-top">
-                    <h3 class="spoiler-title">🔒 ${escapeHtml(item.spoilerMaskTitle || t(lang, 'spoilerMaskFallback'))}</h3>
+                    <h3 class="spoiler-title">${ICONS.lock}<span>${escapeHtml(item.spoilerMaskTitle || t(lang, 'spoilerMaskFallback'))}</span></h3>
                     <button type="button" class="btn btn-ghost" data-toggle-spoiler="${escapeHtml(item.id)}">${escapeHtml(t(lang, 'revealDetails'))}</button>
                   </div>
                   <p class="spoiler-note">${t(lang, 'spoilerLockHint', { mission: item.availableFrom })}</p>
                 </article>
               `;
             }
+            const unmaskCls = justUnmaskedId === item.id ? 'spoiler-card--unmasked' : '';
             return `
-              <div class="spoiler-card">
+              <div class="spoiler-card ${unmaskCls}">
                 <div class="spoiler-top" style="margin-bottom: 10px;">
-                  <span class="badge badge--speculation">${escapeHtml(t(lang, 'spoilerRevealedBadge'))}</span>
+                  <span class="badge badge--speculation">${ICONS.unlock}${escapeHtml(t(lang, 'spoilerRevealedBadge'))}</span>
                   <button type="button" class="btn btn-ghost" data-toggle-spoiler="${escapeHtml(item.id)}">${escapeHtml(t(lang, 'hideAgain'))}</button>
                 </div>
                 ${renderItemCard(item, {
@@ -315,8 +389,8 @@ function renderTimelineTab(db, chapter, userState) {
             ? `
               <div class="chapter-locked-card">
                 <div>
-                  <strong style="color: var(--text-secondary);">🔒 Chapter ${ch2.number}: ${escapeHtml(ch2.title)}</strong>
-                  <div style="font-size: 12px; margin-top: 2px;">${escapeHtml(t(lang, 'chapterLockedNote', { region: ch2.region }))}</div>
+                  <strong style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;">${ICONS.lock}<span>Chapter ${ch2.number}: ${escapeHtml(ch2.title)}</span></strong>
+                  <div style="font-size: 12px; margin-top: 3px;">${escapeHtml(t(lang, 'chapterLockedNote', { region: ch2.region }))}</div>
                 </div>
                 <span class="badge badge--window">${escapeHtml(t(lang, 'lockedPill'))}</span>
               </div>
@@ -333,8 +407,8 @@ function renderTimelineTab(db, chapter, userState) {
         <section class="section-block">
           <details class="accordion">
             <summary>
-              <span>${escapeHtml(t(lang, 'pastAccordion', { count: buckets.dahLepas.length }))}</span>
-              ${CHEVRON_ICON}
+              <span class="accordion-summary-label">${ICONS.history}<span>${escapeHtml(t(lang, 'pastAccordion', { count: buckets.dahLepas.length }))}</span></span>
+              ${ICONS.chevron}
             </summary>
             <div class="accordion-body">
               <p class="card-details" style="margin: 0 0 10px;">${escapeHtml(t(lang, 'pastReassurance'))}</p>
@@ -412,16 +486,16 @@ function renderLootTab(db, chapter, userState) {
     </div>
 
     <div class="legend-bar">
-      <div class="legend-pill legend-pill--gold"><strong>${escapeHtml(t(lang, 'legendGoldTitle'))}</strong>${escapeHtml(t(lang, 'legendGoldDesc'))}</div>
-      <div class="legend-pill legend-pill--blue"><strong>${escapeHtml(t(lang, 'legendBlueTitle'))}</strong>${escapeHtml(t(lang, 'legendBlueDesc'))}</div>
-      <div class="legend-pill legend-pill--white"><strong>${escapeHtml(t(lang, 'legendWhiteTitle'))}</strong>${escapeHtml(t(lang, 'legendWhiteDesc'))}</div>
+      <div class="legend-pill legend-pill--gold"><strong><span class="tier-dot tier-dot--gold"></span>${escapeHtml(t(lang, 'legendGoldTitle'))}</strong><div>${escapeHtml(t(lang, 'legendGoldDesc'))}</div></div>
+      <div class="legend-pill legend-pill--blue"><strong><span class="tier-dot tier-dot--blue"></span>${escapeHtml(t(lang, 'legendBlueTitle'))}</strong><div>${escapeHtml(t(lang, 'legendBlueDesc'))}</div></div>
+      <div class="legend-pill legend-pill--white"><strong><span class="tier-dot tier-dot--white"></span>${escapeHtml(t(lang, 'legendWhiteTitle'))}</strong><div>${escapeHtml(t(lang, 'legendWhiteDesc'))}</div></div>
     </div>
 
     <section class="section-block">
       <details class="accordion">
         <summary>
-          <span>${escapeHtml(t(lang, 'quickRouteTitle'))}</span>
-          ${CHEVRON_ICON}
+          <span class="accordion-summary-label">${ICONS.route}<span>${escapeHtml(t(lang, 'quickRouteTitle'))}</span></span>
+          ${ICONS.chevron}
         </summary>
         <div class="accordion-body">
           <ol class="route-list">
@@ -447,7 +521,7 @@ function renderLootTab(db, chapter, userState) {
       ${filters
         .map(
           (f) => `
-            <button type="button" class="chip ${activeFilter === f.id ? 'is-active' : ''}" data-loot-filter="${f.id}">
+            <button type="button" role="tab" aria-selected="${activeFilter === f.id ? 'true' : 'false'}" class="chip ${activeFilter === f.id ? 'is-active' : ''}" data-loot-filter="${f.id}">
               ${escapeHtml(f.label)}
             </button>
           `
@@ -543,7 +617,7 @@ function renderPrepTab(db, chapter, userState) {
     <section class="section-block">
       <div class="section-header">
         <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(t(lang, 'booksSection'))}</h2>
-        <span class="section-count">${books.filter((b) => completedSet.has(b.id)).length} / ${books.length}</span>
+        <span class="section-count" id="books-count-label">${books.filter((b) => completedSet.has(b.id)).length} / ${books.length}</span>
       </div>
       <div class="card-stack">
         ${books
@@ -576,7 +650,7 @@ function renderPrepTab(db, chapter, userState) {
           .join('')}
       </div>
       <div class="callout callout--ok" style="margin-top: 10px;">
-        🏆 <strong>${escapeHtml(t(lang, 'platinumLabel'))}</strong> ${escapeHtml(chapter.platinumNote)}
+        <span style="display: inline-flex; align-items: center; gap: 6px;">${ICONS.trophy}<strong>${escapeHtml(t(lang, 'platinumLabel'))}</strong></span> ${escapeHtml(chapter.platinumNote)}
       </div>
     </section>
 
@@ -608,7 +682,7 @@ function renderPrepTab(db, chapter, userState) {
       </div>
 
       <div class="callout callout--warn" style="margin-top: 12px;">
-        <strong>⚠️ ${escapeHtml(chapter.brianMailboxNote.title)} (${escapeHtml(chapter.brianMailboxNote.badge)}):</strong><br/>
+        <strong style="display: inline-flex; align-items: center; gap: 6px;">${ICONS.warn}<span>${escapeHtml(chapter.brianMailboxNote.title)} (${escapeHtml(chapter.brianMailboxNote.badge)})</span></strong><br/>
         ${escapeHtml(chapter.brianMailboxNote.body)}
       </div>
     </section>
@@ -729,27 +803,31 @@ function renderNotesTab(db, chapter, userState) {
   `;
 }
 
-export function renderMainContent(db, chapter, userState) {
+export function renderMainContent(db, chapter, userState, options = {}) {
+  const { transition = 'none', justUnmaskedId = null } = options;
   const main = document.getElementById('main-content');
+  let html;
   if (userState.activeTab === 'loot') {
-    main.innerHTML = renderLootTab(db, chapter, userState);
+    html = renderLootTab(db, chapter, userState);
   } else if (userState.activeTab === 'prep') {
-    main.innerHTML = renderPrepTab(db, chapter, userState);
+    html = renderPrepTab(db, chapter, userState);
   } else if (userState.activeTab === 'notes') {
-    main.innerHTML = renderNotesTab(db, chapter, userState);
+    html = renderNotesTab(db, chapter, userState);
   } else {
-    main.innerHTML = renderTimelineTab(db, chapter, userState);
+    html = renderTimelineTab(db, chapter, userState, justUnmaskedId);
   }
 
-  document.querySelectorAll('#bottom-nav .nav-tab').forEach((btn) => {
-    const active = btn.dataset.tab === userState.activeTab;
-    btn.classList.toggle('is-active', active);
-    if (active) {
-      btn.setAttribute('aria-current', 'page');
-    } else {
-      btn.removeAttribute('aria-current');
-    }
-  });
+  const stageCls =
+    transition === 'right'
+      ? 'tab-stage tab-stage--from-right'
+      : transition === 'left'
+        ? 'tab-stage tab-stage--from-left'
+        : transition === 'fade'
+          ? 'tab-stage tab-stage--fade'
+          : 'tab-stage';
+
+  main.innerHTML = `<div class="${stageCls}">${html}</div>`;
+  updateNavIndicator(userState.activeTab);
 }
 
 export function renderMissionPicker(chapter, userState) {
@@ -768,13 +846,13 @@ export function renderMissionPicker(chapter, userState) {
 
   toolbar.innerHTML = `
     <div class="chip-row" role="tablist">
-      <button type="button" class="chip ${activeFilter === 'all' ? 'is-active' : ''}" data-mission-filter="all">${escapeHtml(t(lang, 'missionFilterAll', { count: totalCount }))}</button>
-      <button type="button" class="chip ${activeFilter === 'todo' ? 'is-active' : ''}" data-mission-filter="todo">${escapeHtml(t(lang, 'missionFilterTodo', { count: todoCount }))}</button>
-      <button type="button" class="chip ${activeFilter === 'done' ? 'is-active' : ''}" data-mission-filter="done">${escapeHtml(t(lang, 'missionFilterDone', { count: doneCount }))}</button>
+      <button type="button" role="tab" aria-selected="${activeFilter === 'all' ? 'true' : 'false'}" class="chip ${activeFilter === 'all' ? 'is-active' : ''}" data-mission-filter="all">${escapeHtml(t(lang, 'missionFilterAll', { count: totalCount }))}</button>
+      <button type="button" role="tab" aria-selected="${activeFilter === 'todo' ? 'true' : 'false'}" class="chip ${activeFilter === 'todo' ? 'is-active' : ''}" data-mission-filter="todo">${escapeHtml(t(lang, 'missionFilterTodo', { count: todoCount }))}</button>
+      <button type="button" role="tab" aria-selected="${activeFilter === 'done' ? 'true' : 'false'}" class="chip ${activeFilter === 'done' ? 'is-active' : ''}" data-mission-filter="done">${escapeHtml(t(lang, 'missionFilterDone', { count: doneCount }))}</button>
     </div>
     ${
       hasUnmarkedBefore
-        ? `<button type="button" class="mission-quick-btn" data-mark-missions-before="${currentMissionOrder}">${escapeHtml(t(lang, 'missionBulkDone', { end: currentMissionOrder - 1 }))}</button>`
+        ? `<button type="button" class="mission-quick-btn" data-mark-missions-before="${currentMissionOrder}">${ICONS.check}<span>${escapeHtml(t(lang, 'missionBulkDone', { end: currentMissionOrder - 1 }))}</span></button>`
         : ''
     }
   `;
@@ -792,14 +870,14 @@ export function renderMissionPicker(chapter, userState) {
       const selected = m.order === currentMissionOrder;
       const isDone = completedSet.has(m.order);
       const badges = [];
-      if (selected) badges.push(`<span class="badge badge--patch">${escapeHtml(t(lang, 'missionCurrentBadge'))}</span>`);
-      if (isDone) badges.push(`<span class="badge badge--verified">${escapeHtml(t(lang, 'missionDoneBadge'))}</span>`);
+      if (selected) badges.push(`<span class="badge badge--patch">${ICONS.play}${escapeHtml(t(lang, 'missionCurrentBadge'))}</span>`);
+      if (isDone) badges.push(`<span class="badge badge--verified">${ICONS.check}${escapeHtml(t(lang, 'missionDoneBadge'))}</span>`);
       if (m.lockout === 'point_of_no_return') {
-        badges.push(`<span class="badge badge--patch">${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
+        badges.push(`<span class="badge badge--patch">${ICONS.warn}${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
       } else if (m.lockout === 'major') {
-        badges.push(`<span class="badge badge--speculation">${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
+        badges.push(`<span class="badge badge--speculation">${ICONS.bolt}${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
       } else if (m.order === 21) {
-        badges.push(`<span class="badge badge--custom">${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
+        badges.push(`<span class="badge badge--custom">${ICONS.lock}${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
       }
 
       return `
@@ -810,7 +888,7 @@ export function renderMissionPicker(chapter, userState) {
             data-toggle-mission-done="${m.order}"
             aria-pressed="${isDone ? 'true' : 'false'}"
             aria-label="#${m.order} ${escapeHtml(m.title)}"
-          >${CHECK_ICON}</button>
+          >${ICONS.check}</button>
           <button type="button" class="mission-select-btn" data-select-mission="${m.order}">
             <div class="mission-row-left">
               <span class="mission-row-num">#${m.order}</span>
@@ -951,11 +1029,16 @@ export function updateSavingsReadoutLive(rawAmount, lang = 'ms') {
 export function showToast(message) {
   const region = document.getElementById('toast-region');
   if (!region) return;
+  while (region.children.length >= 2) {
+    region.firstElementChild?.remove();
+  }
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = message;
   region.appendChild(el);
+
   setTimeout(() => {
-    el.remove();
-  }, 2600);
+    el.classList.add('is-leaving');
+    setTimeout(() => el.remove(), 290);
+  }, 2300);
 }

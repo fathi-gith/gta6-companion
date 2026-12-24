@@ -1,60 +1,75 @@
 :root {
-  /* Leonida Vice Dark Surfaces */
-  --bg-base: #0B0D14;
-  --bg-surface: #131724;
-  --bg-elevated: #1B2133;
-  --bg-card-checked: #0F131E;
-  --bg-glass: rgba(11, 13, 20, 0.88);
+  /* Leonida Vice Dark Surfaces — deep twilight asphalt & obsidian glass */
+  --bg-base: #090B11;
+  --bg-surface: #111521;
+  --bg-elevated: #181E2F;
+  --bg-card-checked: #0D111B;
+  --bg-glass: rgba(9, 11, 17, 0.86);
 
-  /* Borders */
+  /* Crisp Tinted Hairlines */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   /* Typography */
-  --text-primary: #F3F5F9;
-  --text-secondary: #A6B0C6;
-  --text-muted: #727D96;
+  --text-primary: #F4F6FA;
+  --text-secondary: #A4AFC6;
+  --text-muted: #707B95;
 
-  /* Vice Accents (restrained, high-contrast) */
+  /* Vice Accents — Miami dusk coral, Leonida keys cyan, unique weapon gold */
   --accent-coral: #FF4D8D;
-  --accent-coral-soft: rgba(255, 77, 141, 0.14);
-  --accent-coral-border: rgba(255, 77, 141, 0.38);
+  --accent-coral-bright: #FF78AA;
+  --accent-coral-soft: rgba(255, 77, 141, 0.13);
+  --accent-coral-border: rgba(255, 77, 141, 0.42);
 
   --accent-cyan: #22D3EE;
-  --accent-cyan-soft: rgba(34, 211, 238, 0.12);
-  --accent-cyan-border: rgba(34, 211, 238, 0.34);
+  --accent-cyan-soft: rgba(34, 211, 238, 0.11);
+  --accent-cyan-border: rgba(34, 211, 238, 0.36);
 
   --accent-gold: #F5B841;
-  --accent-gold-soft: rgba(245, 184, 65, 0.14);
-  --accent-gold-border: rgba(245, 184, 65, 0.38);
+  --accent-gold-soft: rgba(245, 184, 65, 0.13);
+  --accent-gold-border: rgba(245, 184, 65, 0.4);
 
   --accent-emerald: #34D399;
-  --accent-emerald-soft: rgba(52, 211, 153, 0.14);
-  --accent-emerald-border: rgba(52, 211, 153, 0.36);
+  --accent-emerald-soft: rgba(52, 211, 153, 0.13);
+  --accent-emerald-border: rgba(52, 211, 153, 0.38);
 
   --accent-amber: #F59E0B;
-  --accent-amber-soft: rgba(245, 158, 11, 0.14);
-  --accent-amber-border: rgba(245, 158, 11, 0.38);
+  --accent-amber-soft: rgba(245, 158, 11, 0.13);
+  --accent-amber-border: rgba(245, 158, 11, 0.4);
 
   --accent-blue: #60A5FA;
-  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+  --accent-blue-soft: rgba(96, 165, 250, 0.13);
+  --accent-blue-border: rgba(96, 165, 250, 0.38);
 
-  /* Fonts */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --accent-danger: #EF4444;
+  --accent-danger-soft: rgba(239, 68, 68, 0.16);
+  --accent-danger-border: rgba(239, 68, 68, 0.45);
 
-  /* Radii & Spacing */
-  --radius-sm: 8px;
+  /* Font Stacks — Leonida condensed display + crisp UI sans + tabular mono */
+  --font-display: 'Barlow Condensed', 'Bahnschrift', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 9px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-pill: 999px;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-sheet: 0 -18px 46px rgba(0, 0, 0, 0.72);
+  --shadow-toast: 0 12px 30px rgba(0, 0, 0, 0.56);
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 120ms;
-  --t-med: 220ms;
+  /* Emil Kowalski Motion Curves (exact tokens) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 130ms;
+  --t-fast: 170ms;
+  --t-med: 240ms;
+  --t-sheet: 320ms;
 
   /* Layout */
   --max-width: 640px;
-  --nav-height: 66px;
+  --nav-height: 68px;
 }

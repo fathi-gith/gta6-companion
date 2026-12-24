@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leonida-companion-v3';
+const CACHE_NAME = 'leonida-companion-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -38,13 +38,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON data so Chapter updates refresh quickly when online, falling back to cache offline
+  // Network-first for JSON databases so Chapter 2+ updates arrive immediately when online
   if (url.pathname.endsWith('/chapters.json') || url.pathname.endsWith('/chapters-en.json')) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))
@@ -52,15 +54,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for app shell assets
+  // Stale-while-revalidate for app shell assets: instant offline-first load + background GitHub Pages refresh
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return res;
-      });
+      const networkFetch = fetch(event.request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
     })
   );
 });

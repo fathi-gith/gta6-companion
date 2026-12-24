@@ -14,6 +14,7 @@ import {
   saveUserState
 } from './storage.js';
 import {
+  patchItemCheckInPlace,
   renderHeader,
   renderMainContent,
   renderMissionPicker,
@@ -22,6 +23,9 @@ import {
   showToast,
   updateSavingsReadoutLive
 } from './ui.js';
+
+const TAB_ORDER = { timeline: 0, loot: 1, prep: 2, notes: 3 };
+const REDUCED_MOTION = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 let rawDb = null;
 let enPack = null;
@@ -34,13 +38,13 @@ function getViewModels() {
   return { lang, db: localizedDb, chapter: localizedChapter };
 }
 
-function persistAndRender({ preserveScroll = true } = {}) {
+function persistAndRender({ preserveScroll = true, transition = 'none', justUnmaskedId = null } = {}) {
   saveUserState(window.localStorage, userState);
   const { db, chapter } = getViewModels();
   const main = document.getElementById('main-content');
   const prevScroll = main.scrollTop;
   renderHeader(db, chapter, userState);
-  renderMainContent(db, chapter, userState);
+  renderMainContent(db, chapter, userState, { transition, justUnmaskedId });
   if (preserveScroll) {
     main.scrollTop = prevScroll;
   } else {
@@ -52,7 +56,7 @@ function setLanguage(nextLang) {
   const normalized = normalizeLang(nextLang);
   if (userState.lang === normalized) return;
   userState.lang = normalized;
-  persistAndRender({ preserveScroll: true });
+  persistAndRender({ preserveScroll: true, transition: 'fade' });
   const { db, chapter } = getViewModels();
   const settingsDialog = document.getElementById('settings-dialog');
   if (settingsDialog?.open) {
@@ -65,12 +69,28 @@ function setLanguage(nextLang) {
   showToast(t(normalized, 'toastLangSwitched'));
 }
 
-function closeDialogSafe(dialog) {
+function openDialogAnimated(dialog) {
   if (!dialog) return;
-  if (typeof dialog.close === 'function' && dialog.open) {
-    dialog.close();
+  dialog.classList.remove('is-closing');
+  if (!dialog.open) {
+    dialog.showModal();
   }
-  dialog.removeAttribute('open');
+}
+
+function closeDialogAnimated(dialog) {
+  if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+  if (REDUCED_MOTION()) {
+    dialog.close();
+    dialog.removeAttribute('open');
+    return;
+  }
+  dialog.classList.add('is-closing');
+  const finish = () => {
+    dialog.classList.remove('is-closing');
+    if (dialog.open) dialog.close();
+    dialog.removeAttribute('open');
+  };
+  setTimeout(finish, 200);
 }
 
 function wireDialogLightDismiss(dialogId) {
@@ -82,8 +102,12 @@ function wireDialogLightDismiss(dialogId) {
       e.target === dialog &&
       (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom);
     if (clickedOutside) {
-      closeDialogSafe(dialog);
+      closeDialogAnimated(dialog);
     }
+  });
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeDialogAnimated(dialog);
   });
 }
 
@@ -111,8 +135,8 @@ async function handleImportFile(fileInput) {
       showToast(result.error);
     } else {
       userState = result.state;
-      closeDialogSafe(document.getElementById('settings-dialog'));
-      persistAndRender({ preserveScroll: false });
+      closeDialogAnimated(document.getElementById('settings-dialog'));
+      persistAndRender({ preserveScroll: false, transition: 'fade' });
       showToast(t(userState.lang, 'toastBackupRestored'));
     }
   } catch {
@@ -143,13 +167,78 @@ async function copyText(text) {
   }
 }
 
+function performReset() {
+  const keepLang = normalizeLang(userState.lang);
+  const { chapter } = getViewModels();
+  userState = createDefaultUserState(chapter.defaultMissionOrder);
+  userState.lang = keepLang;
+  closeDialogAnimated(document.getElementById('confirm-dialog'));
+  persistAndRender({ preserveScroll: false, transition: 'fade' });
+  showToast(t(keepLang, 'toastResetDone'));
+}
+
+function wireHoldToConfirmReset() {
+  const btn = document.getElementById('confirm-reset-btn');
+  if (!btn) return;
+  let holdTimer = null;
+  let completedHold = false;
+
+  const startHold = () => {
+    if (holdTimer) return;
+    completedHold = false;
+    btn.classList.add('is-holding');
+    holdTimer = setTimeout(() => {
+      completedHold = true;
+      holdTimer = null;
+      btn.classList.remove('is-holding');
+      performReset();
+    }, 1300);
+  };
+
+  const cancelHold = (notifyEarly = false) => {
+    if (!holdTimer) return;
+    clearTimeout(holdTimer);
+    holdTimer = null;
+    btn.classList.remove('is-holding');
+    if (notifyEarly && !completedHold) {
+      const { lang } = getViewModels();
+      showToast(t(lang, 'toastHoldHint'));
+    }
+  };
+
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 0) return;
+    startHold();
+  });
+  btn.addEventListener('pointerup', () => cancelHold(true));
+  btn.addEventListener('pointerleave', () => cancelHold(false));
+  btn.addEventListener('pointercancel', () => cancelHold(false));
+
+  btn.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+      e.preventDefault();
+      startHold();
+    }
+  });
+  btn.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      cancelHold(true);
+    }
+  });
+}
+
 function bindEvents() {
-  // Bottom Nav tabs
+  // Bottom Nav tabs with directional slide transition
   document.getElementById('bottom-nav').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tab]');
     if (!btn) return;
-    userState.activeTab = btn.dataset.tab;
-    persistAndRender({ preserveScroll: false });
+    const nextTab = btn.dataset.tab;
+    if (nextTab === userState.activeTab) return;
+    const prevIdx = TAB_ORDER[userState.activeTab] ?? 0;
+    const nextIdx = TAB_ORDER[nextTab] ?? 0;
+    const dir = nextIdx > prevIdx ? 'right' : 'left';
+    userState.activeTab = nextTab;
+    persistAndRender({ preserveScroll: false, transition: dir });
   });
 
   // Top Header Language Switch
@@ -162,9 +251,10 @@ function bindEvents() {
     const { chapter } = getViewModels();
     renderMissionPicker(chapter, userState);
     const dialog = document.getElementById('mission-dialog');
-    dialog.showModal();
-    const selectedRow = dialog.querySelector('.mission-row.is-selected');
-    selectedRow?.scrollIntoView({ block: 'center' });
+    openDialogAnimated(dialog);
+    requestAnimationFrame(() => {
+      dialog.querySelector('.mission-row.is-selected')?.scrollIntoView({ block: 'center' });
+    });
   });
 
   document.getElementById('open-search-btn').addEventListener('click', () => {
@@ -173,27 +263,27 @@ function bindEvents() {
     const input = document.getElementById('search-input');
     input.value = '';
     renderSearchResults([], '', lang);
-    dialog.showModal();
+    openDialogAnimated(dialog);
     input.focus();
   });
 
   document.getElementById('open-settings-btn').addEventListener('click', () => {
     const dialog = document.getElementById('settings-dialog');
     if (dialog.open) {
-      closeDialogSafe(dialog);
+      closeDialogAnimated(dialog);
       return;
     }
     const { db, chapter } = getViewModels();
     renderSettingsDialog(db, chapter, userState);
-    dialog.showModal();
+    openDialogAnimated(dialog);
   });
 
-  // Close buttons on all dialogs (works reliably in standard browsers & VS Code Live Preview)
+  // Close buttons on all dialogs
   document.addEventListener('click', (e) => {
     const closeBtn = e.target.closest('[data-close-dialog]');
     if (!closeBtn) return;
     e.stopPropagation();
-    closeDialogSafe(document.getElementById(closeBtn.dataset.closeDialog));
+    closeDialogAnimated(document.getElementById(closeBtn.dataset.closeDialog));
   });
 
   // Explicit Escape fallback for embedded webviews (e.g. VS Code Live Preview)
@@ -202,7 +292,7 @@ function bindEvents() {
     const openDialogs = Array.from(document.querySelectorAll('dialog[open]'));
     if (openDialogs.length > 0) {
       e.preventDefault();
-      closeDialogSafe(openDialogs[openDialogs.length - 1]);
+      closeDialogAnimated(openDialogs[openDialogs.length - 1]);
     }
   });
 
@@ -210,6 +300,7 @@ function bindEvents() {
   wireDialogLightDismiss('search-dialog');
   wireDialogLightDismiss('settings-dialog');
   wireDialogLightDismiss('confirm-dialog');
+  wireHoldToConfirmReset();
 
   // Mission Picker: filter, mark done, bulk mark before current, or select current mission
   const missionDialog = document.getElementById('mission-dialog');
@@ -247,9 +338,9 @@ function bindEvents() {
       const order = Number(selectBtn.dataset.selectMission);
       if (!Number.isInteger(order)) return;
       userState.currentMissionOrder = order;
-      closeDialogSafe(missionDialog);
+      closeDialogAnimated(missionDialog);
       const mission = chapter.missions.find((m) => m.order === order);
-      persistAndRender({ preserveScroll: false });
+      persistAndRender({ preserveScroll: false, transition: 'fade' });
       if (mission) {
         showToast(t(lang, 'toastMissionSwitched', { order: mission.order, title: mission.title }));
       }
@@ -276,8 +367,8 @@ function bindEvents() {
       return;
     }
     if (e.target.closest('[data-open-reset]')) {
-      closeDialogSafe(settingsDialog);
-      document.getElementById('confirm-dialog').showModal();
+      closeDialogAnimated(settingsDialog);
+      setTimeout(() => openDialogAnimated(document.getElementById('confirm-dialog')), 210);
     }
   });
 
@@ -300,12 +391,12 @@ function bindEvents() {
     if (!hit) return;
     const targetTab = hit.dataset.jumpTab || 'timeline';
     const itemId = hit.dataset.jumpItem;
-    closeDialogSafe(document.getElementById('search-dialog'));
+    closeDialogAnimated(document.getElementById('search-dialog'));
 
     if (userState.activeTab !== targetTab || userState.hideCompleted) {
       userState.activeTab = targetTab;
       userState.hideCompleted = false;
-      persistAndRender({ preserveScroll: false });
+      persistAndRender({ preserveScroll: false, transition: 'fade' });
     }
 
     requestAnimationFrame(() => {
@@ -314,6 +405,8 @@ function bindEvents() {
         const parentDetails = card.closest('details');
         if (parentDetails) parentDetails.open = true;
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('item-card--flash');
+        setTimeout(() => card.classList.remove('item-card--flash'), 400);
       }
     });
   });
@@ -321,26 +414,46 @@ function bindEvents() {
   // Main content delegated clicks
   const main = document.getElementById('main-content');
   main.addEventListener('click', (e) => {
-    const { lang } = getViewModels();
+    const { lang, db, chapter } = getViewModels();
 
     const checkBtn = e.target.closest('[data-toggle-check]');
     if (checkBtn) {
       const id = checkBtn.dataset.toggleCheck;
       const set = new Set(userState.completedIds);
+      let isNowChecked;
       if (set.has(id)) {
         set.delete(id);
+        isNowChecked = false;
       } else {
         set.add(id);
+        isNowChecked = true;
       }
       userState.completedIds = Array.from(set);
-      persistAndRender({ preserveScroll: true });
+      saveUserState(window.localStorage, userState);
+
+      const mustReflow =
+        (userState.activeTab === 'timeline' && userState.hideCompleted) ||
+        (userState.activeTab === 'loot' && userState.lootFilter === 'incomplete');
+
+      if (mustReflow) {
+        persistAndRender({ preserveScroll: true });
+      } else {
+        // Patch card in place to preserve focus & run smooth SVG checkmark draw!
+        patchItemCheckInPlace(id, isNowChecked, lang);
+        renderHeader(db, chapter, userState);
+        const booksLabel = document.getElementById('books-count-label');
+        if (booksLabel) {
+          const books = chapter.items.filter((i) => i.category === 'book');
+          booksLabel.textContent = `${books.filter((b) => set.has(b.id)).length} / ${books.length}`;
+        }
+      }
       return;
     }
 
     const hideBtn = e.target.closest('[data-toggle-hide-completed]');
     if (hideBtn) {
       userState.hideCompleted = !userState.hideCompleted;
-      persistAndRender({ preserveScroll: true });
+      persistAndRender({ preserveScroll: true, transition: 'fade' });
       return;
     }
 
@@ -348,22 +461,24 @@ function bindEvents() {
     if (spoilerBtn) {
       const id = spoilerBtn.dataset.toggleSpoiler;
       const set = new Set(userState.revealedSpoilers);
+      let unmaskedId = null;
       if (set.has(id)) {
         set.delete(id);
         showToast(t(lang, 'toastSpoilerHidden'));
       } else {
         set.add(id);
+        unmaskedId = id;
         showToast(t(lang, 'toastSpoilerRevealed'));
       }
       userState.revealedSpoilers = Array.from(set);
-      persistAndRender({ preserveScroll: true });
+      persistAndRender({ preserveScroll: true, justUnmaskedId: unmaskedId });
       return;
     }
 
     const lootFilterBtn = e.target.closest('[data-loot-filter]');
     if (lootFilterBtn) {
       userState.lootFilter = lootFilterBtn.dataset.lootFilter;
-      persistAndRender({ preserveScroll: true });
+      persistAndRender({ preserveScroll: true, transition: 'fade' });
       return;
     }
 
@@ -401,7 +516,7 @@ function bindEvents() {
     }
 
     if (e.target.closest('#open-reset-btn')) {
-      document.getElementById('confirm-dialog').showModal();
+      openDialogAnimated(document.getElementById('confirm-dialog'));
     }
   });
 
@@ -446,7 +561,7 @@ function bindEvents() {
     };
 
     userState.customItems = [newItem, ...userState.customItems];
-    persistAndRender({ preserveScroll: false });
+    persistAndRender({ preserveScroll: false, transition: 'fade' });
     showToast(t(lang, 'toastCustomAdded'));
   });
 
@@ -454,17 +569,6 @@ function bindEvents() {
   main.addEventListener('change', async (e) => {
     if (e.target.id !== 'import-backup-input') return;
     await handleImportFile(e.target);
-  });
-
-  // Confirm Reset (preserves user's chosen language)
-  document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-    const keepLang = normalizeLang(userState.lang);
-    const { chapter } = getViewModels();
-    userState = createDefaultUserState(chapter.defaultMissionOrder);
-    userState.lang = keepLang;
-    closeDialogSafe(document.getElementById('confirm-dialog'));
-    persistAndRender({ preserveScroll: false });
-    showToast(t(keepLang, 'toastResetDone'));
   });
 }
 
@@ -493,7 +597,7 @@ async function init() {
 
     bindEvents();
     renderHeader(db, chapter, userState);
-    renderMainContent(db, chapter, userState);
+    renderMainContent(db, chapter, userState, { transition: 'fade' });
     registerServiceWorker();
   } catch (err) {
     const main = document.getElementById('main-content');
