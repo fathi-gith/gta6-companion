@@ -15,6 +15,7 @@ import {
 } from './storage.js';
 import {
   patchItemCheckInPlace,
+  patchMissionRowInPlace,
   renderHeader,
   renderMainContent,
   renderMissionPicker,
@@ -329,7 +330,14 @@ function bindEvents() {
       const order = Number(toggleDoneBtn.dataset.toggleMissionDone);
       userState.completedMissions = toggleMissionDone(userState.completedMissions, order);
       saveUserState(window.localStorage, userState);
-      renderMissionPicker(chapter, userState);
+      if (userState.missionFilter === 'all') {
+        patchMissionRowInPlace(chapter, userState, order);
+      } else {
+        const scrollEl = missionDialog.querySelector('.sheet-scroll');
+        const prevTop = scrollEl ? scrollEl.scrollTop : 0;
+        renderMissionPicker(chapter, userState);
+        if (scrollEl) scrollEl.scrollTop = prevTop;
+      }
       return;
     }
 

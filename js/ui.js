@@ -57,7 +57,13 @@ function renderWeaponBadge(item, lang) {
   return '';
 }
 
-function renderMapBlock(item, mapProviders, lang) {
+const SHORT_MAP_LABELS = {
+  gtabase: 'GTABase',
+  mapgenie: 'MapGenie',
+  ign: 'IGN'
+};
+
+function renderMapLinksHtml(item, mapProviders, lang) {
   const customUrl = sanitizeExternalUrl(item.mapUrl);
   if (!item.hasMapLinks && !customUrl) return '';
 
@@ -72,19 +78,14 @@ function renderMapBlock(item, mapProviders, lang) {
       const provider = mapProviders[key];
       const safeHref = sanitizeExternalUrl(provider?.url);
       if (safeHref) {
+        const label = SHORT_MAP_LABELS[key] || provider.label;
         links.push(
-          `<a class="map-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(provider.label)} ↗</a>`
+          `<a class="map-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`
         );
       }
     }
   }
-
-  return `
-    <div class="map-block">
-      ${item.mapHint ? `<p class="map-hint">${ICONS.pin}<span>${escapeHtml(item.mapHint)}</span></p>` : ''}
-      <div class="map-links">${links.join('')}</div>
-    </div>
-  `;
+  return links.length > 0 ? `<div class="map-links">${links.join('')}</div>` : '';
 }
 
 function renderItemCard(item, options) {
@@ -110,6 +111,26 @@ function renderItemCard(item, options) {
     `
     : '';
 
+  const mapLinksHtml = renderMapLinksHtml(item, mapProviders, lang);
+  const doneBtnHtml = showCheckbox
+    ? `
+      <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
+        ${isChecked ? ICONS.check : ICONS.circle}
+        <span>${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}</span>
+      </button>
+    `
+    : '';
+
+  const footerHtml =
+    mapLinksHtml || doneBtnHtml
+      ? `
+        <div class="card-footer-row ${!mapLinksHtml ? 'card-footer-row--end' : ''}">
+          ${mapLinksHtml}
+          ${doneBtnHtml}
+        </div>
+      `
+      : '';
+
   return `
     <article class="item-card ${stateClass}" data-item-id="${escapeHtml(item.id)}" data-base-tone="${escapeHtml(baseTone)}">
       <div class="card-main">
@@ -129,25 +150,15 @@ function renderItemCard(item, options) {
           </div>
           <div class="badge-row">
             ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
+            ${!showCheckbox ? `<span class="badge badge--window">${escapeHtml(t(lang, 'optionalInfoBadge'))}</span>` : ''}
             ${renderWeaponBadge(item, lang)}
             ${item.windowLabel ? `<span class="badge badge--window">${escapeHtml(item.windowLabel)}</span>` : ''}
           </div>
           ${item.summary ? `<p class="card-summary">${escapeHtml(item.summary)}</p>` : ''}
           ${item.details ? `<p class="card-details">${escapeHtml(item.details)}</p>` : ''}
           ${copyBlock}
-          ${renderMapBlock(item, mapProviders, lang)}
-          ${
-            showCheckbox
-              ? `
-                <div class="card-action-row">
-                  <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
-                    ${isChecked ? ICONS.check : ICONS.circle}
-                    <span>${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}</span>
-                  </button>
-                </div>
-              `
-              : ''
-          }
+          ${item.mapHint ? `<p class="map-hint">${ICONS.pin}<span>${escapeHtml(item.mapHint)}</span></p>` : ''}
+          ${footerHtml}
         </div>
       </div>
     </article>
@@ -310,6 +321,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                     isChecked: completedSet.has(item.id),
                     tone: 'now',
                     mapProviders: db.mapProviders,
+                    showCheckbox: item.trackable !== false || item.isCustom,
                     lang
                   })
                 )
@@ -337,6 +349,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                   isChecked: completedSet.has(item.id),
                   tone: group.urgent ? 'urgent' : '',
                   mapProviders: db.mapProviders,
+                  showCheckbox: item.trackable !== false || item.isCustom,
                   lang
                 })
               )
@@ -830,7 +843,21 @@ export function renderMainContent(db, chapter, userState, options = {}) {
   updateNavIndicator(userState.activeTab);
 }
 
-export function renderMissionPicker(chapter, userState) {
+function buildMissionBadgesHtml(m, selected, isDone, lang) {
+  const badges = [];
+  if (selected) badges.push(`<span class="badge badge--patch">${ICONS.play}${escapeHtml(t(lang, 'missionCurrentBadge'))}</span>`);
+  if (isDone) badges.push(`<span class="badge badge--verified">${ICONS.check}${escapeHtml(t(lang, 'missionDoneBadge'))}</span>`);
+  if (m.lockout === 'point_of_no_return') {
+    badges.push(`<span class="badge badge--patch">${ICONS.warn}${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
+  } else if (m.lockout === 'major') {
+    badges.push(`<span class="badge badge--speculation">${ICONS.bolt}${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
+  } else if (m.order === 21) {
+    badges.push(`<span class="badge badge--custom">${ICONS.lock}${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
+  }
+  return badges.join('');
+}
+
+function renderMissionToolbar(chapter, userState) {
   const lang = normalizeLang(userState.lang);
   const currentMissionOrder = userState.currentMissionOrder;
   const completedSet = new Set(userState.completedMissions || []);
@@ -856,6 +883,48 @@ export function renderMissionPicker(chapter, userState) {
         : ''
     }
   `;
+}
+
+export function patchMissionRowInPlace(chapter, userState, missionOrder) {
+  const lang = normalizeLang(userState.lang);
+  const m = chapter.missions.find((item) => item.order === missionOrder);
+  if (!m) return;
+  const isDone = (userState.completedMissions || []).includes(missionOrder);
+  const selected = userState.currentMissionOrder === missionOrder;
+
+  const row = document.querySelector(`.mission-row[data-mission-order="${missionOrder}"]`);
+  if (row) {
+    row.classList.toggle('is-done', isDone);
+    const checkBtn = row.querySelector('.check-btn');
+    if (checkBtn) {
+      checkBtn.classList.toggle('is-checked', isDone);
+      checkBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      if (isDone) {
+        checkBtn.classList.remove('is-just-checked');
+        void checkBtn.offsetWidth;
+        checkBtn.classList.add('is-just-checked');
+      } else {
+        checkBtn.classList.remove('is-just-checked');
+      }
+    }
+    const badgesEl = row.querySelector('.mission-row-badges');
+    if (badgesEl) {
+      const html = buildMissionBadgesHtml(m, selected, isDone, lang);
+      badgesEl.innerHTML = html;
+      badgesEl.hidden = !html;
+    }
+  }
+
+  renderMissionToolbar(chapter, userState);
+}
+
+export function renderMissionPicker(chapter, userState) {
+  const lang = normalizeLang(userState.lang);
+  const currentMissionOrder = userState.currentMissionOrder;
+  const completedSet = new Set(userState.completedMissions || []);
+  const activeFilter = userState.missionFilter || 'all';
+
+  renderMissionToolbar(chapter, userState);
 
   const visibleMissions = filterMissions(chapter.missions, userState.completedMissions, activeFilter);
   const list = document.getElementById('mission-list');
@@ -869,19 +938,10 @@ export function renderMissionPicker(chapter, userState) {
     .map((m) => {
       const selected = m.order === currentMissionOrder;
       const isDone = completedSet.has(m.order);
-      const badges = [];
-      if (selected) badges.push(`<span class="badge badge--patch">${ICONS.play}${escapeHtml(t(lang, 'missionCurrentBadge'))}</span>`);
-      if (isDone) badges.push(`<span class="badge badge--verified">${ICONS.check}${escapeHtml(t(lang, 'missionDoneBadge'))}</span>`);
-      if (m.lockout === 'point_of_no_return') {
-        badges.push(`<span class="badge badge--patch">${ICONS.warn}${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
-      } else if (m.lockout === 'major') {
-        badges.push(`<span class="badge badge--speculation">${ICONS.bolt}${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
-      } else if (m.order === 21) {
-        badges.push(`<span class="badge badge--custom">${ICONS.lock}${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
-      }
+      const badgesHtml = buildMissionBadgesHtml(m, selected, isDone, lang);
 
       return `
-        <div class="mission-row ${selected ? 'is-selected' : ''} ${isDone ? 'is-done' : ''}">
+        <div class="mission-row ${selected ? 'is-selected' : ''} ${isDone ? 'is-done' : ''}" data-mission-order="${m.order}">
           <button
             type="button"
             class="check-btn ${isDone ? 'is-checked' : ''}"
@@ -890,14 +950,12 @@ export function renderMissionPicker(chapter, userState) {
             aria-label="#${m.order} ${escapeHtml(m.title)}"
           >${ICONS.check}</button>
           <button type="button" class="mission-select-btn" data-select-mission="${m.order}">
-            <div class="mission-row-left">
+            <div class="mission-title-line">
               <span class="mission-row-num">#${m.order}</span>
-              <div>
-                <span class="mission-row-title">${escapeHtml(m.title)}</span>
-                ${m.note ? `<span class="mission-row-note">${escapeHtml(m.note)}</span>` : ''}
-              </div>
+              <span class="mission-row-title">${escapeHtml(m.title)}</span>
             </div>
-            <div class="mission-row-badges">${badges.join('')}</div>
+            ${m.note ? `<span class="mission-row-note">${escapeHtml(m.note)}</span>` : ''}
+            <div class="mission-row-badges" ${!badgesHtml ? 'hidden' : ''}>${badgesHtml}</div>
           </button>
         </div>
       `;

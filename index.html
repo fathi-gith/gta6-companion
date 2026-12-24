@@ -21,25 +21,26 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Persistent Leonida HUD Header -->
+    <!-- Persistent Compact Leonida HUD Header -->
     <header id="app-header" class="app-header" aria-label="Status Misi Semasa">
-      <div class="header-top">
-        <div class="brand-block">
-          <div class="brand-status-row">
-            <span class="hud-live-dot" aria-hidden="true"></span>
-            <span class="chapter-kicker" id="header-chapter-kicker">CH 1 · JUST LIKE PARADISE</span>
-          </div>
-          <button type="button" id="mission-picker-btn" class="mission-picker-btn" aria-haspopup="dialog" aria-controls="mission-dialog">
-            <span class="mission-num" id="header-mission-num">#16</span>
-            <span class="mission-name" id="header-mission-title">Day Release</span>
-            <svg class="icon-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
+      <div class="header-kicker-row">
+        <div class="brand-status-row">
+          <span class="hud-live-dot" aria-hidden="true"></span>
+          <span class="chapter-kicker" id="header-chapter-kicker">CH 1 · JUST LIKE PARADISE</span>
         </div>
+        <button type="button" id="lang-toggle-btn" class="lang-btn" aria-label="Tukar bahasa">BM</button>
+      </div>
+
+      <div class="header-action-row">
+        <button type="button" id="mission-picker-btn" class="mission-picker-btn" aria-haspopup="dialog" aria-controls="mission-dialog">
+          <span class="mission-num" id="header-mission-num">#16</span>
+          <span class="mission-name" id="header-mission-title">Day Release</span>
+          <svg class="icon-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
 
         <div class="header-actions">
-          <button type="button" id="lang-toggle-btn" class="lang-btn" aria-label="Tukar bahasa">BM</button>
           <button type="button" id="open-search-btn" class="icon-btn" aria-label="Cari item atau kod">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9"/>
@@ -55,14 +56,12 @@
         </div>
       </div>
 
-      <div class="header-meta">
+      <div class="header-hud-strip">
         <div id="lockout-strip" class="lockout-strip" aria-live="polite"></div>
-        <div class="progress-row">
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-progress-bar">
-            <div class="progress-fill" id="header-progress-fill" style="width: 0%"></div>
-          </div>
-          <span class="progress-label" id="header-progress-text">0 / 0 selesai</span>
-        </div>
+        <span class="progress-label" id="header-progress-text">0/0</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-progress-bar">
+        <div class="progress-fill" id="header-progress-fill" style="width: 0%"></div>
       </div>
     </header>
 
@@ -107,9 +106,8 @@
     </nav>
   </div>
 
-  <!-- Mission Picker Bottom Sheet -->
-  <dialog id="mission-dialog" class="sheet-dialog" aria-modal="true" aria-labelledby="mission-dialog-title">
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <!-- Mission Picker Top-Anchored Sheet (drops down from #Mission button) -->
+  <dialog id="mission-dialog" class="sheet-dialog sheet-dialog--top" aria-modal="true" aria-labelledby="mission-dialog-title">
     <div class="sheet-header">
       <h2 id="mission-dialog-title">Chapter 1 · Just Like Paradise</h2>
       <button type="button" class="icon-btn" data-close-dialog="mission-dialog" aria-label="Tutup">
@@ -120,12 +118,14 @@
     </div>
     <p class="sheet-hint" id="mission-dialog-hint">Ketik nama misi untuk tukar <strong>Posisi Semasa</strong>, atau tekan kotak <strong>✓</strong> untuk tanda misi yang sudah selesai.</p>
     <div id="mission-toolbar" class="mission-toolbar"></div>
-    <div id="mission-list" class="sheet-scroll mission-list"></div>
+    <div class="sheet-scroll">
+      <div id="mission-list" class="mission-list"></div>
+    </div>
+    <div class="sheet-handle sheet-handle--bottom" aria-hidden="true"></div>
   </dialog>
 
-  <!-- Settings & Backup Bottom Sheet -->
-  <dialog id="settings-dialog" class="sheet-dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <!-- Settings & Backup Top-Anchored Sheet (drops down from ⚙️ button) -->
+  <dialog id="settings-dialog" class="sheet-dialog sheet-dialog--top" aria-modal="true" aria-labelledby="settings-dialog-title">
     <div class="sheet-header">
       <h2 id="settings-dialog-title">Tetapan &amp; Backup</h2>
       <button type="button" class="icon-btn" data-close-dialog="settings-dialog" aria-label="Tutup">
@@ -134,10 +134,13 @@
         </svg>
       </button>
     </div>
-    <div id="settings-content" class="sheet-scroll settings-content"></div>
+    <div class="sheet-scroll">
+      <div id="settings-content" class="settings-content"></div>
+    </div>
+    <div class="sheet-handle sheet-handle--bottom" aria-hidden="true"></div>
   </dialog>
 
-  <!-- Global Search Top Sheet -->
+  <!-- Global Search Top-Anchored Sheet (drops down from 🔍 button) -->
   <dialog id="search-dialog" class="sheet-dialog sheet-dialog--top" aria-modal="true" aria-labelledby="search-dialog-title">
     <div class="sheet-header">
       <h2 id="search-dialog-title">Cari Item, Senjata atau Kod</h2>
@@ -158,7 +161,10 @@
         enterkeyhint="search"
       />
     </div>
-    <div id="search-results" class="sheet-scroll search-results"></div>
+    <div class="sheet-scroll">
+      <div id="search-results" class="search-results"></div>
+    </div>
+    <div class="sheet-handle sheet-handle--bottom" aria-hidden="true"></div>
   </dialog>
 
   <!-- Confirm Reset Modal (Hold-to-Confirm Protection) -->
