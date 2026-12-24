@@ -35,7 +35,22 @@ function sanitizeHttpUrl(raw) {
   }
 }
 
-export function buildRadarPrompt(db, targetChapters, todayIso) {
+export function buildTavilyQueries(db, targetChapters) {
+  const queries = [
+    `GTA 6 latest patch notes update changes after ${db.patchBaseline || '1.003'} 2026`
+  ];
+  for (const ch of targetChapters) {
+    queries.push(
+      `GTA 6 Chapter ${ch.number} "${ch.title}" missables unique weapons secrets discoveries IGN PowerPyx Reddit`
+    );
+    queries.push(
+      `GTA 6 Chapter ${ch.number} hidden secrets Easter eggs patch changes Output Lag ESO 2026`
+    );
+  }
+  return queries.slice(0, 5);
+}
+
+export function buildRadarPrompt(db, targetChapters, todayIso, searchEvidence = []) {
   const chapterSummaries = targetChapters.map((ch) => ({
     chapterId: ch.id,
     chapterNumber: ch.number,
@@ -45,13 +60,26 @@ export function buildRadarPrompt(db, targetChapters, todayIso) {
     existingTitles: (ch.items || []).map((i) => i.title)
   }));
 
+  const evidenceBlock =
+    Array.isArray(searchEvidence) && searchEvidence.length > 0
+      ? [
+          '',
+          'LIVE WEB SEARCH EVIDENCE (use ONLY verified facts supported by these sources; cite exact URLs in sources[]):',
+          JSON.stringify(searchEvidence, null, 2),
+          ''
+        ]
+      : [
+          '',
+          'Use Google Search to check recent GTA 6 community discoveries, Rockstar patch notes, IGN, PowerPyx, Output Lag, ESO, GTABase, and Reddit discussions.',
+          ''
+        ];
+
   return [
     `You are a strict GTA 6 (Grand Theft Auto VI) research verifier running on ${todayIso}.`,
     `Current database patchBaseline: "${db.patchBaseline}", lastVerified: "${db.lastVerified}".`,
     `Target chapters to check (STRICTLY stay inside these chapters; NEVER include spoilers or items from later locked chapters):`,
     JSON.stringify(chapterSummaries, null, 2),
-    '',
-    'Use Google Search to check recent GTA 6 community discoveries, Rockstar patch notes, IGN, PowerPyx, Output Lag, ESO, GTABase, and Reddit discussions.',
+    ...evidenceBlock,
     'Report ONLY genuinely NEW discoveries, verified missables, unique weapons, hidden secrets, or important patch/conflict updates that are NOT already in existingItemIds or existingTitles.',
     'If nothing genuinely new or verified was discovered since lastVerified, return an empty newItems array ([]). Do NOT invent, speculate wildly, or duplicate existing items.',
     '',
@@ -313,11 +341,17 @@ export function applyRadarFindings(db, enPack, findings, todayIso) {
   };
 }
 
-export function buildPrMarkdown(result, findings, groundingUrls = [], model = 'gemini-3.5-flash-lite') {
+export function buildPrMarkdown(
+  result,
+  findings,
+  groundingUrls = [],
+  model = 'gemini-2.5-flash',
+  searchProvider = 'Tavily Search + Gemini'
+) {
   const lines = [
     `## GTA 6 Weekly Discovery Radar — Data v${result.nextVersion}`,
     '',
-    `- **Model:** \`${model}\` (Google Search Grounding)`,
+    `- **Engine:** \`${searchProvider}\` (\`${model}\`)`,
     `- **Patch Baseline:** \`${result.db.patchBaseline}\``,
     `- **New Items Proposed:** **${result.addedItems.length}**`,
     ''

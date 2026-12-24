@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import {
   applyRadarFindings,
   buildPrMarkdown,
+  buildRadarPrompt,
+  buildTavilyQueries,
   extractJsonFromModelText,
   selectTargetChapters
 } from '../scripts/radar-core.mjs';
@@ -116,4 +118,18 @@ test('applyRadarFindings deduplicates existing items, rejects locked chapters, s
 test('applyRadarFindings returns changed=false when no new items and no new patch', () => {
   const result = applyRadarFindings(db, enPack, { latestPatch: '', newItems: [] }, '2026-12-28');
   assert.equal(result.changed, false);
+});
+
+test('buildTavilyQueries & buildRadarPrompt inject Tavily web evidence cleanly', () => {
+  const targets = selectTargetChapters(db, 'unlocked_only');
+  const queries = buildTavilyQueries(db, targets);
+  assert.equal(queries.length, 3);
+  assert.ok(queries[0].includes('patch'));
+  assert.ok(queries[1].includes('Just Like Paradise'));
+
+  const prompt = buildRadarPrompt(db, targets, '2026-12-28', [
+    { title: 'IGN GTA 6 Update', url: 'https://www.ign.com/wikis/gta-6', snippet: 'New secret found' }
+  ]);
+  assert.ok(prompt.includes('LIVE WEB SEARCH EVIDENCE'));
+  assert.ok(prompt.includes('https://www.ign.com/wikis/gta-6'));
 });
