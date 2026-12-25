@@ -265,7 +265,8 @@
           "details": "Bonus tersembunyi: Periksa kawasan sangkar burung kakak tua di belakang kedai arak untuk stash duit sekitar ~$1,300.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "Key Lento — belakang kedai arak (sangkar burung kakak tua)",
+          "mapHint": "Three Sheets Liquor / Exotic Animal Front, Sunbelt Highway, Key Lento (stash ~$1,300 di bilik belakang)",
+          "mapgenieId": "1091987",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false
@@ -350,8 +351,9 @@
           "details": "Biasanya spawn waktu malam (ada lokasi ganti di Key Lento atau Watson Bay jika kosong). Di dalamnya ada 6 senjata (rocket launcher, MG, AR, 2 revolver) serta peti besi bilik tidur.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
-          "mapHint": "Rumah bertiang 59m selatan The Rusty Anchor, Key Lento (pin di The Rusty Anchor — gerak 59m ke selatan waktu malam)",
+          "mapHint": "Rumah bertiang 59m selatan The Rusty Anchor, Key Lento (pin rujukan di The Rusty Anchor — gerak 59m ke selatan waktu malam)",
           "mapgenieId": "1089607",
+          "mapPinType": "nearby",
           "hasMapLinks": true,
           "trackable": true,
           "spoilerSensitive": false

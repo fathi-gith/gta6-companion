@@ -28,7 +28,9 @@ const ICONS = {
   trophy: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 3.5h7v4a3.5 3.5 0 0 1-7 0v-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 5H4a1.5 1.5 0 0 0 0 3h2.5M13.5 5H16a1.5 1.5 0 0 1 0 3h-2.5M10 11v4.5M7 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   copy: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   play: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4.8L15.2 10l-8.7 5.2V4.8Z" fill="currentColor"/></svg>`,
-  history: `<svg class="ui-icon ui-icon--md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="M10 6.5V10l2.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
+  history: `<svg class="ui-icon ui-icon--md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="M10 6.5V10l2.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  skip: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.6 14.4L14.4 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  undo: `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 8.5H12a3.8 3.8 0 1 1 0 7.5H8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.2 5.5L5.2 8.5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
 const TAB_INDEX = { timeline: 0, loot: 1, prep: 2, notes: 3 };
@@ -72,10 +74,20 @@ function renderMapActionHtml(item, lang) {
 
   const parts = [];
   if (item.hasMapLinks) {
+    const isNearby = item.mapPinType === 'nearby';
     const hasExactPin = Boolean(item.mapgenieId && /^\d+$/.test(String(item.mapgenieId)));
-    const label = hasExactPin ? t(lang, 'openMapPinBtn') : t(lang, 'openMapGeneralBtn');
+    const label = isNearby
+      ? t(lang, 'openMapNearbyBtn')
+      : hasExactPin
+        ? t(lang, 'openMapPinBtn')
+        : t(lang, 'openMapGeneralBtn');
+    const pinCls = isNearby
+      ? 'map-open-btn--nearby'
+      : hasExactPin
+        ? 'map-open-btn--exact'
+        : '';
     parts.push(
-      `<button type="button" class="map-open-btn ${hasExactPin ? 'map-open-btn--exact' : ''}" data-open-map="${escapeHtml(item.id)}">${ICONS.pin}<span>${escapeHtml(label)}</span></button>`
+      `<button type="button" class="map-open-btn ${pinCls}" data-open-map="${escapeHtml(item.id)}">${ICONS.pin}<span>${escapeHtml(label)}</span></button>`
     );
   }
   if (customUrl) {
@@ -86,8 +98,34 @@ function renderMapActionHtml(item, lang) {
   return parts.length > 0 ? `<div class="map-links">${parts.join('')}</div>` : '';
 }
 
+function buildCardFooterActionsHtml(itemId, isChecked, isSkipped, lang) {
+  const escapedId = escapeHtml(itemId);
+  const skipBtnHtml = !isChecked
+    ? `
+      <button type="button" class="skip-pill-btn ${isSkipped ? 'is-skipped' : ''}" data-toggle-skip="${escapedId}" aria-pressed="${isSkipped ? 'true' : 'false'}">
+        ${isSkipped ? ICONS.undo : ICONS.skip}
+        <span>${escapeHtml(isSkipped ? t(lang, 'undoSkipBtn') : t(lang, 'skipBtn'))}</span>
+      </button>
+    `
+    : '';
+  const doneBtnHtml = `
+    <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapedId}" aria-pressed="${isChecked ? 'true' : 'false'}">
+      ${isChecked ? ICONS.check : ICONS.circle}
+      <span>${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}</span>
+    </button>
+  `;
+  return `${skipBtnHtml}${doneBtnHtml}`;
+}
+
 function renderItemCard(item, options) {
-  const { isChecked, isNew = false, tone = '', mapProviders, showCheckbox = true, lang = 'ms' } = options;
+  const {
+    isChecked,
+    isSkipped = false,
+    isNew = false,
+    tone = '',
+    showCheckbox = true,
+    lang = 'ms'
+  } = options;
   const baseTone = tone
     ? `item-card--${tone}`
     : item.weaponTier === 'yellow'
@@ -95,7 +133,8 @@ function renderItemCard(item, options) {
       : item.weaponTier === 'blue'
         ? 'item-card--blue'
         : '';
-  const stateClass = isChecked ? 'item-card--checked' : baseTone;
+  const effectiveSkipped = isSkipped && !isChecked;
+  const stateClass = isChecked ? 'item-card--checked' : effectiveSkipped ? 'item-card--skipped' : baseTone;
 
   const copyBlock = item.copyCode
     ? `
@@ -110,21 +149,16 @@ function renderItemCard(item, options) {
     : '';
 
   const mapLinksHtml = renderMapActionHtml(item, lang);
-  const doneBtnHtml = showCheckbox
-    ? `
-      <button type="button" class="done-pill-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}">
-        ${isChecked ? ICONS.check : ICONS.circle}
-        <span>${escapeHtml(isChecked ? t(lang, 'doneCheck') : t(lang, 'markDone'))}</span>
-      </button>
-    `
+  const actionsHtml = showCheckbox
+    ? `<div class="card-footer-actions">${buildCardFooterActionsHtml(item.id, isChecked, effectiveSkipped, lang)}</div>`
     : '';
 
   const footerHtml =
-    mapLinksHtml || doneBtnHtml
+    mapLinksHtml || actionsHtml
       ? `
         <div class="card-footer-row ${!mapLinksHtml ? 'card-footer-row--end' : ''}">
           ${mapLinksHtml}
-          ${doneBtnHtml}
+          ${actionsHtml}
         </div>
       `
       : '';
@@ -132,11 +166,6 @@ function renderItemCard(item, options) {
   return `
     <article class="item-card ${stateClass}" data-item-id="${escapeHtml(item.id)}" data-base-tone="${escapeHtml(baseTone)}">
       <div class="card-main">
-        ${
-          showCheckbox
-            ? `<button type="button" class="check-btn ${isChecked ? 'is-checked' : ''}" data-toggle-check="${escapeHtml(item.id)}" aria-pressed="${isChecked ? 'true' : 'false'}" aria-label="${escapeHtml(t(lang, 'markDone'))} ${escapeHtml(item.title)}">${ICONS.check}</button>`
-            : ''
-        }
         <div class="card-body">
           <div class="card-title-row">
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
@@ -147,7 +176,8 @@ function renderItemCard(item, options) {
             }
           </div>
           <div class="badge-row">
-            ${isNew ? `<span class="badge badge--new">${escapeHtml(t(lang, 'newBadge'))}</span>` : ''}
+            ${isNew && !effectiveSkipped ? `<span class="badge badge--new">${escapeHtml(t(lang, 'newBadge'))}</span>` : ''}
+            ${effectiveSkipped ? `<span class="badge badge--window badge--skipped-tag">${escapeHtml(t(lang, 'skippedBadge'))}</span>` : ''}
             ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
             ${!showCheckbox ? `<span class="badge badge--window">${escapeHtml(t(lang, 'optionalInfoBadge'))}</span>` : ''}
             ${renderWeaponBadge(item, lang)}
@@ -164,39 +194,43 @@ function renderItemCard(item, options) {
   `;
 }
 
-export function patchItemCheckInPlace(itemId, isChecked, lang = 'ms') {
+export function patchItemStateInPlace(itemId, { isChecked = false, isSkipped = false } = {}, lang = 'ms') {
   const safeLang = normalizeLang(lang);
+  const effectiveSkipped = isSkipped && !isChecked;
   const cards = document.querySelectorAll(`[data-item-id="${CSS.escape(itemId)}"]`);
   cards.forEach((card) => {
     const baseTone = card.dataset.baseTone || '';
+    card.classList.remove('item-card--checked', 'item-card--skipped', 'item-card--flash');
+    if (baseTone) card.classList.remove(baseTone);
+
     if (isChecked) {
-      if (baseTone) card.classList.remove(baseTone);
       card.classList.add('item-card--checked', 'item-card--flash');
       card.querySelector('.badge--new')?.remove();
       setTimeout(() => card.classList.remove('item-card--flash'), 360);
-    } else {
-      card.classList.remove('item-card--checked', 'item-card--flash');
-      if (baseTone) card.classList.add(baseTone);
+    } else if (effectiveSkipped) {
+      card.classList.add('item-card--skipped', 'item-card--flash');
+      card.querySelector('.badge--new')?.remove();
+      setTimeout(() => card.classList.remove('item-card--flash'), 360);
+    } else if (baseTone) {
+      card.classList.add(baseTone);
     }
 
-    const checkBtn = card.querySelector('.check-btn[data-toggle-check]');
-    if (checkBtn) {
-      checkBtn.classList.toggle('is-checked', isChecked);
-      checkBtn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
-      if (isChecked) {
-        checkBtn.classList.remove('is-just-checked');
-        void checkBtn.offsetWidth;
-        checkBtn.classList.add('is-just-checked');
-      } else {
-        checkBtn.classList.remove('is-just-checked');
+    const badgeRow = card.querySelector('.badge-row');
+    if (badgeRow) {
+      const existingSkipTag = badgeRow.querySelector('.badge--skipped-tag');
+      if (effectiveSkipped && !existingSkipTag) {
+        const span = document.createElement('span');
+        span.className = 'badge badge--window badge--skipped-tag';
+        span.textContent = t(safeLang, 'skippedBadge');
+        badgeRow.prepend(span);
+      } else if (!effectiveSkipped && existingSkipTag) {
+        existingSkipTag.remove();
       }
     }
 
-    const pillBtn = card.querySelector('.done-pill-btn[data-toggle-check]');
-    if (pillBtn) {
-      pillBtn.classList.toggle('is-checked', isChecked);
-      pillBtn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
-      pillBtn.innerHTML = `${isChecked ? ICONS.check : ICONS.circle}<span>${escapeHtml(isChecked ? t(safeLang, 'doneCheck') : t(safeLang, 'markDone'))}</span>`;
+    const actionsWrap = card.querySelector('.card-footer-actions');
+    if (actionsWrap) {
+      actionsWrap.innerHTML = buildCardFooterActionsHtml(itemId, isChecked, effectiveSkipped, safeLang);
     }
   });
 }
@@ -301,8 +335,10 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
   const lang = normalizeLang(userState.lang);
   const buckets = getTimelineBuckets(chapter, userState);
   const completedSet = new Set(userState.completedIds || []);
+  const ignoredSet = new Set(userState.ignoredIds || []);
   const hideDone = Boolean(userState.hideCompleted);
-  const filterVisible = (arr) => (hideDone ? arr.filter((i) => !completedSet.has(i.id)) : arr);
+  const filterVisible = (arr) =>
+    hideDone ? arr.filter((i) => !completedSet.has(i.id) && !ignoredSet.has(i.id)) : arr;
 
   const nowItems = filterVisible(buckets.buatSekarang);
   const ch2 = db.chapters.find((c) => c.id === 'ch2');
@@ -320,9 +356,9 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                 .map((item) =>
                   renderItemCard(item, {
                     isChecked: completedSet.has(item.id),
+                    isSkipped: ignoredSet.has(item.id),
                     isNew: isItemNew(item, db, userState),
                     tone: 'now',
-                    mapProviders: db.mapProviders,
                     showCheckbox: item.trackable !== false || item.isCustom,
                     lang
                   })
@@ -349,9 +385,9 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
               .map((item) =>
                 renderItemCard(item, {
                   isChecked: completedSet.has(item.id),
+                  isSkipped: ignoredSet.has(item.id),
                   isNew: isItemNew(item, db, userState),
                   tone: group.urgent ? 'urgent' : '',
-                  mapProviders: db.mapProviders,
                   showCheckbox: item.trackable !== false || item.isCustom,
                   lang
                 })
@@ -392,8 +428,8 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                 </div>
                 ${renderItemCard(item, {
                   isChecked: completedSet.has(item.id),
+                  isSkipped: ignoredSet.has(item.id),
                   tone: 'urgent',
-                  mapProviders: db.mapProviders,
                   lang
                 })}
               </div>
@@ -433,8 +469,8 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
                   .map((item) =>
                     renderItemCard(item, {
                       isChecked: completedSet.has(item.id),
+                      isSkipped: ignoredSet.has(item.id),
                       tone: 'past',
-                      mapProviders: db.mapProviders,
                       showCheckbox: item.trackable !== false,
                       lang
                     })
@@ -464,6 +500,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
 function renderLootTab(db, chapter, userState) {
   const lang = normalizeLang(userState.lang);
   const completedSet = new Set(userState.completedIds || []);
+  const ignoredSet = new Set(userState.ignoredIds || []);
   const activeFilter = userState.lootFilter || 'all';
 
   const officialLoot = chapter.items.filter((i) => i.tabs.includes('loot'));
@@ -484,7 +521,7 @@ function renderLootTab(db, chapter, userState) {
   const allLoot = [...officialLoot, ...customLoot];
   const filtered = allLoot.filter((item) => {
     if (activeFilter === 'all') return true;
-    if (activeFilter === 'incomplete') return !completedSet.has(item.id);
+    if (activeFilter === 'incomplete') return !completedSet.has(item.id) && !ignoredSet.has(item.id);
     return item.category === activeFilter;
   });
 
@@ -552,8 +589,8 @@ function renderLootTab(db, chapter, userState) {
               .map((item) =>
                 renderItemCard(item, {
                   isChecked: completedSet.has(item.id),
+                  isSkipped: ignoredSet.has(item.id),
                   isNew: isItemNew(item, db, userState),
-                  mapProviders: db.mapProviders,
                   showCheckbox: item.trackable !== false || item.isCustom,
                   lang
                 })
@@ -568,7 +605,9 @@ function renderLootTab(db, chapter, userState) {
 function renderPrepTab(db, chapter, userState) {
   const lang = normalizeLang(userState.lang);
   const completedSet = new Set(userState.completedIds || []);
+  const ignoredSet = new Set(userState.ignoredIds || []);
   const books = chapter.items.filter((i) => i.category === 'book');
+  const activeBooks = books.filter((b) => !ignoredSet.has(b.id));
   const prepTasks = chapter.items.filter((i) => i.category === 'prep');
   const savingsEval = evaluateSavings(userState.savingsAmount, lang);
 
@@ -634,15 +673,15 @@ function renderPrepTab(db, chapter, userState) {
     <section class="section-block">
       <div class="section-header">
         <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(t(lang, 'booksSection'))}</h2>
-        <span class="section-count" id="books-count-label">${books.filter((b) => completedSet.has(b.id)).length} / ${books.length}</span>
+        <span class="section-count" id="books-count-label">${activeBooks.filter((b) => completedSet.has(b.id)).length} / ${activeBooks.length}</span>
       </div>
       <div class="card-stack">
         ${books
           .map((item) =>
             renderItemCard(item, {
               isChecked: completedSet.has(item.id),
+              isSkipped: ignoredSet.has(item.id),
               tone: 'urgent',
-              mapProviders: db.mapProviders,
               lang
             })
           )
@@ -659,8 +698,8 @@ function renderPrepTab(db, chapter, userState) {
           .map((item) =>
             renderItemCard(item, {
               isChecked: completedSet.has(item.id),
+              isSkipped: ignoredSet.has(item.id),
               tone: 'now',
-              mapProviders: db.mapProviders,
               lang
             })
           )
@@ -709,6 +748,7 @@ function renderPrepTab(db, chapter, userState) {
 function renderNotesTab(db, chapter, userState) {
   const lang = normalizeLang(userState.lang);
   const completedSet = new Set(userState.completedIds || []);
+  const ignoredSet = new Set(userState.ignoredIds || []);
   const customItems = userState.customItems || [];
 
   return `
@@ -777,7 +817,7 @@ function renderNotesTab(db, chapter, userState) {
                     },
                     {
                       isChecked: completedSet.has(c.id),
-                      mapProviders: db.mapProviders,
+                      isSkipped: ignoredSet.has(c.id),
                       lang
                     }
                   )
@@ -1066,6 +1106,7 @@ export function renderSettingsDialog(db, chapter, userState) {
     <div class="panel-card">
       <p class="card-details" style="margin: 0 0 10px;">${t(lang, 'settingsStats', {
         items: (userState.completedIds || []).length,
+        skipped: (userState.ignoredIds || []).length,
         missions: doneMissionsCount,
         totalMissions: chapter.missions.length,
         custom: (userState.customItems || []).length
@@ -1169,6 +1210,7 @@ export function renderMapSheet(item, db, lang = 'ms') {
   const extEl = document.getElementById('map-sheet-external');
   const tipEl = document.getElementById('map-consent-tip');
 
+  const isNearby = item?.mapPinType === 'nearby';
   const hasExactPin = Boolean(item?.mapgenieId && /^\d+$/.test(String(item.mapgenieId)));
   const embedUrl = buildMapEmbedUrl(item, db.mapProviders);
   const directMapGenieUrl = hasExactPin
@@ -1176,8 +1218,12 @@ export function renderMapSheet(item, db, lang = 'ms') {
     : sanitizeExternalUrl(db.mapProviders?.mapgenie?.url) || 'https://mapgenie.io/grand-theft-auto-6';
 
   titleEl.textContent = item?.title || t(safeLang, 'mapRegionBadge');
-  badgeEl.textContent = hasExactPin ? t(safeLang, 'mapExactBadge') : t(safeLang, 'mapRegionBadge');
-  badgeEl.className = `badge ${hasExactPin ? 'badge--verified' : 'badge--custom'}`;
+  badgeEl.textContent = isNearby
+    ? t(safeLang, 'mapNearbyBadge')
+    : hasExactPin
+      ? t(safeLang, 'mapExactBadge')
+      : t(safeLang, 'mapRegionBadge');
+  badgeEl.className = `badge ${isNearby ? 'badge--speculation' : hasExactPin ? 'badge--verified' : 'badge--custom'}`;
 
   if (item?.mapHint) {
     hintEl.hidden = false;

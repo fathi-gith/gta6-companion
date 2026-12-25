@@ -48,6 +48,13 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
     base.completedIds = [...new Set(raw.completedIds.filter((x) => typeof x === 'string' && x.length > 0))];
   }
 
+  if (Array.isArray(raw.ignoredIds)) {
+    const doneSet = new Set(base.completedIds);
+    base.ignoredIds = [
+      ...new Set(raw.ignoredIds.filter((x) => typeof x === 'string' && x.length > 0 && !doneSet.has(x)))
+    ];
+  }
+
   if (Array.isArray(raw.completedMissions)) {
     base.completedMissions = [
       ...new Set(

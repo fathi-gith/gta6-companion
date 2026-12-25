@@ -287,8 +287,17 @@ test('buildMapEmbedUrl builds exact dark auto-pinpoint URLs and rejects invalid 
   const shirley = ch1.items.find((i) => i.id === 'shirley_rum');
   assert.equal(
     buildMapEmbedUrl(shirley, db.mapProviders),
+    'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark&locationIds=1091987'
+  );
+
+  const scooter = ch1.items.find((i) => i.id === 'shirley_scooter');
+  assert.equal(
+    buildMapEmbedUrl(scooter, db.mapProviders),
     'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=dark'
   );
+
+  const gunNut = ch1.items.find((i) => i.id === 'gun_nut_sms01');
+  assert.equal(gunNut.mapPinType, 'nearby');
 
   // Rejects non-numeric/XSS IDs gracefully
   assert.equal(
@@ -359,4 +368,23 @@ test('Smart NEW badge & unseen update summary respect completion, dismiss, 14-da
   // Day 20 (>14 days): auto-expires even if untouched
   state.dismissedNewIds = [];
   assert.equal(isItemNew(mockChapter.items[0], mockDb, state, nowDay20), false);
+});
+
+test('Ignored/Skipped items reduce target denominator cleanly (Option A) and persist in backup', () => {
+  const state = createDefaultUserState(16);
+  const p0 = getChapterProgress(ch1, state);
+  assert.equal(p0.skipped, 0);
+
+  // Skip 2 items -> target total drops by 2, skipped count is 2
+  state.ignoredIds = ['gun_nut_sms01', 'shirley_scooter'];
+  const pSkip = getChapterProgress(ch1, state);
+  assert.equal(pSkip.total, p0.total - 2);
+  assert.equal(pSkip.skipped, 2);
+  assert.equal(pSkip.completed, 0);
+
+  // Backup round-trip preserves ignoredIds and enforces mutual exclusivity with completedIds
+  state.completedIds = ['assassin_nipper'];
+  const parsed = parseBackupJson(exportBackupJson(state));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.state.ignoredIds, ['gun_nut_sms01', 'shirley_scooter']);
 });

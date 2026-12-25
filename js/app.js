@@ -15,7 +15,7 @@ import {
   saveUserState
 } from './storage.js';
 import {
-  patchItemCheckInPlace,
+  patchItemStateInPlace,
   patchMissionRowInPlace,
   renderHeader,
   renderMainContent,
@@ -478,16 +478,19 @@ function bindEvents() {
     const checkBtn = e.target.closest('[data-toggle-check]');
     if (checkBtn) {
       const id = checkBtn.dataset.toggleCheck;
-      const set = new Set(userState.completedIds);
+      const doneSet = new Set(userState.completedIds);
+      const skipSet = new Set(userState.ignoredIds || []);
       let isNowChecked;
-      if (set.has(id)) {
-        set.delete(id);
+      if (doneSet.has(id)) {
+        doneSet.delete(id);
         isNowChecked = false;
       } else {
-        set.add(id);
+        doneSet.add(id);
+        skipSet.delete(id);
         isNowChecked = true;
       }
-      userState.completedIds = Array.from(set);
+      userState.completedIds = Array.from(doneSet);
+      userState.ignoredIds = Array.from(skipSet);
       saveUserState(window.localStorage, userState);
 
       const mustReflow =
@@ -497,13 +500,50 @@ function bindEvents() {
       if (mustReflow) {
         persistAndRender({ preserveScroll: true });
       } else {
-        // Patch card in place to preserve focus & run smooth SVG checkmark draw!
-        patchItemCheckInPlace(id, isNowChecked, lang);
+        patchItemStateInPlace(id, { isChecked: isNowChecked, isSkipped: skipSet.has(id) }, lang);
         renderHeader(db, chapter, userState);
         const booksLabel = document.getElementById('books-count-label');
         if (booksLabel) {
-          const books = chapter.items.filter((i) => i.category === 'book');
-          booksLabel.textContent = `${books.filter((b) => set.has(b.id)).length} / ${books.length}`;
+          const activeBooks = chapter.items.filter((i) => i.category === 'book' && !skipSet.has(i.id));
+          booksLabel.textContent = `${activeBooks.filter((b) => doneSet.has(b.id)).length} / ${activeBooks.length}`;
+        }
+      }
+      return;
+    }
+
+    const skipBtn = e.target.closest('[data-toggle-skip]');
+    if (skipBtn) {
+      const id = skipBtn.dataset.toggleSkip;
+      const doneSet = new Set(userState.completedIds);
+      const skipSet = new Set(userState.ignoredIds || []);
+      let isNowSkipped;
+      if (skipSet.has(id)) {
+        skipSet.delete(id);
+        isNowSkipped = false;
+        showToast(t(lang, 'toastRestored'));
+      } else {
+        skipSet.add(id);
+        doneSet.delete(id);
+        isNowSkipped = true;
+        showToast(t(lang, 'toastSkipped'));
+      }
+      userState.completedIds = Array.from(doneSet);
+      userState.ignoredIds = Array.from(skipSet);
+      saveUserState(window.localStorage, userState);
+
+      const mustReflow =
+        (userState.activeTab === 'timeline' && userState.hideCompleted) ||
+        (userState.activeTab === 'loot' && userState.lootFilter === 'incomplete');
+
+      if (mustReflow) {
+        persistAndRender({ preserveScroll: true });
+      } else {
+        patchItemStateInPlace(id, { isChecked: false, isSkipped: isNowSkipped }, lang);
+        renderHeader(db, chapter, userState);
+        const booksLabel = document.getElementById('books-count-label');
+        if (booksLabel) {
+          const activeBooks = chapter.items.filter((i) => i.category === 'book' && !skipSet.has(i.id));
+          booksLabel.textContent = `${activeBooks.filter((b) => doneSet.has(b.id)).length} / ${activeBooks.length}`;
         }
       }
       return;
@@ -587,6 +627,7 @@ function bindEvents() {
       const id = deleteBtn.dataset.deleteCustom;
       userState.customItems = userState.customItems.filter((c) => c.id !== id);
       userState.completedIds = userState.completedIds.filter((cid) => cid !== id);
+      userState.ignoredIds = (userState.ignoredIds || []).filter((iid) => iid !== id);
       persistAndRender({ preserveScroll: true });
       showToast(t(lang, 'toastCustomDeleted'));
       return;

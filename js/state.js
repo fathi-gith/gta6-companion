@@ -16,6 +16,7 @@ export function createDefaultUserState(defaultMissionOrder = 16) {
     lastSeenDataVersion: 1,
     dismissedNewIds: [],
     completedIds: [],
+    ignoredIds: [],
     completedMissions: [],
     revealedSpoilers: [],
     savingsAmount: 0,
@@ -30,6 +31,9 @@ export function isItemNew(item, db, userState, nowDate = new Date()) {
 
   const completed = userState?.completedIds || [];
   if (completed.includes(item.id)) return false;
+
+  const ignored = userState?.ignoredIds || [];
+  if (ignored.includes(item.id)) return false;
 
   const dismissed = userState?.dismissedNewIds || [];
   if (dismissed.includes(item.id)) return false;
@@ -243,10 +247,12 @@ export function getLockoutSummary(chapter, currentMissionOrder) {
 export function getChapterProgress(chapter, userState) {
   const current = Number(userState.currentMissionOrder) || chapter.defaultMissionOrder || 16;
   const completedSet = new Set(userState.completedIds || []);
+  const ignoredSet = new Set(userState.ignoredIds || []);
   const revealed = userState.revealedSpoilers || [];
 
   let total = 0;
   let completed = 0;
+  let skipped = 0;
 
   for (const item of chapter.items || []) {
     if (!item.trackable) continue;
@@ -263,6 +269,12 @@ export function getChapterProgress(chapter, userState) {
       }
     }
 
+    // Dynamic Denominator (Option A): skipped items leave the target pool cleanly
+    if (ignoredSet.has(item.id)) {
+      skipped += 1;
+      continue;
+    }
+
     total += 1;
     if (completedSet.has(item.id)) {
       completed += 1;
@@ -270,7 +282,7 @@ export function getChapterProgress(chapter, userState) {
   }
 
   const percent = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
-  return { completed, total, percent };
+  return { completed, total, skipped, percent };
 }
 
 export function evaluateSavings(rawAmount, lang = 'ms') {

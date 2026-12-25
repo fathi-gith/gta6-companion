@@ -612,6 +612,12 @@ select {
   opacity: 0.78;
 }
 
+.item-card--skipped {
+  background: rgba(148, 163, 184, 0.06);
+  border-color: rgba(148, 163, 184, 0.22);
+  opacity: 0.64;
+}
+
 .item-card--flash {
   animation: card-settle 340ms var(--ease-out);
 }
@@ -717,7 +723,8 @@ select {
   transition: color var(--t-fast) ease;
 }
 
-.item-card--checked .card-title {
+.item-card--checked .card-title,
+.item-card--skipped .card-title {
   text-decoration: line-through;
   color: var(--text-secondary);
 }
@@ -927,6 +934,44 @@ select {
   border-top: none;
 }
 
+.card-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.skip-pill-btn {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease,
+    transform var(--t-press) var(--ease-out);
+}
+
+.skip-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.skip-pill-btn.is-skipped {
+  background: var(--accent-amber-soft);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #FDE68A;
+}
+
 .done-pill-btn {
   min-height: 34px;
   padding: 5px 12px;
@@ -1081,6 +1126,12 @@ select {
   background: rgba(34, 211, 238, 0.16);
   border-color: rgba(34, 211, 238, 0.5);
   color: #67E8F9;
+}
+
+.map-open-btn--nearby {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.44);
+  color: #FDE68A;
 }
 
 /* Full-Height In-App Map Sheet */
@@ -2184,6 +2235,7 @@ select {
   .toggle-pill:hover,
   .map-link:hover,
   .done-pill-btn:hover,
+  .skip-pill-btn:hover,
   .mission-row:hover,
   .search-hit:hover {
     border-color: var(--accent-cyan-border);
@@ -2194,6 +2246,10 @@ select {
   .copy-btn:hover,
   .map-open-btn:hover {
     background-color: rgba(34, 211, 238, 0.24);
+  }
+
+  .map-open-btn--nearby:hover {
+    background-color: rgba(245, 158, 11, 0.24);
   }
 
   .btn-primary:hover {
