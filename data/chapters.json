@@ -1,9 +1,17 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 2,
+  "dataVersion": 3,
   "lastVerified": "27 Dis 2026",
-  "patchBaseline": "Patch 1.003.000+",
+  "patchBaseline": "1.003.000",
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "patchBaseline": "1.003.000",
+      "summaryMs": "Kemas kini patch 1.003.000 membawa penambahbaikan kestabilan, pembaikan kemajuan misi bab, dan ralat penanda peta.",
+      "summaryEn": "Patch 1.003.000 brings stability fixes, chapter mission progression fixes, and map marker corrections.",
+      "addedIds": []
+    },
     {
       "version": 2,
       "date": "2026-12-27",
@@ -60,28 +68,138 @@
       "unlocked": true,
       "defaultMissionOrder": 16,
       "missions": [
-        { "order": 1, "title": "Prologue", "lockout": null, "note": "Pembukaan cerita." },
-        { "order": 2, "title": "Gone Fishing", "lockout": null, "note": "" },
-        { "order": 3, "title": "Gear Up", "lockout": null, "note": "Buka Chuck's Tackle & Shot (Mahi Nipper .38)." },
-        { "order": 4, "title": "Just A Scratch", "lockout": null, "note": "" },
-        { "order": 5, "title": "Lab Fees", "lockout": null, "note": "" },
-        { "order": 6, "title": "Unwanted Attention", "lockout": null, "note": "" },
-        { "order": 7, "title": "Pipework", "lockout": null, "note": "Macizo Cigar di rumah Mandy." },
-        { "order": 8, "title": "Hey Arnold!", "lockout": null, "note": "" },
-        { "order": 9, "title": "Island Dreams", "lockout": null, "note": "" },
-        { "order": 10, "title": "Feng Shui", "lockout": null, "note": "" },
-        { "order": 11, "title": "Coming Home", "lockout": "minor", "note": "Tamat peluang beli Lucia's Necklace ($475)." },
-        { "order": 12, "title": "Buck Me", "lockout": null, "note": "Buka akaun BuckMe & Family Savings." },
-        { "order": 13, "title": "Clean Up After Donnie", "lockout": null, "note": "" },
-        { "order": 14, "title": "Down to Earth", "lockout": null, "note": "Meditasi balkoni selepas ini (tidak wajib Platinum)." },
-        { "order": 15, "title": "Clear Skies", "lockout": null, "note": "" },
-        { "order": 16, "title": "Day Release", "lockout": null, "note": "Cermin mata khas Lucia atas yacht!" },
-        { "order": 17, "title": "Swamped", "lockout": "major", "note": "Drop-off Donnie ditutup selepas misi ini; buat Ring the Bell! & jual dadah sebelum mula." },
-        { "order": 18, "title": "Don Gone", "lockout": "minor", "note": "Auto-mula selepas Swamped — ambil Revolver & Aviator Donnie!" },
-        { "order": 19, "title": "Recalibration", "lockout": null, "note": "Masa terbaik buat Manual Save berasingan." },
-        { "order": 20, "title": "Tourist Trap", "lockout": "point_of_no_return", "note": "POINT OF NO RETURN (muncul sebagai 'Take Up Mattia's Offer') — kunci terus ke #21 → #22 tanpa free roam!" },
-        { "order": 21, "title": "Home Sweet Home", "lockout": "minor", "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield)." },
-        { "order": 22, "title": "Discharge Time", "lockout": "chapter_end", "note": "Tamat Chapter 1 → masuk Chapter 2." }
+        {
+          "order": 1,
+          "title": "Prologue",
+          "lockout": null,
+          "note": "Pembukaan cerita."
+        },
+        {
+          "order": 2,
+          "title": "Gone Fishing",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 3,
+          "title": "Gear Up",
+          "lockout": null,
+          "note": "Buka Chuck's Tackle & Shot (Mahi Nipper .38)."
+        },
+        {
+          "order": 4,
+          "title": "Just A Scratch",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 5,
+          "title": "Lab Fees",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 6,
+          "title": "Unwanted Attention",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 7,
+          "title": "Pipework",
+          "lockout": null,
+          "note": "Macizo Cigar di rumah Mandy."
+        },
+        {
+          "order": 8,
+          "title": "Hey Arnold!",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 9,
+          "title": "Island Dreams",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 10,
+          "title": "Feng Shui",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 11,
+          "title": "Coming Home",
+          "lockout": "minor",
+          "note": "Tamat peluang beli Lucia's Necklace ($475)."
+        },
+        {
+          "order": 12,
+          "title": "Buck Me",
+          "lockout": null,
+          "note": "Buka akaun BuckMe & Family Savings."
+        },
+        {
+          "order": 13,
+          "title": "Clean Up After Donnie",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 14,
+          "title": "Down to Earth",
+          "lockout": null,
+          "note": "Meditasi balkoni selepas ini (tidak wajib Platinum)."
+        },
+        {
+          "order": 15,
+          "title": "Clear Skies",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 16,
+          "title": "Day Release",
+          "lockout": null,
+          "note": "Cermin mata khas Lucia atas yacht!"
+        },
+        {
+          "order": 17,
+          "title": "Swamped",
+          "lockout": "major",
+          "note": "Drop-off Donnie ditutup selepas misi ini; buat Ring the Bell! & jual dadah sebelum mula."
+        },
+        {
+          "order": 18,
+          "title": "Don Gone",
+          "lockout": "minor",
+          "note": "Auto-mula selepas Swamped — ambil Revolver & Aviator Donnie!"
+        },
+        {
+          "order": 19,
+          "title": "Recalibration",
+          "lockout": null,
+          "note": "Masa terbaik buat Manual Save berasingan."
+        },
+        {
+          "order": 20,
+          "title": "Tourist Trap",
+          "lockout": "point_of_no_return",
+          "note": "POINT OF NO RETURN (muncul sebagai 'Take Up Mattia's Offer') — kunci terus ke #21 → #22 tanpa free roam!"
+        },
+        {
+          "order": 21,
+          "title": "Home Sweet Home",
+          "lockout": "minor",
+          "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield)."
+        },
+        {
+          "order": 22,
+          "title": "Discharge Time",
+          "lockout": "chapter_end",
+          "note": "Tamat Chapter 1 → masuk Chapter 2."
+        }
       ],
       "quickRoute": [
         {
@@ -114,7 +232,9 @@
         {
           "id": "macizo_cigar",
           "title": "Macizo Cigar di Rumah Mandy",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 7,
           "cutoffType": "during",
@@ -130,7 +250,9 @@
         {
           "id": "lucia_necklace",
           "title": "Lucia's Necklace ($475)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -146,7 +268,9 @@
         {
           "id": "balcony_meditation",
           "title": "Meditasi Balkoni Bersama Lucia",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 14,
           "cutoffType": "during",
@@ -162,7 +286,9 @@
         {
           "id": "lucia_yacht_sunglasses",
           "title": "Cermin Mata Khas Lucia (Yacht)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "during",
@@ -178,7 +304,9 @@
         {
           "id": "clock_out_lucia",
           "title": "Clock Out — Jemput Lucia Sebelum 4:00 PM",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -197,7 +325,10 @@
         {
           "id": "lost_drugs_donnie",
           "title": "Find the Lost Drugs → Jual Kepada Donnie",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "loot",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -216,7 +347,9 @@
         {
           "id": "ring_the_bell_cal",
           "title": "Ring the Bell! (Teks Cal — The Rusty Anchor)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -235,7 +368,10 @@
         {
           "id": "donnie_revolver",
           "title": "Donnie's H&L .38 Revolver",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "availableFrom": 18,
@@ -255,7 +391,10 @@
         {
           "id": "donnie_aviators",
           "title": "Donnie's Aviator Sunglasses",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "missable",
           "availableFrom": 18,
           "cutoffType": "during",
@@ -274,7 +413,10 @@
         {
           "id": "shirley_rum",
           "title": "Get Shirley's Rum (+ Stash ~$1,300)",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "missable",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -293,7 +435,9 @@
         {
           "id": "shirley_scooter",
           "title": "Steal the Scooter (Tugasan Shirley #2)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -312,7 +456,9 @@
           "id": "andy_jacket",
           "title": "Andy's Jacket (\"Don't Trip\" Jacket — Lucia)",
           "spoilerMaskTitle": "Item Pakaian Unik Lucia (Sangat Missable)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 21,
           "cutoffType": "during",
@@ -328,7 +474,9 @@
         {
           "id": "assassin_nipper",
           "title": "Assassin Nipper .38 (Pistol Berpenyenyap)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Paling Berbaloi · Free Roam Ch 1",
@@ -345,7 +493,9 @@
         {
           "id": "smuggler_gorse",
           "title": "Smuggler Gorse 425 (Shotgun Stubby)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Free Roam Ch 1 (1 Trip dgn Assassin Nipper)",
@@ -362,7 +512,9 @@
         {
           "id": "gun_nut_sms01",
           "title": "Gun Nut SMS-01 (Sniper Rifle Unik + 6 Senjata)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Waktu Malam · Key Lento",
@@ -380,7 +532,9 @@
         {
           "id": "mahi_nipper",
           "title": "Mahi Nipper .38 (Varian Unik Kedai / Ultimate)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
           "windowLabel": "Selepas #3 Gear Up",
@@ -397,7 +551,9 @@
         {
           "id": "apollo_aggregates",
           "title": "Serbu Gudang Apollo Aggregates (~$6,000 + Dadah)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "SEKALI SAHAJA · Jual Sebelum Swamped",
           "summary": "Bangunan merah (pintu biru gelap boleh masuk) di timur Hamlet tepi lebuh raya, sebelah 3 kolam segi empat dengan van teddy bear terbuka.",
@@ -413,7 +569,9 @@
         {
           "id": "pelican_valley",
           "title": "Pelican Valley Outpost (Misteri Gullet Marsh)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
           "windowLabel": "Bebas · Tidak Missable",
           "summary": "Naik bot ke Gullet Marsh (utara Key Lento — awas banyak buaya!). Hidupkan suis elektrik kotak kelabu di luar dan buka komputer dengan kata laluan CLEAVES.",
@@ -431,7 +589,9 @@
         {
           "id": "kenton_treasures",
           "title": "Kenton's Treasures / Shipwrecks (Tunggu Ch 2!)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "Tip Ekonomi · Tidak Perlu Kelam-Kabut",
           "summary": "Semua harta karam yang dikutip kekal, tetapi dalam Chapter 2 nanti Kenton akan teks semula dan bayar JAUH lebih tinggi daripada pendahuluan kecil Chapter 1.",
@@ -446,7 +606,9 @@
         {
           "id": "book_off_the_hook",
           "title": "Buku 1: Off the Hook",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -462,7 +624,9 @@
         {
           "id": "book_lethal_by_design",
           "title": "Buku 2: Lethal by Design",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -478,7 +642,9 @@
         {
           "id": "book_orca",
           "title": "Buku 3: Orca: A Whole Different Animal",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -494,7 +660,9 @@
         {
           "id": "book_ashes_of_glory",
           "title": "Buku 4: Ashes of Glory",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -510,7 +678,9 @@
         {
           "id": "book_body_copy",
           "title": "Buku 5: Body Copy",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -526,7 +696,9 @@
         {
           "id": "prep_family_savings",
           "title": "Kunci Tepat $5,000 Dalam BuckMe Family Savings",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -542,7 +714,9 @@
         {
           "id": "prep_manual_save",
           "title": "Buat Manual Save Berasingan Sebelum Tourist Trap",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -635,24 +809,114 @@
       },
       "quickRouteTitle": "Laluan Sapu Senjata Unik & Stash Port Gellhorn (1 Trip)",
       "missions": [
-        { "order": 1, "title": "What's in the Bag?", "lockout": null, "note": "Permulaan Chapter 2 di Port Gellhorn / Starlet Motel." },
-        { "order": 2, "title": "Take Care of Jason", "lockout": null, "note": "" },
-        { "order": 3, "title": "Overnight Charges", "lockout": "minor", "note": "Linda kutip sewa motel ($900 awal / $1,080 lewat) & tahan rantai emas Lucia sebagai cagaran." },
-        { "order": 4, "title": "Just Moved In", "lockout": null, "note": "" },
-        { "order": 5, "title": "Girls' Trip", "lockout": null, "note": "" },
-        { "order": 6, "title": "Moses", "lockout": null, "note": "Buka kerja curi/hantar kereta Moses & alat Slim Jim." },
-        { "order": 7, "title": "New Look", "lockout": null, "note": "" },
-        { "order": 8, "title": "How Do I Look?", "lockout": null, "note": "" },
-        { "order": 9, "title": "Painkiller Supplier", "lockout": null, "note": "" },
-        { "order": 10, "title": "Ambulance Chaser", "lockout": null, "note": "" },
-        { "order": 11, "title": "Behind on Payments", "lockout": null, "note": "Bayar sewa kepada Linda di kaunter resepsi untuk tebus semula rantai Lucia." },
-        { "order": 12, "title": "Slam Dunk", "lockout": null, "note": "Buka akses jual barang curi kepada Dunk (Dunk's Trailer)." },
-        { "order": 13, "title": "Daily Driver", "lockout": null, "note": "" },
-        { "order": 14, "title": "Breakfast Run", "lockout": null, "note": "" },
-        { "order": 15, "title": "Coffee Break", "lockout": null, "note": "Buka tukar watak bebas antara Lucia & Jason." },
-        { "order": 16, "title": "Prepare for Vice City", "lockout": "major", "note": "Kumpul sekurang-kurangnya $15,000 untuk bergerak ke Vice City." },
-        { "order": 17, "title": "Afternoon Delight", "lockout": "major", "note": "Rompakan Delights Cabaret — ada kod peti besi & pilihan pentas Jason." },
-        { "order": 18, "title": "Checking Out", "lockout": "point_of_no_return", "note": "POINT OF NO RETURN: Pintu bilik air Starlet Motel ('Move to Vice City'). Buat Manual Save dahulu!" }
+        {
+          "order": 1,
+          "title": "What's in the Bag?",
+          "lockout": null,
+          "note": "Permulaan Chapter 2 di Port Gellhorn / Starlet Motel."
+        },
+        {
+          "order": 2,
+          "title": "Take Care of Jason",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 3,
+          "title": "Overnight Charges",
+          "lockout": "minor",
+          "note": "Linda kutip sewa motel ($900 awal / $1,080 lewat) & tahan rantai emas Lucia sebagai cagaran."
+        },
+        {
+          "order": 4,
+          "title": "Just Moved In",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 5,
+          "title": "Girls' Trip",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 6,
+          "title": "Moses",
+          "lockout": null,
+          "note": "Buka kerja curi/hantar kereta Moses & alat Slim Jim."
+        },
+        {
+          "order": 7,
+          "title": "New Look",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 8,
+          "title": "How Do I Look?",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 9,
+          "title": "Painkiller Supplier",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 10,
+          "title": "Ambulance Chaser",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 11,
+          "title": "Behind on Payments",
+          "lockout": null,
+          "note": "Bayar sewa kepada Linda di kaunter resepsi untuk tebus semula rantai Lucia."
+        },
+        {
+          "order": 12,
+          "title": "Slam Dunk",
+          "lockout": null,
+          "note": "Buka akses jual barang curi kepada Dunk (Dunk's Trailer)."
+        },
+        {
+          "order": 13,
+          "title": "Daily Driver",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 14,
+          "title": "Breakfast Run",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 15,
+          "title": "Coffee Break",
+          "lockout": null,
+          "note": "Buka tukar watak bebas antara Lucia & Jason."
+        },
+        {
+          "order": 16,
+          "title": "Prepare for Vice City",
+          "lockout": "major",
+          "note": "Kumpul sekurang-kurangnya $15,000 untuk bergerak ke Vice City."
+        },
+        {
+          "order": 17,
+          "title": "Afternoon Delight",
+          "lockout": "major",
+          "note": "Rompakan Delights Cabaret — ada kod peti besi & pilihan pentas Jason."
+        },
+        {
+          "order": 18,
+          "title": "Checking Out",
+          "lockout": "point_of_no_return",
+          "note": "POINT OF NO RETURN: Pintu bilik air Starlet Motel ('Move to Vice City'). Buat Manual Save dahulu!"
+        }
       ],
       "quickRoute": [
         {
@@ -685,7 +949,9 @@
         {
           "id": "ch2_linda_rent_necklace",
           "title": "Bayar Sewa Linda & Tebus Semula Rantai Lucia",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 3,
           "cutoffType": "before",
@@ -705,7 +971,9 @@
         {
           "id": "ch2_wyman_dominator",
           "title": "Bantu Wyman Baiki '67 Dominator (Focus Buff Kekal)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -726,7 +994,9 @@
           "id": "ch2_afternoon_delight",
           "title": "Afternoon Delight: Kod Peti Besi 2008 & Pilihan Pentas Jason",
           "spoilerMaskTitle": "Misi #17 — Kod Peti Besi & Pilihan Backstage (Missable)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 17,
           "cutoffType": "during",
@@ -746,7 +1016,9 @@
           "id": "ch2_checking_out_ambush",
           "title": "Checking Out: Serang Hendap Motel & Ambil Shotgun Atas Katil",
           "spoilerMaskTitle": "Misi #18 (Point of No Return) — Senjata & Amaran Akhir",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 18,
           "cutoffType": "during",
@@ -763,7 +1035,10 @@
         {
           "id": "ch2_arthur_morgan_hat",
           "title": "Topi Arthur Morgan — RDR2 Easter Egg (Yard Sale)",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "mystery",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -781,7 +1056,10 @@
         {
           "id": "ch2_missing_tourists",
           "title": "Siasatan Misteri: Gellhorn's Missing Tourists",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "mystery",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -799,7 +1077,9 @@
         {
           "id": "ch2_clunker_556",
           "title": "Clunker 556 Carbine Rifle (Senjata Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Brooks Boatworks · Operasi Haraman",
@@ -816,7 +1096,9 @@
         {
           "id": "ch2_gutterball_moreland",
           "title": "Gutterball Moreland 850 (Shotgun Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Kingpin Bowling · Operasi Haraman",
@@ -833,7 +1115,9 @@
         {
           "id": "ch2_couch_potato_357",
           "title": "Couch Potato Mustang .357 (Revolver Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Tanglewood Ln · Berhampiran Dunk's Trailer",
@@ -850,7 +1134,9 @@
         {
           "id": "ch2_scrapper_vf5c",
           "title": "Scrapper VF5C Compact Military SMG (Senjata Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "La Cascara Motel · Pantai Port Gellhorn",
@@ -867,7 +1153,9 @@
         {
           "id": "ch2_kolt_vatra",
           "title": "Kolt & Associates Vatra Heavy SMG (Senjata Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "June Warehouse · Operasi Haraman",
@@ -884,7 +1172,9 @@
         {
           "id": "ch2_hellspawn_comshot",
           "title": "Hellspawn Comshot 12 (Shotgun Unik Rahsia)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "North Kelly County · Cabaran Rahsia",
@@ -901,7 +1191,9 @@
         {
           "id": "ch2_basher_gorse",
           "title": "Basher Gorse 425 Stubby Shotgun ($1,790)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
           "windowLabel": "Pawn & Gun · Port Gellhorn",
@@ -918,7 +1210,9 @@
         {
           "id": "ch2_darknite_drifter",
           "title": "Darknite Drifter Double Barrel Shotgun ($2,420)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
           "windowLabel": "Shrewsbury Drifter · Port Gellhorn",
@@ -935,7 +1229,9 @@
         {
           "id": "ch2_lucia_pool_hairstyle",
           "title": "Gaya Rambut Lucia: Lilac-Brown 90s Beachy Waves",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "Kolam Starlet Motel · Bonus",
           "summary": "Majalah gaya rambut percuma untuk Lucia — tersembunyi di bawah kerusi di tepi kolam renang hadapan Starlet Motel (US-183).",
@@ -951,7 +1247,9 @@
         {
           "id": "ch2_pitchpole_ufo",
           "title": "Misteri UFO Waktu Malam (Pitchpole Rd)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
           "windowLabel": "Easter Egg · Kelly County",
           "summary": "Fenomena kemunculan UFO waktu malam di sekitar Pitchpole Rd, Kelly County.",
@@ -966,7 +1264,10 @@
         {
           "id": "ch2_book_help_me",
           "title": "Majalah 1: Help Me Help You Help Me",
-          "tabs": ["prep", "timeline"],
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -985,7 +1286,10 @@
         {
           "id": "ch2_book_wizard_wang",
           "title": "Majalah 2: Children of Wizard Wang",
-          "tabs": ["prep", "timeline"],
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -1004,7 +1308,10 @@
         {
           "id": "ch2_motel_cards_sweep",
           "title": "Sapu 3 Kad Koleksi Dalaman Starlet Motel",
-          "tabs": ["prep", "timeline"],
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -1024,7 +1331,9 @@
         {
           "id": "ch2_prep_15k",
           "title": "Capai $15,000 Untuk Prepare for Vice City",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -1041,7 +1350,9 @@
         {
           "id": "ch2_prep_manual_save",
           "title": "Buat Manual Save Berasingan Sebelum Checking Out",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 1,
           "cutoffType": "before",
