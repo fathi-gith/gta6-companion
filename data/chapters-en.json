@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lang": "en",
   "lastVerified": "27 Dec 2026",
-  "patchBaseline": "Patch 1.003.000+",
+  "patchBaseline": "1.003.000",
   "sources": [
     "IGN",
     "PowerPyx",
