@@ -17,11 +17,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const db = JSON.parse(readFileSync(resolve(__dirname, '../data/chapters.json'), 'utf8'));
 const enPack = JSON.parse(readFileSync(resolve(__dirname, '../data/chapters-en.json'), 'utf8'));
 
-test('selectTargetChapters defaults to unlocked chapters only (prevents Ch 2+ spoilers)', () => {
+test('selectTargetChapters defaults to unlocked chapters only (prevents locked Ch 3+ spoilers)', () => {
   const unlocked = selectTargetChapters(db, 'unlocked_only');
   assert.deepEqual(
     unlocked.map((c) => c.id),
-    ['ch1']
+    ['ch1', 'ch2']
   );
 });
 
@@ -48,12 +48,12 @@ test('applyRadarFindings deduplicates existing items, rejects locked chapters, s
       },
       {
         // Locked chapter -> must be rejected
-        chapterId: 'ch2',
-        id: 'ch2_secret',
+        chapterId: 'ch3',
+        id: 'ch3_secret',
         tabs: ['loot'],
         confidence: 'verified',
-        ms: { title: 'Ch 2 Secret' },
-        en: { title: 'Ch 2 Secret' }
+        ms: { title: 'Ch 3 Secret' },
+        en: { title: 'Ch 3 Secret' }
       },
       {
         // Valid genuinely new Chapter 1 discovery
@@ -124,9 +124,10 @@ test('applyRadarFindings returns changed=false when no new items and no new patc
 test('buildTavilyQueries & buildRadarPrompt inject Tavily web evidence cleanly', () => {
   const targets = selectTargetChapters(db, 'unlocked_only');
   const queries = buildTavilyQueries(db, targets);
-  assert.equal(queries.length, 3);
+  assert.equal(queries.length, 5);
   assert.ok(queries[0].includes('patch'));
   assert.ok(queries[1].includes('Just Like Paradise'));
+  assert.ok(queries[3].includes('Paradise Lost'));
 
   const prompt = buildRadarPrompt(db, targets, '2026-12-28', [
     { title: 'IGN GTA 6 Update', url: 'https://www.ign.com/wikis/gta-6', snippet: 'New secret found' }

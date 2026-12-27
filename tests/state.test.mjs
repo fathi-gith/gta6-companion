@@ -8,6 +8,8 @@ import { localizeChapter, localizeDbMetadata, t } from '../js/i18n.js';
 
 import {
   createDefaultUserState,
+  getActiveChapter,
+  switchActiveChapter,
   toggleMissionDone,
   markMissionsBeforeDone,
   filterMissions,
@@ -387,4 +389,55 @@ test('Ignored/Skipped items reduce target denominator cleanly (Option A) and per
   const parsed = parseBackupJson(exportBackupJson(state));
   assert.equal(parsed.ok, true);
   assert.deepEqual(parsed.state.ignoredIds, ['gun_nut_sms01', 'shirley_scooter']);
+});
+
+test('Multi-chapter switcher preserves Ch 1 progress, unlocks Ch 2 ($15k goal), Spoiler Shield & EN translations', () => {
+  const ch2 = db.chapters.find((c) => c.id === 'ch2');
+  assert.ok(ch2 && ch2.unlocked);
+
+  // Full EN translation coverage for Chapter 2
+  for (const item of ch2.items) {
+    assert.ok(enPack.chapters.ch2.items[item.id], `Missing EN translation for Ch 2 item ${item.id}`);
+  }
+  for (const row of ch2.carryOver) {
+    assert.ok(enPack.chapters.ch2.carryOver[row.id], `Missing EN translation for Ch 2 carryOver ${row.id}`);
+  }
+
+  // Start in Ch 1 with progress, then switch to Ch 2 and back
+  let state = createDefaultUserState(16);
+  state.currentMissionOrder = 22;
+  state.completedMissions = [1, 2, 16, 20, 22];
+  state.savingsAmount = 5000;
+
+  state = switchActiveChapter(state, ch2);
+  assert.equal(state.activeChapterId, 'ch2');
+  assert.equal(state.currentMissionOrder, 1);
+  assert.equal(state.savingsAmount, 0);
+  assert.equal(getActiveChapter(db, state).id, 'ch2');
+
+  // Ch 2 Spoiler Shield hides #17 Afternoon Delight (code 2008) & #18 Checking Out at mission #1
+  assert.equal(searchItems(ch2, state, '2008').length, 0);
+  assert.equal(searchItems(ch2, state, 'Frankie').length, 0);
+
+  // Ch 2 $15,000 target goal allows going above $15,000 without overflow penalty
+  const under15k = evaluateSavings(9500, 'en', ch2.financialGoal);
+  assert.equal(under15k.status, 'in_progress');
+  const over15k = evaluateSavings(18500, 'en', ch2.financialGoal);
+  assert.equal(over15k.status, 'optimal');
+  assert.equal(over15k.warning, null);
+
+  // Save Ch 2 progress, switch back to Ch 1 -> Ch 1 progress intact!
+  state.currentMissionOrder = 11;
+  state.savingsAmount = 12000;
+  const backCh1 = switchActiveChapter(state, ch1);
+  assert.equal(backCh1.activeChapterId, 'ch1');
+  assert.equal(backCh1.currentMissionOrder, 22);
+  assert.equal(backCh1.savingsAmount, 5000);
+  assert.deepEqual(backCh1.completedMissions, [1, 2, 16, 20, 22]);
+
+  // Round-trip backup preserves chapterProgress map
+  const restored = parseBackupJson(exportBackupJson(backCh1));
+  assert.equal(restored.ok, true);
+  assert.equal(restored.state.chapterProgress.ch2.currentMissionOrder, 11);
+  assert.equal(restored.state.chapterProgress.ch2.savingsAmount, 12000);
 });

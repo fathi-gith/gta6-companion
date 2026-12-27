@@ -45,8 +45,43 @@ test('Chapter 1 contains all 22 chronological missions with key lockouts', () =>
   assert.equal(byOrder.get(22).title, 'Discharge Time');
 
   const ch2 = db.chapters.find((c) => c.id === 'ch2');
-  assert.ok(ch2, 'Chapter 2 stub must exist');
-  assert.equal(ch2.unlocked, false);
+  assert.ok(ch2, 'Chapter 2 must exist');
+  assert.equal(ch2.unlocked, true);
+  assert.equal(ch2.missions.length, 18);
+  assert.equal(ch2.missions[17].title, 'Checking Out');
+  assert.equal(ch2.missions[17].lockout, 'point_of_no_return');
+
+  const ch3 = db.chapters.find((c) => c.id === 'ch3');
+  assert.ok(ch3, 'Chapter 3 locked stub must exist');
+  assert.equal(ch3.unlocked, false);
+});
+
+test('All Chapter 2 items have unique IDs, verified MapGenie IDs, safe code 2008, and spoiler shields', () => {
+  const db = loadData();
+  const ch2 = db.chapters.find((c) => c.id === 'ch2');
+  const ids = new Set();
+  const allowedTabs = new Set(['timeline', 'loot', 'prep']);
+  const allowedConfidence = new Set(['verified', 'speculation', 'patch']);
+
+  for (const item of ch2.items) {
+    assert.ok(item.id && !ids.has(item.id), `Duplicate or missing id: ${item.id}`);
+    ids.add(item.id);
+    assert.ok(Array.isArray(item.tabs) && item.tabs.length > 0, `Item ${item.id} needs tabs`);
+    for (const t of item.tabs) {
+      assert.ok(allowedTabs.has(t), `Invalid tab ${t} on ${item.id}`);
+    }
+    assert.ok(allowedConfidence.has(item.confidence), `Invalid confidence on ${item.id}`);
+    if (item.mapgenieId) {
+      assert.match(String(item.mapgenieId), /^\d+$/, `Invalid mapgenieId on ${item.id}`);
+    }
+  }
+
+  const afternoon = ch2.items.find((i) => i.id === 'ch2_afternoon_delight');
+  assert.equal(afternoon.spoilerSensitive, true);
+  assert.equal(afternoon.copyCode, '2008');
+
+  const clunker = ch2.items.find((i) => i.id === 'ch2_clunker_556');
+  assert.equal(clunker.mapgenieId, '1099323');
 });
 
 test('All Chapter 1 items have unique IDs, valid tabs, confidence, and spoiler config', () => {

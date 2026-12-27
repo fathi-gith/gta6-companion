@@ -109,9 +109,7 @@ select {
   top: 0;
   z-index: 20;
   padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 0;
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(9, 11, 17, 0.96);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -131,6 +129,55 @@ select {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
+}
+
+.header-kicker-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.chapter-switch-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  gap: 2px;
+}
+
+.chapter-switch-pill::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+  pointer-events: none;
+}
+
+.chapter-pill-btn {
+  min-height: 22px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-press) var(--ease-out);
+}
+
+.chapter-pill-btn:active {
+  transform: scale(0.94);
+}
+
+.chapter-pill-btn.is-active {
+  background: var(--accent-coral);
+  color: #FFFFFF;
 }
 
 .brand-status-row {
@@ -391,11 +438,13 @@ select {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
+  isolation: isolate;
   padding: 18px 16px calc(26px + var(--nav-height) + env(safe-area-inset-bottom, 0px));
 }
 
+/* Note: No permanent will-change on huge scrollable containers — avoids Android Chromium GPU tile corruption */
 .tab-stage {
-  will-change: transform, opacity;
+  min-height: 100%;
 }
 
 .tab-stage--from-right {
@@ -1765,9 +1814,7 @@ select {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
-  background: var(--bg-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(9, 11, 17, 0.97);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1913,8 +1960,7 @@ select {
 }
 
 .sheet-dialog::backdrop {
-  background: rgba(4, 6, 11, 0.74);
-  backdrop-filter: blur(5px);
+  background: rgba(4, 6, 11, 0.82);
   opacity: 0;
   transition: opacity 240ms var(--ease-out);
 }

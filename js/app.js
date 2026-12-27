@@ -2,10 +2,12 @@ import { localizeChapter, localizeDbMetadata, normalizeLang, t } from './i18n.js
 import {
   createDefaultUserState,
   evaluateSavings,
+  getActiveChapter,
   getUnseenUpdateSummary,
   markMissionsBeforeDone,
   sanitizeExternalUrl,
   searchItems,
+  switchActiveChapter,
   toggleMissionDone
 } from './state.js';
 import {
@@ -38,8 +40,22 @@ let userState = null;
 function getViewModels() {
   const lang = normalizeLang(userState.lang);
   const localizedDb = localizeDbMetadata(rawDb, lang, enPack);
-  const localizedChapter = localizeChapter(rawDb.chapters[0], lang, enPack);
+  const rawChapter = getActiveChapter(rawDb, userState);
+  const localizedChapter = localizeChapter(rawChapter, lang, enPack);
   return { lang, db: localizedDb, chapter: localizedChapter };
+}
+
+function handleSwitchChapter(chapterId) {
+  const target = (rawDb?.chapters || []).find((c) => c.id === chapterId && c.unlocked);
+  if (!target || target.id === userState.activeChapterId) return;
+  userState = switchActiveChapter(userState, target);
+  persistAndRender({ preserveScroll: false, transition: 'fade' });
+  const { lang, db, chapter } = getViewModels();
+  const settingsDialog = document.getElementById('settings-dialog');
+  if (settingsDialog?.open) {
+    renderSettingsDialog(db, chapter, userState);
+  }
+  showToast(t(lang, 'chapterSwitched', { num: chapter.number, title: chapter.title }));
 }
 
 function persistAndRender({ preserveScroll = true, transition = 'none', justUnmaskedId = null } = {}) {
@@ -256,9 +272,15 @@ function bindEvents() {
     persistAndRender({ preserveScroll: false, transition: dir });
   });
 
-  // Top Header Language Switch
+  // Top Header Language Switch & Chapter Switcher
   document.getElementById('lang-toggle-btn').addEventListener('click', () => {
     setLanguage(userState.lang === 'en' ? 'ms' : 'en');
+  });
+
+  document.getElementById('chapter-switcher')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-switch-chapter]');
+    if (!btn) return;
+    handleSwitchChapter(btn.dataset.switchChapter);
   });
 
   // Top Header Buttons
@@ -344,7 +366,11 @@ function bindEvents() {
     const toggleDoneBtn = e.target.closest('[data-toggle-mission-done]');
     if (toggleDoneBtn) {
       const order = Number(toggleDoneBtn.dataset.toggleMissionDone);
-      userState.completedMissions = toggleMissionDone(userState.completedMissions, order);
+      userState.completedMissions = toggleMissionDone(
+        userState.completedMissions,
+        order,
+        chapter.missions.length
+      );
       saveUserState(window.localStorage, userState);
       if (userState.missionFilter === 'all') {
         patchMissionRowInPlace(chapter, userState, order);
@@ -374,6 +400,11 @@ function bindEvents() {
   // Settings Dialog actions
   const settingsDialog = document.getElementById('settings-dialog');
   settingsDialog.addEventListener('click', (e) => {
+    const chBtn = e.target.closest('[data-switch-chapter]');
+    if (chBtn) {
+      handleSwitchChapter(chBtn.dataset.switchChapter);
+      return;
+    }
     const langChoice = e.target.closest('[data-set-lang]');
     if (langChoice) {
       setLanguage(langChoice.dataset.setLang);
@@ -610,15 +641,27 @@ function bindEvents() {
       return;
     }
 
+    const switchChBtn = e.target.closest('[data-switch-chapter]');
+    if (switchChBtn) {
+      handleSwitchChapter(switchChBtn.dataset.switchChapter);
+      return;
+    }
+
     const setSavingsBtn = e.target.closest('[data-set-savings]');
     if (setSavingsBtn) {
       const val = Number(setSavingsBtn.dataset.setSavings) || 0;
       userState.savingsAmount = val;
-      if (val === 5000 && !userState.completedIds.includes('prep_family_savings')) {
-        userState.completedIds = [...userState.completedIds, 'prep_family_savings'];
+      const goalItemId = chapter.financialGoal?.linkedItemId || 'prep_family_savings';
+      const targetVal = chapter.financialGoal?.target || 5000;
+      if (val >= targetVal && !userState.completedIds.includes(goalItemId)) {
+        userState.completedIds = [...userState.completedIds, goalItemId];
       }
       persistAndRender({ preserveScroll: true });
-      showToast(t(lang, 'toastSavingsSet'));
+      showToast(
+        chapter.financialGoal?.type === 'target'
+          ? t(lang, 'targetReachedOptimal', { target: targetVal.toLocaleString('en-US') })
+          : t(lang, 'toastSavingsSet')
+      );
       return;
     }
 
@@ -643,14 +686,14 @@ function bindEvents() {
     }
   });
 
-  // Live BuckMe Savings input without destroying input focus
+  // Live BuckMe Savings / Financial Goal input without destroying input focus
   main.addEventListener('input', (e) => {
     if (e.target.id !== 'savings-input') return;
-    const { lang } = getViewModels();
-    const evalResult = evaluateSavings(e.target.value, lang);
+    const { lang, chapter } = getViewModels();
+    const evalResult = evaluateSavings(e.target.value, lang, chapter.financialGoal);
     userState.savingsAmount = evalResult.amount;
     saveUserState(window.localStorage, userState);
-    updateSavingsReadoutLive(e.target.value, lang);
+    updateSavingsReadoutLive(e.target.value, lang, chapter.financialGoal);
   });
 
   // Custom item form submit
@@ -676,6 +719,7 @@ function bindEvents() {
 
     const newItem = {
       id: `custom_${Date.now().toString(36)}`,
+      chapterId: userState.activeChapterId || 'ch1',
       title: title.slice(0, 140),
       targetTab: tabEl.value,
       cutoffMission: cutoffEl.value ? Number(cutoffEl.value) : null,

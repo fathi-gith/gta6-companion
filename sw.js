@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leonida-companion-v8';
+const CACHE_NAME = 'leonida-companion-v9';
 const CORE_ASSETS = [
   './',
   './index.html',

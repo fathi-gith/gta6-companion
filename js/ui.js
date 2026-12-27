@@ -303,10 +303,27 @@ export function renderHeader(db, chapter, userState) {
   document.getElementById('header-mission-num').textContent = `#${mission.order}`;
   document.getElementById('header-mission-title').textContent = mission.title;
 
+  const switcherEl = document.getElementById('chapter-switcher');
+  if (switcherEl) {
+    const unlockedChapters = (db.chapters || []).filter((c) => c.unlocked && Array.isArray(c.missions) && c.missions.length > 0);
+    if (unlockedChapters.length > 1) {
+      switcherEl.hidden = false;
+      switcherEl.innerHTML = unlockedChapters
+        .map(
+          (c) =>
+            `<button type="button" class="chapter-pill-btn ${c.id === chapter.id ? 'is-active' : ''}" data-switch-chapter="${escapeHtml(c.id)}" aria-pressed="${c.id === chapter.id ? 'true' : 'false'}">CH ${c.number}</button>`
+        )
+        .join('');
+    } else {
+      switcherEl.hidden = true;
+      switcherEl.innerHTML = '';
+    }
+  }
+
   const lockouts = getLockoutSummary(chapter, userState.currentMissionOrder);
   const stripEl = document.getElementById('lockout-strip');
   if (lockouts.length === 0) {
-    stripEl.innerHTML = `<span class="lockout-pill lockout-pill--critical">${ICONS.warn}${escapeHtml(t(lang, 'finalPhase'))}</span>`;
+    stripEl.innerHTML = `<span class="lockout-pill lockout-pill--critical">${ICONS.warn}${escapeHtml(t(lang, 'finalPhase', { num: chapter.number }))}</span>`;
   } else {
     stripEl.innerHTML = lockouts
       .map((l) => {
@@ -341,7 +358,7 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
     hideDone ? arr.filter((i) => !completedSet.has(i.id) && !ignoredSet.has(i.id)) : arr;
 
   const nowItems = filterVisible(buckets.buatSekarang);
-  const ch2 = db.chapters.find((c) => c.id === 'ch2');
+  const nextChapter = (db.chapters || []).find((c) => c.number === chapter.number + 1);
 
   const nowSection = `
     <section class="section-block">
@@ -437,16 +454,26 @@ function renderTimelineTab(db, chapter, userState, justUnmaskedId = null) {
           })
           .join('')}
         ${
-          ch2
-            ? `
-              <div class="chapter-locked-card">
-                <div>
-                  <strong style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;">${ICONS.lock}<span>Chapter ${ch2.number}: ${escapeHtml(ch2.title)}</span></strong>
-                  <div style="font-size: 12px; margin-top: 3px;">${escapeHtml(t(lang, 'chapterLockedNote', { region: ch2.region }))}</div>
+          nextChapter
+            ? nextChapter.unlocked
+              ? `
+                <div class="chapter-locked-card" style="border-color: var(--accent-cyan-border); background: var(--accent-cyan-soft);">
+                  <div>
+                    <strong style="color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;">${ICONS.unlock}<span>Chapter ${nextChapter.number}: ${escapeHtml(nextChapter.title)}</span></strong>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">${escapeHtml(nextChapter.region)}</div>
+                  </div>
+                  <button type="button" class="update-view-btn" data-switch-chapter="${escapeHtml(nextChapter.id)}">${escapeHtml(t(lang, 'chapterOpenBtn', { num: nextChapter.number }))}</button>
                 </div>
-                <span class="badge badge--window">${escapeHtml(t(lang, 'lockedPill'))}</span>
-              </div>
-            `
+              `
+              : `
+                <div class="chapter-locked-card">
+                  <div>
+                    <strong style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;">${ICONS.lock}<span>Chapter ${nextChapter.number}: ${escapeHtml(nextChapter.title)}</span></strong>
+                    <div style="font-size: 12px; margin-top: 3px;">${escapeHtml(t(lang, 'chapterLockedNote', { region: nextChapter.region }))}</div>
+                  </div>
+                  <span class="badge badge--window">${escapeHtml(t(lang, 'lockedPill'))}</span>
+                </div>
+              `
             : ''
         }
       </div>
@@ -505,7 +532,7 @@ function renderLootTab(db, chapter, userState) {
 
   const officialLoot = chapter.items.filter((i) => i.tabs.includes('loot'));
   const customLoot = (userState.customItems || [])
-    .filter((c) => c.targetTab === 'loot')
+    .filter((c) => c.targetTab === 'loot' && (!c.chapterId || c.chapterId === chapter.id))
     .map((c) => ({
       ...c,
       tabs: ['loot'],
@@ -544,31 +571,37 @@ function renderLootTab(db, chapter, userState) {
       <div class="legend-pill legend-pill--white"><strong><span class="tier-dot tier-dot--white"></span>${escapeHtml(t(lang, 'legendWhiteTitle'))}</strong><div>${escapeHtml(t(lang, 'legendWhiteDesc'))}</div></div>
     </div>
 
-    <section class="section-block">
-      <details class="accordion">
-        <summary>
-          <span class="accordion-summary-label">${ICONS.route}<span>${escapeHtml(t(lang, 'quickRouteTitle'))}</span></span>
-          ${ICONS.chevron}
-        </summary>
-        <div class="accordion-body">
-          <ol class="route-list">
-            ${chapter.quickRoute
-              .map(
-                (r) => `
-                  <li class="route-step">
-                    <span class="route-num">${r.step}</span>
-                    <div>
-                      <strong>${escapeHtml(r.place)}</strong>
-                      <p>${escapeHtml(r.action)}</p>
-                    </div>
-                  </li>
-                `
-              )
-              .join('')}
-          </ol>
-        </div>
-      </details>
-    </section>
+    ${
+      Array.isArray(chapter.quickRoute) && chapter.quickRoute.length > 0
+        ? `
+          <section class="section-block">
+            <details class="accordion">
+              <summary>
+                <span class="accordion-summary-label">${ICONS.route}<span>${escapeHtml(chapter.quickRouteTitle || t(lang, 'quickRouteTitle'))}</span></span>
+                ${ICONS.chevron}
+              </summary>
+              <div class="accordion-body">
+                <ol class="route-list">
+                  ${chapter.quickRoute
+                    .map(
+                      (r) => `
+                        <li class="route-step">
+                          <span class="route-num">${r.step}</span>
+                          <div>
+                            <strong>${escapeHtml(r.place)}</strong>
+                            <p>${escapeHtml(r.action)}</p>
+                          </div>
+                        </li>
+                      `
+                    )
+                    .join('')}
+                </ol>
+              </div>
+            </details>
+          </section>
+        `
+        : ''
+    }
 
     <div class="chip-row" role="tablist">
       ${filters
@@ -609,7 +642,10 @@ function renderPrepTab(db, chapter, userState) {
   const books = chapter.items.filter((i) => i.category === 'book');
   const activeBooks = books.filter((b) => !ignoredSet.has(b.id));
   const prepTasks = chapter.items.filter((i) => i.category === 'prep');
-  const savingsEval = evaluateSavings(userState.savingsAmount, lang);
+  const finGoal = chapter.financialGoal || { type: 'cap', target: SAVINGS_CAP };
+  const prepMeta = chapter.prepMeta || {};
+  const savingsEval = evaluateSavings(userState.savingsAmount, lang, finGoal);
+  const targetStr = savingsEval.target.toLocaleString('en-US');
 
   const figClass =
     savingsEval.status === 'overflow'
@@ -628,23 +664,36 @@ function renderPrepTab(db, chapter, userState) {
     savingsEval.status === 'overflow'
       ? `<div class="callout callout--danger" id="savings-feedback">${escapeHtml(savingsEval.warning)}</div>`
       : savingsEval.status === 'optimal'
-        ? `<div class="callout callout--ok" id="savings-feedback">${escapeHtml(t(lang, 'savingsOptimal'))}</div>`
-        : `<div class="callout callout--warn" id="savings-feedback">${escapeHtml(t(lang, 'savingsRemaining', { left: (SAVINGS_CAP - savingsEval.amount).toLocaleString('en-US') }))}</div>`;
+        ? `<div class="callout callout--ok" id="savings-feedback">${escapeHtml(
+            finGoal.type === 'target'
+              ? t(lang, 'targetReachedOptimal', { target: targetStr })
+              : t(lang, 'savingsOptimal')
+          )}</div>`
+        : `<div class="callout callout--warn" id="savings-feedback">${escapeHtml(
+            finGoal.type === 'target'
+              ? t(lang, 'targetRemaining', {
+                  left: (savingsEval.target - savingsEval.amount).toLocaleString('en-US'),
+                  target: targetStr
+                })
+              : t(lang, 'savingsRemaining', {
+                  left: (savingsEval.target - savingsEval.amount).toLocaleString('en-US')
+                })
+          )}</div>`;
 
   return `
     <div class="tab-toolbar">
-      <h1 class="tab-heading">${escapeHtml(t(lang, 'prepHeading'))}</h1>
+      <h1 class="tab-heading">${escapeHtml(prepMeta.heading || t(lang, 'prepHeading'))}</h1>
     </div>
 
     <section class="section-block">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(t(lang, 'savingsSection'))}</h2>
-        <span class="section-count">${escapeHtml(t(lang, 'carryOverBadge'))}</span>
+        <h2 class="section-title"><span class="section-dot section-dot--now"></span>${escapeHtml(prepMeta.savingsSection || t(lang, 'savingsSection'))}</h2>
+        <span class="section-count">${escapeHtml(prepMeta.carryOverBadge || t(lang, 'carryOverBadge'))}</span>
       </div>
       <div class="savings-card">
         <div class="savings-top">
           <span style="font-size: 13px; color: var(--text-secondary); font-weight: 700;">${escapeHtml(t(lang, 'savingsSavedLabel'))}</span>
-          <span class="savings-figure ${figClass}" id="savings-figure">$${savingsEval.amount.toLocaleString('en-US')} / $5,000</span>
+          <span class="savings-figure ${figClass}" id="savings-figure">$${savingsEval.amount.toLocaleString('en-US')} / $${targetStr}</span>
         </div>
         <div class="savings-bar">
           <div class="savings-bar-fill ${fillClass}" id="savings-bar-fill" style="width: ${savingsEval.clampedPercent}%"></div>
@@ -658,13 +707,13 @@ function renderPrepTab(db, chapter, userState) {
               class="savings-input"
               inputmode="numeric"
               min="0"
-              step="100"
+              step="${finGoal.type === 'target' ? '500' : '100'}"
               value="${savingsEval.amount || ''}"
               placeholder="0"
-              aria-label="${escapeHtml(t(lang, 'savingsSection'))}"
+              aria-label="${escapeHtml(prepMeta.savingsSection || t(lang, 'savingsSection'))}"
             />
           </div>
-          <button type="button" class="btn btn-secondary" data-set-savings="5000">${escapeHtml(t(lang, 'set5000Btn'))}</button>
+          <button type="button" class="btn btn-secondary" data-set-savings="${savingsEval.target}">${escapeHtml(t(lang, 'setTargetBtn', { target: targetStr }))}</button>
         </div>
         ${savingsFeedback}
       </div>
@@ -672,7 +721,7 @@ function renderPrepTab(db, chapter, userState) {
 
     <section class="section-block">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(t(lang, 'booksSection'))}</h2>
+        <h2 class="section-title"><span class="section-dot section-dot--soon"></span>${escapeHtml(prepMeta.booksSection || t(lang, 'booksSection'))}</h2>
         <span class="section-count" id="books-count-label">${activeBooks.filter((b) => completedSet.has(b.id)).length} / ${activeBooks.length}</span>
       </div>
       <div class="card-stack">
@@ -712,10 +761,10 @@ function renderPrepTab(db, chapter, userState) {
 
     <section class="section-block">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-dot section-dot--shield"></span>${escapeHtml(t(lang, 'carryOverSection'))}</h2>
+        <h2 class="section-title"><span class="section-dot section-dot--shield"></span>${escapeHtml(prepMeta.carryOverSection || t(lang, 'carryOverSection'))}</h2>
       </div>
       <div class="carryover-list">
-        ${chapter.carryOver
+        ${(chapter.carryOver || [])
           .map((row) => {
             const isKept = row.status === 'KEKAL' || row.status === 'KEPT';
             const isLost = row.status === 'HANGUS' || row.status === 'LOST';
@@ -737,10 +786,16 @@ function renderPrepTab(db, chapter, userState) {
           .join('')}
       </div>
 
-      <div class="callout callout--warn" style="margin-top: 12px;">
-        <strong style="display: inline-flex; align-items: center; gap: 6px;">${ICONS.warn}<span>${escapeHtml(chapter.brianMailboxNote.title)} (${escapeHtml(chapter.brianMailboxNote.badge)})</span></strong><br/>
-        ${escapeHtml(chapter.brianMailboxNote.body)}
-      </div>
+      ${
+        chapter.brianMailboxNote
+          ? `
+            <div class="callout callout--warn" style="margin-top: 12px;">
+              <strong style="display: inline-flex; align-items: center; gap: 6px;">${ICONS.warn}<span>${escapeHtml(chapter.brianMailboxNote.title)} (${escapeHtml(chapter.brianMailboxNote.badge)})</span></strong><br/>
+              ${escapeHtml(chapter.brianMailboxNote.body)}
+            </div>
+          `
+          : ''
+      }
     </section>
   `;
 }
@@ -777,9 +832,14 @@ function renderNotesTab(db, chapter, userState) {
           <label for="custom-cutoff">${escapeHtml(t(lang, 'customCutoffLabel'))}</label>
           <select id="custom-cutoff" class="select-input">
             <option value="">${escapeHtml(t(lang, 'customCutoffNone'))}</option>
-            <option value="17">${escapeHtml(t(lang, 'customCutoff17'))}</option>
-            <option value="20">${escapeHtml(t(lang, 'customCutoff20'))}</option>
-            <option value="22">${escapeHtml(t(lang, 'customCutoff22'))}</option>
+            ${(chapter.missions || [])
+              .filter((m) => m.lockout === 'major' || m.lockout === 'point_of_no_return')
+              .map(
+                (m) =>
+                  `<option value="${m.order}">${escapeHtml(`${t(lang, 'beforePrefix')} #${m.order} ${m.title}`)}</option>`
+              )
+              .join('')}
+            <option value="${chapter.missions.length}">${escapeHtml(t(lang, 'customCutoffChapterEnd', { num: chapter.number }))}</option>
           </select>
         </div>
         <div class="field">
@@ -1031,6 +1091,10 @@ export function patchMissionRowInPlace(chapter, userState, missionOrder) {
 
 export function renderMissionPicker(chapter, userState) {
   const lang = normalizeLang(userState.lang);
+  const titleEl = document.getElementById('mission-dialog-title');
+  if (titleEl) {
+    titleEl.textContent = `Chapter ${chapter.number} · ${chapter.title}`;
+  }
   const currentMissionOrder = userState.currentMissionOrder;
   const completedSet = new Set(userState.completedMissions || []);
   const activeFilter = userState.missionFilter || 'all';
@@ -1080,8 +1144,30 @@ export function renderSettingsDialog(db, chapter, userState) {
   if (!container) return;
   const doneMissionsCount = (userState.completedMissions || []).length;
   const hideDone = Boolean(userState.hideCompleted);
+  const unlockedChapters = (db.chapters || []).filter((c) => c.unlocked && Array.isArray(c.missions) && c.missions.length > 0);
 
   container.innerHTML = `
+    ${
+      unlockedChapters.length > 1
+        ? `
+          <div class="settings-row">
+            <div>
+              <strong style="font-size: 14px;">${escapeHtml(t(lang, 'settingsChapterTitle'))}</strong>
+              <div style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(t(lang, 'settingsChapterDesc'))}</div>
+            </div>
+            <div class="lang-segmented" role="group" aria-label="Chapter">
+              ${unlockedChapters
+                .map(
+                  (c) =>
+                    `<button type="button" class="lang-seg-btn ${c.id === chapter.id ? 'is-active' : ''}" data-switch-chapter="${escapeHtml(c.id)}">CH ${c.number}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        : ''
+    }
+
     <div class="settings-row">
       <div>
         <strong style="font-size: 14px;">${escapeHtml(t(lang, 'settingsLangTitle'))}</strong>
@@ -1156,15 +1242,17 @@ export function renderSearchResults(hits, query, lang = 'ms') {
     .join('');
 }
 
-export function updateSavingsReadoutLive(rawAmount, lang = 'ms') {
+export function updateSavingsReadoutLive(rawAmount, lang = 'ms', financialGoal = null) {
   const safeLang = normalizeLang(lang);
-  const evalResult = evaluateSavings(rawAmount, safeLang);
+  const finGoal = financialGoal || { type: 'cap', target: SAVINGS_CAP };
+  const evalResult = evaluateSavings(rawAmount, safeLang, finGoal);
+  const targetStr = evalResult.target.toLocaleString('en-US');
   const fig = document.getElementById('savings-figure');
   const fill = document.getElementById('savings-bar-fill');
   const feedback = document.getElementById('savings-feedback');
   if (!fig || !fill || !feedback) return;
 
-  fig.textContent = `$${evalResult.amount.toLocaleString('en-US')} / $5,000`;
+  fig.textContent = `$${evalResult.amount.toLocaleString('en-US')} / $${targetStr}`;
   fig.className = `savings-figure ${
     evalResult.status === 'overflow'
       ? 'savings-figure--overflow'
@@ -1187,12 +1275,21 @@ export function updateSavingsReadoutLive(rawAmount, lang = 'ms') {
     feedback.textContent = evalResult.warning;
   } else if (evalResult.status === 'optimal') {
     feedback.className = 'callout callout--ok';
-    feedback.textContent = t(safeLang, 'savingsOptimal');
+    feedback.textContent =
+      finGoal.type === 'target'
+        ? t(safeLang, 'targetReachedOptimal', { target: targetStr })
+        : t(safeLang, 'savingsOptimal');
   } else {
     feedback.className = 'callout callout--warn';
-    feedback.textContent = t(safeLang, 'savingsRemaining', {
-      left: (SAVINGS_CAP - evalResult.amount).toLocaleString('en-US')
-    });
+    feedback.textContent =
+      finGoal.type === 'target'
+        ? t(safeLang, 'targetRemaining', {
+            left: (evalResult.target - evalResult.amount).toLocaleString('en-US'),
+            target: targetStr
+          })
+        : t(safeLang, 'savingsRemaining', {
+            left: (evalResult.target - evalResult.amount).toLocaleString('en-US')
+          });
   }
 }
 

@@ -16,8 +16,12 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
     base.lang = raw.lang;
   }
 
+  if (typeof raw.activeChapterId === 'string' && /^ch\d+$/.test(raw.activeChapterId)) {
+    base.activeChapterId = raw.activeChapterId;
+  }
+
   const missionOrder = Number(raw.currentMissionOrder);
-  if (Number.isInteger(missionOrder) && missionOrder >= 1 && missionOrder <= 22) {
+  if (Number.isInteger(missionOrder) && missionOrder >= 1 && missionOrder <= 50) {
     base.currentMissionOrder = missionOrder;
   }
 
@@ -60,7 +64,7 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
       ...new Set(
         raw.completedMissions
           .map((n) => Number(n))
-          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 22)
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 50)
       )
     ].sort((a, b) => a - b);
   }
@@ -72,6 +76,24 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
   const savings = Number(raw.savingsAmount);
   base.savingsAmount = Number.isFinite(savings) && savings >= 0 ? Math.floor(savings) : 0;
 
+  if (raw.chapterProgress && typeof raw.chapterProgress === 'object' && !Array.isArray(raw.chapterProgress)) {
+    const cleanProgress = {};
+    for (const [chId, entry] of Object.entries(raw.chapterProgress)) {
+      if (!/^ch\d+$/.test(chId) || !entry || typeof entry !== 'object') continue;
+      const mOrder = Number(entry.currentMissionOrder);
+      const cMissions = Array.isArray(entry.completedMissions)
+        ? [...new Set(entry.completedMissions.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 50))].sort((a, b) => a - b)
+        : [];
+      const chSavings = Number(entry.savingsAmount);
+      cleanProgress[chId] = {
+        currentMissionOrder: Number.isInteger(mOrder) && mOrder >= 1 && mOrder <= 50 ? mOrder : 1,
+        completedMissions: cMissions,
+        savingsAmount: Number.isFinite(chSavings) && chSavings >= 0 ? Math.floor(chSavings) : 0
+      };
+    }
+    base.chapterProgress = cleanProgress;
+  }
+
   if (Array.isArray(raw.customItems)) {
     base.customItems = raw.customItems
       .filter((c) => c && typeof c === 'object' && typeof c.id === 'string' && typeof c.title === 'string' && c.title.trim().length > 0)
@@ -80,9 +102,10 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
         const cutoff = Number(c.cutoffMission);
         return {
           id: c.id.slice(0, 64),
+          chapterId: typeof c.chapterId === 'string' && /^ch\d+$/.test(c.chapterId) ? c.chapterId : 'ch1',
           title: c.title.trim().slice(0, 140),
           targetTab: VALID_CUSTOM_TABS.has(c.targetTab) ? c.targetTab : 'notes',
-          cutoffMission: Number.isInteger(cutoff) && cutoff >= 1 && cutoff <= 22 ? cutoff : null,
+          cutoffMission: Number.isInteger(cutoff) && cutoff >= 1 && cutoff <= 50 ? cutoff : null,
           summary: typeof c.summary === 'string' ? c.summary.trim().slice(0, 600) : '',
           mapUrl: sanitizeExternalUrl(c.mapUrl)
         };

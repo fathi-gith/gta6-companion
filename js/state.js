@@ -5,7 +5,7 @@ export const NEW_BADGE_MAX_DAYS = 14;
 
 export function createDefaultUserState(defaultMissionOrder = 16) {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     lang: 'ms',
     activeChapterId: 'ch1',
     currentMissionOrder: defaultMissionOrder,
@@ -20,7 +20,52 @@ export function createDefaultUserState(defaultMissionOrder = 16) {
     completedMissions: [],
     revealedSpoilers: [],
     savingsAmount: 0,
+    chapterProgress: {},
     customItems: []
+  };
+}
+
+export function getActiveChapter(db, userState) {
+  const chapters = Array.isArray(db?.chapters) ? db.chapters : [];
+  const wantedId = userState?.activeChapterId || 'ch1';
+  const match = chapters.find((c) => c.id === wantedId && c.unlocked && Array.isArray(c.missions) && c.missions.length > 0);
+  if (match) return match;
+  return chapters.find((c) => c.unlocked && Array.isArray(c.missions) && c.missions.length > 0) || chapters[0];
+}
+
+export function switchActiveChapter(userState, nextChapter) {
+  if (!nextChapter || !nextChapter.unlocked) return userState;
+  const currentId = userState.activeChapterId || 'ch1';
+  if (currentId === nextChapter.id) return userState;
+
+  const progressMap = { ...(userState.chapterProgress || {}) };
+  progressMap[currentId] = {
+    currentMissionOrder: Number(userState.currentMissionOrder) || 1,
+    completedMissions: Array.isArray(userState.completedMissions) ? [...userState.completedMissions] : [],
+    savingsAmount: Number(userState.savingsAmount) || 0
+  };
+
+  const maxNext = Array.isArray(nextChapter.missions) && nextChapter.missions.length > 0 ? nextChapter.missions.length : 22;
+  const savedNext = progressMap[nextChapter.id];
+  const nextMission =
+    savedNext && Number.isInteger(Number(savedNext.currentMissionOrder)) && Number(savedNext.currentMissionOrder) >= 1 && Number(savedNext.currentMissionOrder) <= maxNext
+      ? Number(savedNext.currentMissionOrder)
+      : Number(nextChapter.defaultMissionOrder) || 1;
+  const nextCompletedMissions = Array.isArray(savedNext?.completedMissions)
+    ? savedNext.completedMissions.filter((n) => Number.isInteger(n) && n >= 1 && n <= maxNext)
+    : [];
+  const nextSavings = Number.isFinite(Number(savedNext?.savingsAmount)) && Number(savedNext.savingsAmount) >= 0
+    ? Math.floor(Number(savedNext.savingsAmount))
+    : 0;
+
+  return {
+    ...userState,
+    activeChapterId: nextChapter.id,
+    currentMissionOrder: nextMission,
+    completedMissions: nextCompletedMissions,
+    savingsAmount: nextSavings,
+    missionFilter: 'all',
+    chapterProgress: progressMap
   };
 }
 
@@ -94,9 +139,9 @@ export function getUnseenUpdateSummary(db, chapter, userState, nowDate = new Dat
   };
 }
 
-export function toggleMissionDone(completedMissions = [], missionOrder) {
+export function toggleMissionDone(completedMissions = [], missionOrder, maxMission = 30) {
   const order = Number(missionOrder);
-  if (!Number.isInteger(order) || order < 1 || order > 22) {
+  if (!Number.isInteger(order) || order < 1 || order > maxMission) {
     return Array.isArray(completedMissions) ? [...completedMissions] : [];
   }
   const set = new Set(completedMissions || []);
@@ -166,14 +211,14 @@ export function getTimelineBuckets(chapter, userState) {
 
   const officialTimeline = (chapter.items || []).filter((i) => i.tabs.includes('timeline'));
   const customTimeline = (userState.customItems || [])
-    .filter((c) => c.targetTab === 'timeline')
+    .filter((c) => c.targetTab === 'timeline' && (!c.chapterId || c.chapterId === chapter.id))
     .map((c) => ({
       ...c,
       tabs: ['timeline'],
       category: 'custom',
       availableFrom: 1,
       cutoffType: 'before',
-      cutoffMission: Number(c.cutoffMission) || 20,
+      cutoffMission: Number(c.cutoffMission) || (chapter.missions?.length || 20),
       windowLabel: c.cutoffMission
         ? `${t(lang, 'customBadge')} · ${t(lang, 'beforePrefix')} #${c.cutoffMission}`
         : t(lang, 'customBadge'),
@@ -285,24 +330,28 @@ export function getChapterProgress(chapter, userState) {
   return { completed, total, skipped, percent };
 }
 
-export function evaluateSavings(rawAmount, lang = 'ms') {
+export function evaluateSavings(rawAmount, lang = 'ms', financialGoal = null) {
+  const goalType = financialGoal?.type === 'target' ? 'target' : 'cap';
+  const target = Number(financialGoal?.target) > 0 ? Number(financialGoal.target) : SAVINGS_CAP;
   const parsed = Number(rawAmount);
   const amount = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
-  const clampedPercent = Math.min(100, Math.round((amount / SAVINGS_CAP) * 100));
+  const clampedPercent = Math.min(100, Math.round((amount / target) * 100));
 
   if (amount === 0) {
-    return { amount, clampedPercent: 0, status: 'empty', warning: null };
+    return { amount, target, goalType, clampedPercent: 0, status: 'empty', warning: null };
   }
-  if (amount < SAVINGS_CAP) {
-    return { amount, clampedPercent, status: 'in_progress', warning: null };
+  if (amount < target) {
+    return { amount, target, goalType, clampedPercent, status: 'in_progress', warning: null };
   }
-  if (amount === SAVINGS_CAP) {
-    return { amount, clampedPercent: 100, status: 'optimal', warning: null };
+  if (goalType === 'target' || amount === target) {
+    return { amount, target, goalType, clampedPercent: 100, status: 'optimal', warning: null };
   }
 
-  const overflow = amount - SAVINGS_CAP;
+  const overflow = amount - target;
   return {
     amount,
+    target,
+    goalType,
     clampedPercent: 100,
     status: 'overflow',
     warning: t(lang, 'savingsOverflow', { over: overflow.toLocaleString('en-US') })
