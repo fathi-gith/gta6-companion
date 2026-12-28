@@ -185,7 +185,7 @@ function renderItemCard(item, options) {
             ${isNew && !effectiveSkipped ? `<span class="badge badge--new">${escapeHtml(t(lang, 'newBadge'))}</span>` : ''}
             ${effectiveSkipped ? `<span class="badge badge--window badge--skipped-tag">${escapeHtml(t(lang, 'skippedBadge'))}</span>` : ''}
             ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
-            ${item.accessStatus === 'cross_region' ? `<span class="badge badge--branching">${escapeHtml(item.region || '')}</span>` : ''}
+            ${item.accessStatus === 'cross_region' || item.accessStatus === 'accessible_ch1' ? `<span class="badge badge--branching">${escapeHtml(item.region || '')}</span>` : ''}
             ${item.earliestChapter === 'ch3+' ? `<span class="badge badge--critical">CH 3+</span>` : ''}
             ${!showCheckbox ? `<span class="badge badge--window">${escapeHtml(t(lang, 'optionalInfoBadge'))}</span>` : ''}
             ${renderWeaponBadge(item, lang)}
@@ -687,6 +687,67 @@ function renderLootTab(db, chapter, userState) {
                     .join('')}
                 </div>
                 ${
+                  Array.isArray(chapter.vehicleGuide.mosesNoTrackerList) && chapter.vehicleGuide.mosesNoTrackerList.length > 0
+                    ? (() => {
+                        const sortBy = userState.mosesSort === 'storage' ? 'storage' : 'roi';
+                        const sorted24 = [...chapter.vehicleGuide.mosesNoTrackerList].sort((a, b) =>
+                          sortBy === 'storage'
+                            ? (b.storageSlots - a.storageSlots) || ((b.roi ?? -999999) - (a.roi ?? -999999))
+                            : (b.roi ?? -999999) - (a.roi ?? -999999)
+                        );
+                        return `
+                          <div class="callout callout--ok" style="margin: 12px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                            <strong>${escapeHtml(lang === 'en' ? 'Kelly Tracker: None (Moses Ch 2)' : 'Calon Tracker: None (Moses Ch 2)')} (${sorted24.length})</strong>
+                            <button type="button" class="toggle-pill" data-toggle-moses-sort style="min-height: 28px; padding: 3px 10px; font-size: 11px;">
+                              ${escapeHtml(sortBy === 'roi' ? (lang === 'en' ? 'Sort: ROI ↓' : 'Susun: ROI ↓') : (lang === 'en' ? 'Sort: Storage ↓' : 'Susun: Slot ↓'))}
+                            </button>
+                          </div>
+                          <div class="ref-list">
+                            ${sorted24
+                              .map((v) => {
+                                const roiSign = v.roi >= 0 ? `+$${v.roi.toLocaleString('en-US')}` : `-$${Math.abs(v.roi).toLocaleString('en-US')}`;
+                                const slotLbl = lang === 'en' ? `${v.storageSlots} slots` : `${v.storageSlots} slot`;
+                                return `
+                                  <div class="ref-row">
+                                    <div class="ref-row-main">
+                                      <strong>${escapeHtml(v.name)}</strong>
+                                      <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(slotLbl)}</div>
+                                      <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)}</p>
+                                    </div>
+                                    <span class="ref-fee-pill" style="${v.roi >= 0 ? 'background: var(--accent-emerald-soft); border-color: var(--accent-emerald-border); color: #6EE7B7;' : ''}">${escapeHtml(roiSign)}</span>
+                                  </div>
+                                `;
+                              })
+                              .join('')}
+                          </div>
+                        `;
+                      })()
+                    : ''
+                }
+                ${
+                  Array.isArray(chapter.vehicleGuide.landNoRegSummary) && chapter.vehicleGuide.landNoRegSummary.length > 0
+                    ? `
+                      <div class="callout callout--warn" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Unlisted Registration Fee — Scan with WAiNK' : 'Yuran Daftar Belum Disenaraikan — Imbas WAiNK')} (${chapter.vehicleGuide.landNoRegSummary.length})</strong></div>
+                      <div class="ref-list">
+                        ${chapter.vehicleGuide.landNoRegSummary
+                          .map(
+                            (v) => `
+                              <div class="ref-row">
+                                <div class="ref-row-main">
+                                  <strong>${escapeHtml(v.name)}</strong>
+                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${v.storageSlots} ${lang === 'en' ? 'slots' : 'slot'}</div>
+                                  <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · ${escapeHtml(v.note)}</p>
+                                </div>
+                                <span class="ref-code-static">WAiNK</span>
+                              </div>
+                            `
+                          )
+                          .join('')}
+                      </div>
+                    `
+                    : ''
+                }
+                ${
                   Array.isArray(chapter.vehicleGuide.stdStealCh2Summary) && chapter.vehicleGuide.stdStealCh2Summary.length > 0
                     ? `
                       <div class="callout callout--ok" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Stealable Ch 2 / Register Ch 3 (Standard Tracker)' : 'Boleh Curi Ch 2 / Daftar Ch 3 (Standard Tracker)')} (${chapter.vehicleGuide.stdStealCh2Summary.length})</strong></div>
@@ -697,7 +758,7 @@ function renderLootTab(db, chapter, userState) {
                               <div class="ref-row">
                                 <div class="ref-row-main">
                                   <strong>${escapeHtml(v.name)}</strong>
-                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(v.lock)}</div>
+                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(v.lock)} · ${v.storageSlots ?? 0} ${lang === 'en' ? 'slots' : 'slot'}</div>
                                   <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)}</p>
                                 </div>
                                 <span class="ref-code-static">#${v.id}</span>
@@ -712,7 +773,7 @@ function renderLootTab(db, chapter, userState) {
                 ${
                   Array.isArray(chapter.vehicleGuide.ch3LockedSummary) && chapter.vehicleGuide.ch3LockedSummary.length > 0
                     ? `
-                      <div class="callout callout--danger" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Locked Ch 3+ (Scoop / Key Cloner)' : 'Dikunci Ch 3+ (Scoop / Key Cloner)')} (${chapter.vehicleGuide.ch3LockedSummary.length})</strong></div>
+                      <div class="callout callout--danger" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Locked Ch 3+ / Ch 4 (Scoop / Key Cloner / Cut-Off Tool)' : 'Dikunci Ch 3+ / Ch 4 (Scoop / Key Cloner / Cut-Off Tool)')} (${chapter.vehicleGuide.ch3LockedSummary.length})</strong></div>
                       <div class="ref-list">
                         ${chapter.vehicleGuide.ch3LockedSummary
                           .map(
@@ -720,10 +781,10 @@ function renderLootTab(db, chapter, userState) {
                               <div class="ref-row">
                                 <div class="ref-row-main">
                                   <strong>${escapeHtml(v.name)}</strong>
-                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(v.lock)}</div>
-                                  <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)}</p>
+                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${v.storageSlots ?? 0} ${lang === 'en' ? 'slots' : 'slot'}</div>
+                                  <p class="ref-row-note">${escapeHtml(v.lock)} (${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)})</p>
                                 </div>
-                                <span class="ref-code-static">CH 3+</span>
+                                <span class="ref-code-static">${v.registerChapter === 'ch4' ? 'CH 3/4' : 'CH 3+'}</span>
                               </div>
                             `
                           )
@@ -1159,7 +1220,7 @@ function buildMissionBadgesHtml(m, selected, isDone, lang) {
     badges.push(`<span class="badge badge--patch">${ICONS.warn}${escapeHtml(t(lang, 'missionPnrBadge'))}</span>`);
   } else if (m.lockout === 'major') {
     badges.push(`<span class="badge badge--speculation">${ICONS.bolt}${escapeHtml(t(lang, 'missionLockoutBadge'))}</span>`);
-  } else if (m.order === 21) {
+  } else if (m.hasSpoiler) {
     badges.push(`<span class="badge badge--custom">${ICONS.lock}${escapeHtml(t(lang, 'missionSpoilerBadge'))}</span>`);
   }
   return badges.join('');

@@ -1,9 +1,17 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 5,
+  "dataVersion": 6,
   "lastVerified": "28 Dis 2026",
   "patchBaseline": "Patch 1.003.001+",
   "changelog": [
+    {
+      "version": 6,
+      "date": "2026-12-28",
+      "patchBaseline": "Patch 1.003.001+",
+      "summaryMs": "Data v5.1 Hygiene: normalisasi null/None 80 kenderaan Kelly, baiki 5 typo MapGenie, gating Ch 4 (Infernus/Status RSX) & Ch 3 Cut-Off Tool (1097626), senarai 24 Moses disusun ikut ROI & slot simpanan, serta dedupe mapgenieId.",
+      "summaryEn": "Data v5.1 Hygiene: normalized null/None across 80 Kelly vehicles, fixed 5 MapGenie typos, Ch 4 gating (Infernus/Status RSX) & Ch 3 Cut-Off Tool (1097626), 24 Moses ROI + storage-slot list, and mapgenieId dedupe.",
+      "addedIds": []
+    },
     {
       "version": 5,
       "date": "2026-12-28",
@@ -235,7 +243,8 @@
           "order": 21,
           "title": "Home Sweet Home",
           "lockout": "minor",
-          "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield)."
+          "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield).",
+          "hasSpoiler": true
         },
         {
           "order": 22,
@@ -1011,7 +1020,7 @@
         }
       ],
       "vehicleGuide": {
-        "ironLaw": "Hukum Besi Moses: (1) Bayar BuckMe SAHAJA (deposit ATM dulu). (2) Cuma terima Tracker: None (imbas WAiNK). (3) Jangan curi dekat kedai Moses / ada Wanted Level. (4) Respray dulu baru daftar! Audit penuh 80 kenderaan Kelly: 24 Tracker: None (boleh daftar Ch 2!) · 8 Standard Tracker (Boleh curi Ch 2 / Daftar Ch 3) · 9 DIKUNCI CH 3+ (5 Scoop + 4 Key Cloner).",
+        "ironLaw": "Hukum Besi Moses: (1) Bayar BuckMe SAHAJA (deposit ATM dulu). (2) Cuma terima Tracker: None (imbas WAiNK). (3) Jangan curi dekat kedai Moses / ada Wanted Level. (4) Respray dulu baru daftar! Audit penuh 80 kenderaan Kelly: 24 Tracker: None boleh daftar Ch 2 · 8 Standard Tracker (Boleh curi Ch 2 / Daftar Ch 3) · 10 DIKUNCI CH 3+/CH 4 (5 Scoop + 4 Key Cloner [2 Advanced daftar Ch 4] + 1 Wyman Cut-Off Tool) · 6 kenderaan darat tiada yuran daftar disenaraikan · 6 misi curi Moses · 6 imbasan Wyman (Ch 2) · 20 non-sell (Basikal, Helikopter, Kapal Terbang, Bot, Skuter, Trak & Utiliti).",
         "cars": [
           {
             "name": "Andrew Node's Thrax",
@@ -1107,142 +1116,446 @@
         "extraNote": "Standout Kelly County tambahan (fee belum disahkan): Acid Youga (dekat Gellhorn Raceway), Circles of Hell Youga (rumah Satanis Gellhorn Ave), Busted Cheater Rebel (Port Gellhorn), Sludge Wraith Injection (Thrillbilly Mud Club), Ghost Cruiser (memorial jalan Port Gellhorn), Glacier Erode, Naughty Boy & Big Game Airboat (Buckskin Swamp). Nota: Blue Drake Penumbra di kontena SCOOP perlukan Cut-Off Tool Ch 3.",
         "ch3LockedSummary": [
           {
-            "id": 1115600,
-            "name": "Albany Cuban Hermes",
-            "lock": "CH 3+ · Scoop",
-            "fee": "$21,650",
-            "sell": "$5,850",
-            "region": "Kelly County / Draper Island"
-          },
-          {
-            "id": 1115601,
-            "name": "Western Obsidian Sovereign",
-            "lock": "CH 3+ · Scoop",
-            "fee": "$6,150",
-            "sell": "$1,650",
-            "region": "Kelly County / Draper Island"
-          },
-          {
-            "id": 1115602,
-            "name": "Monster Futo",
-            "lock": "CH 3+ · Scoop",
-            "fee": "$4,750",
-            "sell": "$925",
-            "region": "Kelly County / Port Gellhorn"
-          },
-          {
-            "id": 1115603,
-            "name": "Maibatsu Blue Drake Penumbra",
-            "lock": "CH 3+ · Scoop",
-            "fee": "$6,750",
-            "sell": "$1,850",
-            "region": "Kelly County / Gellhorn"
-          },
-          {
-            "id": 1115604,
-            "name": "Nagasaki Chrome Street Blazer",
-            "lock": "CH 3+ · Scoop",
-            "fee": "$4,650",
-            "sell": "$1,300",
-            "region": "Kelly County / Gellhorn"
-          },
-          {
             "id": 1091144,
             "name": "Pegassi Gold Rope Infernus",
-            "lock": "CH 3+ · Key Cloner",
-            "fee": "$34,750",
+            "region": "Kelly County / Ambrosia",
             "sell": "$17,160",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$34,750",
+            "storageSlots": 2,
+            "registerChapter": "ch4",
+            "lock": "Curi Ch 3 (Key Cloner) · Daftar Ch 4 (Pay 'n' Spray selepas Randy's Dale Mamba + panggilan balik)"
+          },
+          {
+            "id": 1097626,
+            "name": "Untowable Reynolds Kit Car 3",
+            "region": "Kelly County / Wild Hog Point",
+            "sell": "—",
+            "fee": "—",
+            "storageSlots": 0,
+            "registerChapter": null,
+            "lock": "Perlukan Cut-Off Tool Ch 3 (Meet the Heders Part 2) — imbasan Wyman's Untowables (Ultimate Edition)."
           },
           {
             "id": 1111270,
             "name": "Grotti Status RSX",
-            "lock": "CH 3+ · Key Cloner",
-            "fee": "$40,650",
+            "region": "Kelly County / Gellhorn",
             "sell": "$16,475",
-            "region": "Kelly County / Gellhorn"
+            "fee": "$40,650",
+            "storageSlots": 2,
+            "registerChapter": "ch4",
+            "lock": "Curi Ch 3 (Key Cloner) · Daftar Ch 4 (Pay 'n' Spray selepas Randy's Dale Mamba + panggilan balik)"
           },
           {
             "id": 1115586,
             "name": "Vapid Old Glory Caracara",
-            "lock": "CH 3+ · Key Cloner",
-            "fee": "$18,500",
+            "region": "Kelly County / Ambrosia",
             "sell": "$2,350",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$18,500",
+            "storageSlots": 6,
+            "registerChapter": "ch3+",
+            "lock": "Dikunci sehingga Ch 3+ (perlukan Key Cloner)"
           },
           {
             "id": 1115591,
             "name": "Vapid Driveshaft Marshall",
-            "lock": "CH 3+ · Key Cloner",
-            "fee": "None",
-            "sell": "None",
-            "region": "Kelly County / Port Gellhorn"
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "—",
+            "fee": "—",
+            "storageSlots": 6,
+            "registerChapter": "ch3+",
+            "lock": "Dikunci sehingga Ch 3+ (perlukan Key Cloner)"
+          },
+          {
+            "id": 1115600,
+            "name": "Albany Cuban Hermes",
+            "region": "Kelly County / Draper Island",
+            "sell": "$5,850",
+            "fee": "$21,650",
+            "storageSlots": 2,
+            "registerChapter": "ch3+",
+            "lock": "Dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool · Meet the Heders Part 2)."
+          },
+          {
+            "id": 1115601,
+            "name": "Western Obsidian Sovereign",
+            "region": "Kelly County / Draper Island",
+            "sell": "$1,650",
+            "fee": "$6,150",
+            "storageSlots": 0,
+            "registerChapter": "ch3+",
+            "lock": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
+          },
+          {
+            "id": 1115602,
+            "name": "Monster Futo",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$925",
+            "fee": "$4,750",
+            "storageSlots": 2,
+            "registerChapter": "ch3+",
+            "lock": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
+          },
+          {
+            "id": 1115603,
+            "name": "Maibatsu Blue Drake Penumbra",
+            "region": "Kelly County / Gellhorn",
+            "sell": "$1,850",
+            "fee": "$6,750",
+            "storageSlots": 2,
+            "registerChapter": "ch3+",
+            "lock": "Dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool · Meet the Heders Part 2)."
+          },
+          {
+            "id": 1115604,
+            "name": "Nagasaki Chrome Street Blazer",
+            "region": "Kelly County / Gellhorn",
+            "sell": "$1,300",
+            "fee": "$4,650",
+            "storageSlots": 0,
+            "registerChapter": "ch3+",
+            "lock": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
           }
         ],
         "stdStealCh2Summary": [
           {
             "id": 1091119,
             "name": "Vapid Beer Monster Marshall",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "—",
+            "region": "Kelly County / Thrillbilly Mud Club",
             "sell": "—",
-            "region": "Kelly County / Thrillbilly Mud Club"
+            "fee": "—",
+            "storageSlots": 6,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1091142,
             "name": "Bravado Copperheads Gauntlet",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$28,400",
+            "region": "Kelly County / Ambrosia",
             "sell": "$10,120",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$28,400",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1091153,
             "name": "Sirius Holdout Sungrazer",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$15,500",
+            "region": "Kelly County / Ambrosia",
             "sell": "$4,620",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$15,500",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1111274,
             "name": "Declasse Applesauce Bobcat",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$14,750",
+            "region": "Kelly County / Manifest Canyon",
             "sell": "$4,000",
-            "region": "Kelly County / Manifest Canyon"
+            "fee": "$14,750",
+            "storageSlots": 6,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1111277,
             "name": "Maibatsu Blue Drake Penumbra",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$6,750",
+            "region": "Kelly County / Ambrosia",
             "sell": "$1,850",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$6,750",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1111278,
             "name": "Vapid Murica Dominator",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$11,250",
+            "region": "Kelly County / Ambrosia",
             "sell": "$3,050",
-            "region": "Kelly County / Ambrosia"
+            "fee": "$11,250",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1115598,
             "name": "Annis Drifter Elegy",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$14,250",
+            "region": "Kelly County / Gellhorn",
             "sell": "$3,725",
-            "region": "Kelly County / Gellhorn"
+            "fee": "$14,250",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
           },
           {
             "id": 1115599,
             "name": "Vapid Darkling Dominator",
-            "lock": "Curi Ch 2 / Daftar Ch 3",
-            "fee": "$11,250",
+            "region": "Kelly County / Gellhorn",
             "sell": "$2,925",
-            "region": "Kelly County / Gellhorn"
+            "fee": "$11,250",
+            "storageSlots": 2,
+            "lock": "Boleh curi Ch 2 / Daftar Ch 3"
+          }
+        ],
+        "mosesNoTrackerList": [
+          {
+            "id": 1091193,
+            "name": "Bravado Devil's Rope Gauntlet",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$21,890",
+            "fee": "$8,500",
+            "roi": 13390,
+            "storageSlots": 2
+          },
+          {
+            "id": 1091197,
+            "name": "Vapid Firebug Dominator",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$7,205",
+            "fee": "$2,950",
+            "roi": 4255,
+            "storageSlots": 2
+          },
+          {
+            "id": 1115582,
+            "name": "Emperor Moses' Sultan",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$3,800",
+            "fee": "$1,600",
+            "roi": 2200,
+            "storageSlots": 4
+          },
+          {
+            "id": 1091196,
+            "name": "Vapid Truth & Justice Caracara",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$6,490",
+            "fee": "$5,550",
+            "roi": 940,
+            "storageSlots": 6
+          },
+          {
+            "id": 1091198,
+            "name": "Vapid Smuggler Caracara",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$5,855",
+            "fee": "$5,550",
+            "roi": 305,
+            "storageSlots": 6
+          },
+          {
+            "id": 1091160,
+            "name": "Bravado Circles of Hell Youga",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$3,190",
+            "fee": "$3,200",
+            "roi": -10,
+            "storageSlots": 10
+          },
+          {
+            "id": 1091161,
+            "name": "Bravado Elven Queen Youga",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$3,190",
+            "fee": "$3,200",
+            "roi": -10,
+            "storageSlots": 10
+          },
+          {
+            "id": 1111280,
+            "name": "LCC Final Chapter Avarus",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$1,900",
+            "fee": "$2,100",
+            "roi": -200,
+            "storageSlots": 0
+          },
+          {
+            "id": 1111269,
+            "name": "Maibatsu Pacific Manchez",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$700",
+            "fee": "$2,700",
+            "roi": -2000,
+            "storageSlots": 0
+          },
+          {
+            "id": 1115596,
+            "name": "Dinka She's All That Blista",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$750",
+            "fee": "$2,750",
+            "roi": -2000,
+            "storageSlots": 4
+          },
+          {
+            "id": 1111271,
+            "name": "Maibatsu Pharaoh Sanchez",
+            "region": "Kelly County / Wild Hog Point",
+            "sell": "$1,050",
+            "fee": "$3,950",
+            "roi": -2900,
+            "storageSlots": 0
+          },
+          {
+            "id": 1111284,
+            "name": "Bravado Allegiance Dorado",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$1,100",
+            "fee": "$4,000",
+            "roi": -2900,
+            "storageSlots": 6
+          },
+          {
+            "id": 1091104,
+            "name": "BF Sludge Wraith Injection",
+            "region": "Kelly County / North Kelly County",
+            "sell": "$1,650",
+            "fee": "$4,650",
+            "roi": -3000,
+            "storageSlots": 0
+          },
+          {
+            "id": 1111272,
+            "name": "BF Beer Buggy Bandito",
+            "region": "Kelly County / Wild Hog Point",
+            "sell": "$1,300",
+            "fee": "$4,750",
+            "roi": -3450,
+            "storageSlots": 0
+          },
+          {
+            "id": 1115590,
+            "name": "Declasse Mud Crasher Rancher",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$675",
+            "fee": "$4,750",
+            "roi": -4075,
+            "storageSlots": 6
+          },
+          {
+            "id": 1111261,
+            "name": "Western Driveshaft Sovereign",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$1,650",
+            "fee": "$6,150",
+            "roi": -4500,
+            "storageSlots": 0
+          },
+          {
+            "id": 1091149,
+            "name": "Karin Busted Cheater Rebel",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$2,035",
+            "fee": "$6,750",
+            "roi": -4715,
+            "storageSlots": 6
+          },
+          {
+            "id": 1115588,
+            "name": "Declasse Beer Nuts Yosemite",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$750",
+            "fee": "$5,750",
+            "roi": -5000,
+            "storageSlots": 6
+          },
+          {
+            "id": 1115589,
+            "name": "Mer-Can Love Buggy Outlaw",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$2,200",
+            "fee": "$8,150",
+            "roi": -5950,
+            "storageSlots": 0
+          },
+          {
+            "id": 1111262,
+            "name": "Declasse Battler Picador",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$2,700",
+            "fee": "$9,900",
+            "roi": -7200,
+            "storageSlots": 6
+          },
+          {
+            "id": 1115583,
+            "name": "Declasse Trippin' Picador",
+            "region": "Kelly County / Frogswater",
+            "sell": "$2,700",
+            "fee": "$9,900",
+            "roi": -7200,
+            "storageSlots": 6
+          },
+          {
+            "id": 1091152,
+            "name": "Classique Emancipator Stallion",
+            "region": "Kelly County / Frogswater",
+            "sell": "$3,190",
+            "fee": "$10,650",
+            "roi": -7460,
+            "storageSlots": 2
+          },
+          {
+            "id": 1111260,
+            "name": "Bravado Acid Youga",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$2,900",
+            "fee": "$10,650",
+            "roi": -7750,
+            "storageSlots": 10
+          },
+          {
+            "id": 1115585,
+            "name": "Bravado Revenant Gauntlet",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$5,450",
+            "fee": "$23,750",
+            "roi": -18300,
+            "storageSlots": 2
+          }
+        ],
+        "landNoRegSummary": [
+          {
+            "id": 1091116,
+            "name": "Vapid Smush! Ganado",
+            "region": "Kelly County / South Kelly County",
+            "sell": "$1,730",
+            "storageSlots": 6,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
+          },
+          {
+            "id": 1091122,
+            "name": "Declasse Red Apple Orchard Rancher",
+            "region": "Kelly County / Manifest Canyon",
+            "sell": "$1,430",
+            "storageSlots": 6,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
+          },
+          {
+            "id": 1091133,
+            "name": "Declasse Fruit Outlet Walton",
+            "region": "Kelly County / Port Gellhorn",
+            "sell": "$970",
+            "storageSlots": 6,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
+          },
+          {
+            "id": 1111279,
+            "name": "Willard Getaway Grouse",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$275",
+            "storageSlots": 4,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
+          },
+          {
+            "id": 1111285,
+            "name": "Karin Trash Rebel",
+            "region": "Kelly County / Ambrosia",
+            "sell": "$1,600",
+            "storageSlots": 6,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
+          },
+          {
+            "id": 1115587,
+            "name": "Karin Cheshire Rebel",
+            "region": "Kelly County / Gellhorn",
+            "sell": "$1,850",
+            "storageSlots": 6,
+            "note": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
           }
         ]
       },

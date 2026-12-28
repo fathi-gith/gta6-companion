@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "dataVersion": 6,
   "sourceLayer": "mapgenie",
   "lang": "en",
   "chapters": {
@@ -880,9 +881,9 @@
       },
       "ch2_at_mag_driveshaft_1": {
         "title": "Drive Shaft 1",
-        "windowLabel": "Draper Island · Book & Mag",
-        "summary": "On top of a pallet of beer inside a locked yellow shipping container stacked beside the railroads in central Draper Island.",
-        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "windowLabel": "Draper Island · Book & Mag (Ch 3+)",
+        "summary": "On top of a pallet of beer inside a locked yellow Scoop shipping container beside the railroads in central Draper Island (requires the Cut-Off Tool unlocked in Ch 3: Meet the Heders).",
+        "details": "Confirmed locked inside a yellow Scoop container — requires the Chapter 3 Cut-Off Tool (Meet the Heders). Marked optional Atlas so it never inflates your Ch 2 critical missables header bar.",
         "confidenceLabel": "Atlas Verified",
         "mapHint": "Draper Island (MapGenie auto-pinpoint)"
       },

@@ -7,6 +7,7 @@ const VALID_TABS = new Set(['timeline', 'loot', 'prep', 'notes']);
 const VALID_CUSTOM_TABS = new Set(['timeline', 'loot', 'notes']);
 const VALID_LOOT_FILTERS = new Set(['all', 'weapon', 'op', 'loot', 'mystery', 'book', 'style', 'incomplete']);
 const VALID_MISSION_FILTERS = new Set(['all', 'todo', 'done']);
+const VALID_MOSES_SORTS = new Set(['roi', 'storage']);
 
 function normalizeUserState(raw, fallbackMissionOrder = 16) {
   const base = createDefaultUserState(fallbackMissionOrder);
@@ -35,6 +36,10 @@ function normalizeUserState(raw, fallbackMissionOrder = 16) {
 
   if (typeof raw.missionFilter === 'string' && VALID_MISSION_FILTERS.has(raw.missionFilter)) {
     base.missionFilter = raw.missionFilter;
+  }
+
+  if (typeof raw.mosesSort === 'string' && VALID_MOSES_SORTS.has(raw.mosesSort)) {
+    base.mosesSort = raw.mosesSort;
   }
 
   base.hideCompleted = Boolean(raw.hideCompleted);

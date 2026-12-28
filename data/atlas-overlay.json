@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourceLayer": "mapgenie",
-  "dataVersion": 4,
+  "dataVersion": 6,
   "extractedAt": "2026-12-28",
   "note": "MapGenie Tier 1 Atlas sync layer — safe to overwrite on future MapGenie re-syncs without touching companion missables in chapters.json.",
   "chapters": {
@@ -2569,9 +2569,9 @@
           "loot"
         ],
         "category": "book",
-        "windowLabel": "Draper Island · Buku & Majalah",
-        "summary": "Atas palet bir di belakang kontena kuning berkunci yang disusun tinggi di sebelah landasan kereta api tengah Draper Island.",
-        "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+        "windowLabel": "Draper Island · Buku & Majalah (Ch 3+)",
+        "summary": "Atas palet bir di dalam kontena kuning berkunci Scoop di sebelah landasan kereta api tengah Draper Island (perlukan Cut-Off Tool daripada Ch 3: Meet the Heders).",
+        "details": "Disahkan dikunci dalam kontena kuning Scoop — perlukan Cut-Off Tool (Ch 3: Meet the Heders). Ditanda sebagai item Atlas opsional supaya tak ganggu bar missables utama Ch 2.",
         "confidence": "verified",
         "confidenceLabel": "Atlas Sah",
         "trackable": true,
@@ -2582,8 +2582,8 @@
         "mapHint": "Draper Island (auto-pinpoint MapGenie)",
         "sourceLayer": "mapgenie",
         "region": "Draper Island",
-        "earliestChapter": "ch2",
-        "accessStatus": "accessible"
+        "earliestChapter": "ch3+",
+        "accessStatus": "scoop_ch3"
       },
       {
         "id": "ch2_at_mag_trigger_happy_247",
@@ -3066,7 +3066,8 @@
         "spoilerSensitive": false,
         "hasMapLinks": true,
         "mapgenieId": "1090285",
-        "mapHint": "Kelly County / Port Gellhorn (auto-pinpoint MapGenie)"
+        "mapHint": "Kelly County / Port Gellhorn (auto-pinpoint MapGenie)",
+        "allowSharedPin": true
       },
       {
         "id": "ch2_at_contact_dunk",
@@ -3176,7 +3177,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** At the end of a dock outside a small campsite in central Buckskin Swamp\n\n**Collection:** Swamp Style #07\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Good"
+        "fullDescription": "**Location:** At the end of a dock outside a small campsite in central Buckskin Swamp\n\n**Collection:** Swamp Style #07\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Good",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091104,
@@ -3190,7 +3195,11 @@
         "costToRegister": "$4,650",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** On the coast of the river across from the Thrillbilly Mud Club between Frogswater and North Kelly County\n\n**Collection:** All-Terrain #13\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $4,650\n\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 2\n**Body Condition:** Top\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** On the coast of the river across from the Thrillbilly Mud Club between Frogswater and North Kelly County\n\n**Collection:** All-Terrain #13\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $4,650\n\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 2\n**Body Condition:** Top\n**Specialist:** Off-Road",
+        "storageSlots": 0,
+        "roi": -3000,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091114,
@@ -3204,7 +3213,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** On the side of I-404 under a pole leaning against the memorial for Connie Hamilton in southern Port Gellhorn\n\n**Collection:** Pedal Power #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n\n**Type:** Bicycle\n**Era:** 1970s Restored\n**Seats:** 1\n**Body Condition:** Average"
+        "fullDescription": "**Location:** On the side of I-404 under a pole leaning against the memorial for Connie Hamilton in southern Port Gellhorn\n\n**Collection:** Pedal Power #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n\n**Type:** Bicycle\n**Era:** 1970s Restored\n**Seats:** 1\n**Body Condition:** Average",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091116,
@@ -3218,7 +3231,13 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Next to the juice sign in front of the abandoned Smush! Fresh Juice building in central South Kelly County\n\n**Collection:** Topper #06\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,730\n\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Next to the juice sign in front of the abandoned Smush! Fresh Juice building in central South Kelly County\n\n**Collection:** Topper #06\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,730\n\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Muscle",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1091119,
@@ -3232,7 +3251,13 @@
         "costToRegister": null,
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** On the roof of the Thrillbilly Mud Club Bar in northeastern Frogswater near the tracks\n\n**Collection:** Patriot #04\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n\n**Type:** Off-Road\n**Era:** 2020s Current\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** On the roof of the Thrillbilly Mud Club Bar in northeastern Frogswater near the tracks\n\n**Collection:** Patriot #04\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n\n**Type:** Off-Road\n**Era:** 2020s Current\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1091122,
@@ -3246,7 +3271,13 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** On the driveway up to Farmer Scrumpy's Red Apple Orchard on the side of SR-73 in Manifest Canyon\n\n**Collection:** Topper #04\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $1,430\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** On the driveway up to Farmer Scrumpy's Red Apple Orchard on the side of SR-73 in Manifest Canyon\n\n**Collection:** Topper #04\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $1,430\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1091133,
@@ -3260,7 +3291,13 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** In the driveway into the Leonida Fruit Outlet next to the large Fruit sign off of US-9 in Port Gellhorn\n\n**Collection:** Topper #03\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $970\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** In the driveway into the Leonida Fruit Outlet next to the large Fruit sign off of US-9 in Port Gellhorn\n\n**Collection:** Topper #03\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $970\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1091142,
@@ -3274,7 +3311,13 @@
         "costToRegister": "$28,400",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Inside the garage of a small house on the river in northeastern Ambrosia on Reservoir St\n\n**Collection:** Clout Chaser #03\n\n**Access:** Locked\n**Security:** None\n**Tracker:** Standard\n**Sell Value:** $10,120\n**Cost to Register:** $28,400\n\n**Type:** Muscle\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Inside the garage of a small house on the river in northeastern Ambrosia on Reservoir St\n\n**Collection:** Clout Chaser #03\n\n**Access:** Locked\n**Security:** None\n**Tracker:** Standard\n**Sell Value:** $10,120\n**Cost to Register:** $28,400\n\n**Type:** Muscle\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": -18280,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1091144,
@@ -3288,7 +3331,13 @@
         "costToRegister": "$34,750",
         "earliestChapter": "ch3+",
         "accessStatus": "key_cloner_ch3",
-        "fullDescription": "**Location:** Underneath the overhang over the porch of a small house on Reservoir St on the water in Ambrosia\n\n**Collection:** Blinged Up #08\n\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Advanced\n**Sell Value:** $17,160\n**Cost to Register:** $34,750\n\n**Type:** Super\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Luxury"
+        "fullDescription": "**Location:** Underneath the overhang over the porch of a small house on Reservoir St on the water in Ambrosia\n\n**Collection:** Blinged Up #08\n\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Advanced\n**Sell Value:** $17,160\n**Cost to Register:** $34,750\n\n**Type:** Super\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Luxury",
+        "storageSlots": 2,
+        "roi": -17590,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch4",
+        "accessNoteEn": "Steal Ch 3 (Key Cloner) · Register Ch 4 (Pay 'n' Spray after Randy's Dale Mamba + callback)",
+        "accessNoteMs": "Curi Ch 3 (Key Cloner) · Daftar Ch 4 (Pay 'n' Spray selepas Randy's Dale Mamba + panggilan balik)"
       },
       {
         "id": 1091149,
@@ -3302,7 +3351,11 @@
         "costToRegister": "$6,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** In the corner of the front yard in front of a mobile home off of Ignatius Rd in western Port Gellhorn after heading here a few times to learn the story of the man who cheated on his wife\n\n**Collection:** Leonida Man #06\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $2,035\n**Cost to Register:** $6,750\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** In the corner of the front yard in front of a mobile home off of Ignatius Rd in western Port Gellhorn after heading here a few times to learn the story of the man who cheated on his wife\n\n**Collection:** Leonida Man #06\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $2,035\n**Cost to Register:** $6,750\n\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": -4715,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091152,
@@ -3316,7 +3369,11 @@
         "costToRegister": "$10,650",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside a detached garage behind a run down house just outside the west side of Ambrosia. Garage Code: //120113//\n\n**Collection:** Ripped & Shredded #08\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $10,650\n\n**Type:** Muscle\n**Era:** 1960s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Inside a detached garage behind a run down house just outside the west side of Ambrosia. Garage Code: //120113//\n\n**Collection:** Ripped & Shredded #08\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $10,650\n\n**Type:** Muscle\n**Era:** 1960s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": -7460,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091153,
@@ -3330,7 +3387,13 @@
         "costToRegister": "$15,500",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Inside the detached garage outside the Anti Sugar residence just southwest outside of Ambrosia\n\n**Collection:** Retro #06\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $4,620\n**Cost to Register:** $15,500\n\n**Type:** Sedan\n**Era:** 1960s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Lowriders"
+        "fullDescription": "**Location:** Inside the detached garage outside the Anti Sugar residence just southwest outside of Ambrosia\n\n**Collection:** Retro #06\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $4,620\n**Cost to Register:** $15,500\n\n**Type:** Sedan\n**Era:** 1960s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Lowriders",
+        "storageSlots": 2,
+        "roi": -10880,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1091160,
@@ -3344,7 +3407,11 @@
         "costToRegister": "$3,200",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** In front of the Circles of Hell House on Gellhorn Ave in northern Port Gellhorn\n\n**Collection:** Fine Art #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $3,200\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** In front of the Circles of Hell House on Gellhorn Ave in northern Port Gellhorn\n\n**Collection:** Fine Art #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $3,200\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 10,
+        "roi": -10,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091161,
@@ -3358,7 +3425,11 @@
         "costToRegister": "$3,200",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** On the side of a fence on a side road in the western part of South Kelly County, just north of Capri, next to \"Fort Acid\"\n\n**Collection:** Fine Art #04\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $3,200\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Poor\n**Specialist:** None"
+        "fullDescription": "**Location:** On the side of a fence on a side road in the western part of South Kelly County, just north of Capri, next to \"Fort Acid\"\n\n**Collection:** Fine Art #04\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,190\n**Cost to Register:** $3,200\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Poor\n**Specialist:** None",
+        "storageSlots": 10,
+        "roi": -10,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091172,
@@ -3372,7 +3443,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** On the back of a tow truck in the driveway of a blue and white house on Bastion St in western Port Gellhorn\n\n**Access:** Locked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $2,035\n\n**Type:** Pickup\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** On the back of a tow truck in the driveway of a blue and white house on Bastion St in western Port Gellhorn\n\n**Access:** Locked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $2,035\n\n**Type:** Pickup\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091173,
@@ -3386,7 +3461,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Inside the garage at the docks in the Leonida Customs and Border Protection area in southern Draper Island\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,650\n\n**Type:** Coupe\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Inside the garage at the docks in the Leonida Customs and Border Protection area in southern Draper Island\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,650\n\n**Type:** Coupe\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner",
+        "storageSlots": 2,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091183,
@@ -3400,7 +3479,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** In the middle of the dirt roundabout inside the Trader Union Industrial Supplies courtyard off of Gellhorn Ave in northern Port Gellhorn\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $845\n\n**Type:** SUV\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** In the middle of the dirt roundabout inside the Trader Union Industrial Supplies courtyard off of Gellhorn Ave in northern Port Gellhorn\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $845\n\n**Type:** SUV\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091185,
@@ -3414,7 +3497,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** In the driveway of a blue house with a yellow stripe on Orchard Ave in sourthern Port Gellhorn\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,540\n\n**Type:** SUV\n**Era:** 1990s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** In the driveway of a blue house with a yellow stripe on Orchard Ave in southern Port Gellhorn\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,540\n\n**Type:** SUV\n**Era:** 1990s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091186,
@@ -3428,7 +3515,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Inside the Irons Building Supply, working as a cover for the Final Chapter illegal operation, on the first floor under the catwalk against the back wall of the warehouse on Birch St in Ambrosia\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $7,150\n\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Body Condition:** Good\n**Specialist:** Chopper"
+        "fullDescription": "**Location:** Inside the Irons Building Supply, working as a cover for the Final Chapter illegal operation, on the first floor under the catwalk against the back wall of the warehouse on Birch St in Ambrosia\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $7,150\n\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Body Condition:** Good\n**Specialist:** Chopper",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091187,
@@ -3442,7 +3533,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Driving around on the dirt roads near Cottonmouth Rd in in northeastern Buckskin Swamp\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,460\n\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 1\n**Body Condition:** Good\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** Driving around on the dirt roads near Cottonmouth Rd in northeastern Buckskin Swamp\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $3,460\n\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 1\n**Body Condition:** Good\n**Specialist:** Off-Road",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1091193,
@@ -3456,7 +3551,11 @@
         "costToRegister": "$8,500",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Just inside the Hog Stars Garage on Acacia St. in Ambrosia of Kelly County. You can see it from outside, but for a potentially stealthier approach, enter from an open skylight on the roof by climbing a ladder on the southwestern side of the building. Beware of dogs, though. Once inside, the Standout Vehicle is right in front of you. The Bravado Devil's Rope Gauntlet is a Key Valuable of the Final Chapter Illegal Operation at the Hog Stars Garage.\n\n**Collection:** Ripped & Shredded #07\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $21,890\n**Cost to Register:** $8,500\n\n**Type:** Muscle\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Just inside the Hog Stars Garage on Acacia St. in Ambrosia of Kelly County. You can see it from outside, but for a potentially stealthier approach, enter from an open skylight on the roof by climbing a ladder on the southwestern side of the building. Beware of dogs, though. Once inside, the Standout Vehicle is right in front of you. The Bravado Devil's Rope Gauntlet is a Key Valuable of the Final Chapter Illegal Operation at the Hog Stars Garage.\n\n**Collection:** Ripped & Shredded #07\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $21,890\n**Cost to Register:** $8,500\n\n**Type:** Muscle\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": 13390,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091196,
@@ -3470,7 +3569,11 @@
         "costToRegister": "$5,550",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked outside on the east side of June Warehouse off of US-9 and Glenwood Ave in Port Gellhorn. The Vapid Truth & Justice Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at June Warehouse.\n\n**Collection:** Patriot #11\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $6,490\n**Cost to Register:** $5,550\n\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 6\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** Parked outside on the east side of June Warehouse off of US-9 and Glenwood Ave in Port Gellhorn. The Vapid Truth & Justice Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at June Warehouse.\n\n**Collection:** Patriot #11\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $6,490\n**Cost to Register:** $5,550\n\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 6\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": 940,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091197,
@@ -3484,7 +3587,11 @@
         "costToRegister": "$2,950",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked out front of off of Gellhorn Ave at the abandoned La Cascara Motel, on the beach in Port Gellhorn. The Vapid Firebug Dominator is a Key Valuable of the Kolt & Associates Illegal Operation at La Cascara Motel.\n\n**Collection:** Ripped & Shredded #09\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $7,205\n**Cost to Register:** $2,950\n\n**Type:** Muscle\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Parked out front off of Gellhorn Ave at the abandoned La Cascara Motel, on the beach in Port Gellhorn. The Vapid Firebug Dominator is a Key Valuable of the Kolt & Associates Illegal Operation at La Cascara Motel.\n\n**Collection:** Ripped & Shredded #09\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $7,205\n**Cost to Register:** $2,950\n\n**Type:** Muscle\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": 4255,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1091198,
@@ -3498,7 +3605,11 @@
         "costToRegister": "$5,550",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked out front on the east side of the fishery building at the north end of Port Gellhorn. The Vapid Smuggler Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at Brooks Boatworks.\n\n**Collection:** All-Terrain #14\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $5,855\n**Cost to Register:** $5,550\n\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** Parked out front on the east side of the fishery building at the north end of Port Gellhorn. The Vapid Smuggler Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at Brooks Boatworks.\n\n**Collection:** All-Terrain #14\n\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $5,855\n**Cost to Register:** $5,550\n\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": 305,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1097614,
@@ -3512,7 +3623,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** In the middle of Port Gellhorn, look for the circular drive-in for McCarthy’s Fresh Fruit & Veg off the US-9 highway. Run past the right side of the building towards the trailer park behind it. After passing the trailer on your right (and a nearby pet pig), you should see the beat-up Transgressor on a concrete slab, in the shade of some nearby trees."
+        "fullDescription": "**Location:** In the middle of Port Gellhorn, look for the circular drive-in for McCarthy’s Fresh Fruit & Veg off the US-9 highway. Run past the right side of the building towards the trailer park behind it. After passing the trailer on your right (and a nearby pet pig), you should see the beat-up Transgressor on a concrete slab, in the shade of some nearby trees.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097615,
@@ -3526,7 +3641,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** In northern Port Gellhorn, to the east of Brooks Boatworks (run by Kolt & Associates) is Gellhorn Avenue. Travel north-east along Gellhorn Avenue, past the tennis courts, until you find the blue house with the green and white sunflower yard ornament. Down the driveway, beyond the custom-detailed pickup, you’ll find a rusty Transgressor in an open shed."
+        "fullDescription": "**Location:** In northern Port Gellhorn, to the east of Brooks Boatworks (run by Kolt & Associates) is Gellhorn Avenue. Travel north-east along Gellhorn Avenue, past the tennis courts, until you find the blue house with the green and white sunflower yard ornament. Down the driveway, beyond the custom-detailed pickup, you’ll find a rusty Transgressor in an open shed.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097616,
@@ -3540,7 +3659,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** In the southern-most point of Port Gellhorn, you’ll find a Dirt Merchants bike store. Beside the store is a dirt road that leads to a small trailer park. Follow the same long road all the way down until you pass a small building with an RV parked out the front. Behind that building, against the back fence, is the final rusty Transgressor."
+        "fullDescription": "**Location:** In the southern-most point of Port Gellhorn, you’ll find a Dirt Merchants bike store. Beside the store is a dirt road that leads to a small trailer park. Follow the same long road all the way down until you pass a small building with an RV parked out the front. Behind that building, against the back fence, is the final rusty Transgressor.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097620,
@@ -3554,7 +3677,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** When driving north of Leonida State Prison down the highway, you’ll pass a Gruppe Sechs facility on the right. Take a left at this intersection and approach the house that’s up the hill. Beside the house is a detached garage, and if you open either door of the garage, you’ll find a Mamba GT."
+        "fullDescription": "**Location:** When driving north of Leonida State Prison down the highway, you’ll pass a Gruppe Sechs facility on the right. Take a left at this intersection and approach the house that’s up the hill. Beside the house is a detached garage, and if you open either door of the garage, you’ll find a Mamba GT.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097621,
@@ -3568,7 +3695,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** When driving through Ambrosia down the main freeway, you’ll pass a Xero gas station underneath a rainbow Tiny Frank billboard. Walk beside the gas station and the nearby tractor yard, and then travel south behind the strip of shops. Halfway down this alley, you’ll see a small garage door next to green trailer. Open up the garage to find the next Mamba GT."
+        "fullDescription": "**Location:** When driving through Ambrosia down the main freeway, you’ll pass a Xero gas station underneath a rainbow Tiny Frank billboard. Walk beside the gas station and the nearby tractor yard, and then travel south behind the strip of shops. Halfway down this alley, you’ll see a small garage door next to green trailer. Open up the garage to find the next Mamba GT.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097623,
@@ -3582,7 +3713,11 @@
         "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "wyman_scan",
-        "fullDescription": "**Location:** From the “Thrillbilly Mud Club – Dirt Track Races” waypoint on the map, enter the park via the big overhead sign, and then take a left, followed by another left onto the dirt track. Not too far from here is a pond to the left of the track. In this pond is a waterlogged Mamba GT"
+        "fullDescription": "**Location:** From the “Thrillbilly Mud Club – Dirt Track Races” waypoint on the map, enter the park via the big overhead sign, and then take a left, followed by another left onto the dirt track. Not too far from here is a pond to the left of the track. In this pond is a waterlogged Mamba GT",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1097626,
@@ -3594,9 +3729,15 @@
         "tracker": null,
         "sellValue": null,
         "costToRegister": null,
-        "earliestChapter": "ch2",
+        "earliestChapter": "ch3+",
         "accessStatus": "angle_grinder_wyman",
-        "fullDescription": "**Location:** West of Port Gellhorn is Wild Hog Point. Drive down to the end of the airstrip here and then turn right onto the sand road. Once the beach is directly west of you, travel left off the road towards the beach, and you’ll find a bunch of discarded shipping containers by the water’s edge. The orange container by itself on the beach can be broken into with an angle grinder. Inside it is the third Kit Car to scan."
+        "fullDescription": "**Location:** West of Port Gellhorn is Wild Hog Point. Drive down to the end of the airstrip here and then turn right onto the sand road. Once the beach is directly west of you, travel left off the road towards the beach, and you’ll find a bunch of discarded shipping containers by the water’s edge. The orange container by itself on the beach can be broken into with an angle grinder. Inside it is the third Kit Car to scan.",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch3+",
+        "registerChapter": null,
+        "accessNoteEn": "Requires Ch 3 Cut-Off Tool (Meet the Heders Part 2) — Ultimate Edition Wyman's Untowables scan.",
+        "accessNoteMs": "Perlukan Cut-Off Tool Ch 3 (Meet the Heders Part 2) — imbasan Wyman's Untowables (Ultimate Edition)."
       },
       {
         "id": 1111260,
@@ -3610,7 +3751,11 @@
         "costToRegister": "$10,650",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked beside the houses by the beach.\n\n**Collection:** Fine Art #05\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,900\n**Cost to Register:** $10,650\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked beside the houses by the beach.\n\n**Collection:** Fine Art #05\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,900\n**Cost to Register:** $10,650\n\n**Type:** Van\n**Era:** 1970s Classic\n**Seats:** 2\n**Storage:** 10\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 10,
+        "roi": -7750,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111261,
@@ -3624,7 +3769,11 @@
         "costToRegister": "$6,150",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked outside of a house by the beach.\n\n**Collection:** Driveshaft Famous #05\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $6,150\n\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Chopper"
+        "fullDescription": "**Location:** Parked outside of a house by the beach.\n\n**Collection:** Driveshaft Famous #05\n\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $6,150\n\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Chopper",
+        "storageSlots": 0,
+        "roi": -4500,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111262,
@@ -3638,7 +3787,11 @@
         "costToRegister": "$9,900",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside a small standalone garage.\n\n**Collection:** Stock Car #02\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,700\n**Cost to Register:** $9,900\n\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Inside a small standalone garage.\n\n**Collection:** Stock Car #02\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,700\n**Cost to Register:** $9,900\n\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Average\n**Specialist:** Muscle",
+        "storageSlots": 6,
+        "roi": -7200,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111263,
@@ -3648,11 +3801,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked in the water right by the Top Fun Drones - Buckskin Swamp starting point.\n\n**Collection:** Swamp Style #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Helicopter\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Good\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked in the water right by the Top Fun Drones - Buckskin Swamp starting point.\n\n**Collection:** Swamp Style #02\n\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Helicopter\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Good\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111264,
@@ -3662,11 +3819,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked near an observation tower in northern Buckskin Swamp\n\n**Collection:** Swamp Style #06\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Poor\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked near an observation tower in northern Buckskin Swamp\n\n**Collection:** Swamp Style #06\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Poor\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111265,
@@ -3676,11 +3837,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Docked at an inconspicuous part of Buckskin Swamp.\n\n**Collection:** Swamp Style #10\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Docked at an inconspicuous part of Buckskin Swamp.\n\n**Collection:** Swamp Style #10\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111266,
@@ -3690,11 +3855,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Next to a standalone garage and some forklifts in a construction area.\n\n**Collection:** Swamp Style #09\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Poor\n**Specialist:** None"
+        "fullDescription": "**Location:** Next to a standalone garage and some forklifts in a construction area.\n\n**Collection:** Swamp Style #09\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Poor\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111267,
@@ -3704,11 +3873,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked in the swamp just north of The Chomp Stop.\n\n**Collection:** Swamp Style #01\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked in the swamp just north of The Chomp Stop.\n\n**Collection:** Swamp Style #01\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Riverboat\n**Era:** 2010s Current\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111268,
@@ -3718,11 +3891,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked next to a hut by the roadside.\n\n**Collection:** Swamp Style #03\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked next to a hut by the roadside.\n\n**Collection:** Swamp Style #03\n\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111269,
@@ -3736,7 +3913,11 @@
         "costToRegister": "$2,700",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside a garage behind Xero Food Mart - South Kelly County\n**Collection:** Race Bikes #07\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $700\n**Cost to Register:** $2,700\n**Type:** Dirtbike\n**Era:** 2010s Current\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Dirt Bikes"
+        "fullDescription": "**Location:** Inside a garage behind Xero Food Mart - South Kelly County\n**Collection:** Race Bikes #07\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $700\n**Cost to Register:** $2,700\n**Type:** Dirtbike\n**Era:** 2010s Current\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Dirt Bikes",
+        "storageSlots": 0,
+        "roi": -2000,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111270,
@@ -3750,7 +3931,13 @@
         "costToRegister": "$40,650",
         "earliestChapter": "ch3+",
         "accessStatus": "key_cloner_ch3",
-        "fullDescription": "**Location:** On the back of a truck by the roadside.\n**Collection:** Stock Car #07\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Advanced\n**Sell Value:** $16,475\n**Cost to Register:** $40,650\n**Type:** Super\n**Era:** 2020s Current\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Luxury"
+        "fullDescription": "**Location:** On the back of a truck by the roadside.\n**Collection:** Stock Car #07\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Advanced\n**Sell Value:** $16,475\n**Cost to Register:** $40,650\n**Type:** Super\n**Era:** 2020s Current\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Luxury",
+        "storageSlots": 2,
+        "roi": -24175,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch4",
+        "accessNoteEn": "Steal Ch 3 (Key Cloner) · Register Ch 4 (Pay 'n' Spray after Randy's Dale Mamba + callback)",
+        "accessNoteMs": "Curi Ch 3 (Key Cloner) · Daftar Ch 4 (Pay 'n' Spray selepas Randy's Dale Mamba + panggilan balik)"
       },
       {
         "id": 1111271,
@@ -3764,7 +3951,11 @@
         "costToRegister": "$3,950",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Next to an isolated residence at the end of the airstrip.\n**Collection:** Race Bikes #08\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,050\n**Cost to Register:** $3,950\n**Type:** Dirtbike\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Good\n**Specialist:** Dirt Bikes"
+        "fullDescription": "**Location:** Next to an isolated residence at the end of the airstrip.\n**Collection:** Race Bikes #08\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,050\n**Cost to Register:** $3,950\n**Type:** Dirtbike\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Good\n**Specialist:** Dirt Bikes",
+        "storageSlots": 0,
+        "roi": -2900,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111272,
@@ -3778,7 +3969,11 @@
         "costToRegister": "$4,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked beside an isolated house on the beach.\n**Collection:** Patriot #03\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,300\n**Cost to Register:** $4,750\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** Parked beside an isolated house on the beach.\n**Collection:** Patriot #03\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,300\n**Cost to Register:** $4,750\n**Type:** Off-Road\n**Era:** 1970s Restored\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Off-Road",
+        "storageSlots": 0,
+        "roi": -3450,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111273,
@@ -3788,11 +3983,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Inside a hangar near the end of the airstrip.\n**Collection:** Retro #15\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1990s Restored\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Good\n**Specialist:** None"
+        "fullDescription": "**Location:** Inside a hangar near the end of the airstrip.\n**Collection:** Retro #15\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1990s Restored\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Good\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111274,
@@ -3806,7 +4005,13 @@
         "costToRegister": "$14,750",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Inside a locked garage. The keycode for the garage is: //360782//, as seen on //the front cover of the nearby Manly Gaze magazine.//\n**Collection:** Retro #01\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $4,000\n**Cost to Register:** $14,750\n**Type:** Muscle\n**Era:** 1950s Restored\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Hot Rods"
+        "fullDescription": "**Location:** Inside a locked garage. The keycode for the garage is: //360782//, as seen on //the front cover of the nearby Manly Gaze magazine.//\n**Collection:** Retro #01\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $4,000\n**Cost to Register:** $14,750\n**Type:** Muscle\n**Era:** 1950s Restored\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Hot Rods",
+        "storageSlots": 6,
+        "roi": -10750,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1111275,
@@ -3816,11 +4021,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked beside some picnic benches near a public restroom.\n**Collection:** Swamp Style #08\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked beside some picnic benches near a public restroom.\n**Collection:** Swamp Style #08\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111276,
@@ -3830,11 +4039,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked in front of a hangar at the airstrip.\n**Collection:** Retro #09\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1930s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked in front of a hangar at the airstrip.\n**Collection:** Retro #09\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1930s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111277,
@@ -3848,7 +4061,13 @@
         "costToRegister": "$6,750",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Parked beside the garages at the raceway.\n**Collection:** Stock Car #03\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $1,850\n**Cost to Register:** $6,750\n**Type:** Coupe\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Parked beside the garages at the raceway.\n**Collection:** Stock Car #03\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $1,850\n**Cost to Register:** $6,750\n**Type:** Coupe\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Tuner",
+        "storageSlots": 2,
+        "roi": -4900,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1111278,
@@ -3862,7 +4081,13 @@
         "costToRegister": "$11,250",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Parked beside the garages at the raceway.\n**Collection:** Stock Car #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $3,050\n**Cost to Register:** $11,250\n**Type:** Muscle\n**Era:** 2000s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Poor\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Parked beside the garages at the raceway.\n**Collection:** Stock Car #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $3,050\n**Cost to Register:** $11,250\n**Type:** Muscle\n**Era:** 2000s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Poor\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": -8200,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1111279,
@@ -3873,10 +4098,16 @@
         "security": "None",
         "tracker": "None",
         "sellValue": "$275",
-        "costToRegister": "None",
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Among other vehicles being worked on by mechanics in a shop near Lakewood Way.\n**Collection:** Demolition Derby #03\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $275\n**Cost to Register:** None\n**Type:** Sedan\n**Era:** 1990s Classic\n**Seats:** 4\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Among other vehicles being worked on by mechanics in a shop near Lakewood Way.\n**Collection:** Demolition Derby #03\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $275\n**Cost to Register:** None\n**Type:** Sedan\n**Era:** 1990s Classic\n**Seats:** 4\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1111280,
@@ -3890,7 +4121,11 @@
         "costToRegister": "$2,100",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** In the front driveway of a house facing the reservoir on Lakewood Way.\n**Collection:** Chopper #04\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,900\n**Cost to Register:** $2,100\n**Type:** Chopper\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Chopper"
+        "fullDescription": "**Location:** In the front driveway of a house facing the reservoir on Lakewood Way.\n**Collection:** Chopper #04\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,900\n**Cost to Register:** $2,100\n**Type:** Chopper\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Chopper",
+        "storageSlots": 0,
+        "roi": -200,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111281,
@@ -3900,11 +4135,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked against the corner of a building by the water's edge, right beneath a 'Vote Erin Henshaw' banner.\n**Collection:** Patriot #06\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked against the corner of a building by the water's edge, right beneath a 'Vote Erin Henshaw' banner.\n**Collection:** Patriot #06\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111282,
@@ -3914,11 +4153,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked right beside the marketplace just off the SR-27.\n**Collection:** Patriot #09\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked right beside the marketplace just off the SR-27.\n**Collection:** Patriot #09\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111283,
@@ -3928,11 +4171,15 @@
         "access": "Locked",
         "security": "Alarmed",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked in the Allied Crystal Co. industrial yard.\n**Collection:** Patriot #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Truck\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked in the Allied Crystal Co. industrial yard.\n**Collection:** Patriot #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Truck\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1111284,
@@ -3946,7 +4193,11 @@
         "costToRegister": "$4,000",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked in the corner outside a hand car wash building on Ash Lane.\n**Collection:** Patriot #02\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,100\n**Cost to Register:** $4,000\n**Type:** SUV\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** Parked in the corner outside a hand car wash building on Ash Lane.\n**Collection:** Patriot #02\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $1,100\n**Cost to Register:** $4,000\n**Type:** SUV\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": -2900,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1111285,
@@ -3957,10 +4208,16 @@
         "security": "None",
         "tracker": "None",
         "sellValue": "$1,600",
-        "costToRegister": "None",
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked next to a trailer home.\n**Collection:** Demolition Derby #06\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,600\n**Cost to Register:** None\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road"
+        "fullDescription": "**Location:** Parked next to a trailer home.\n**Collection:** Demolition Derby #06\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,600\n**Cost to Register:** None\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1115582,
@@ -3974,7 +4231,11 @@
         "costToRegister": "$1,600",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Collected from a garage near Moses some time after finding all of his requested vehicles and receiving a text.\n**Collection:** Street Racer #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $3,800\n**Cost to Register:** $1,600\n**Type:** Sport\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Collected from a garage near Moses some time after finding all of his requested vehicles and receiving a text.\n**Collection:** Street Racer #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $3,800\n**Cost to Register:** $1,600\n**Type:** Sport\n**Era:** 2000s Modern\n**Seats:** 4\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** Tuner",
+        "storageSlots": 4,
+        "roi": 2200,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115583,
@@ -3988,7 +4249,11 @@
         "costToRegister": "$9,900",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside a storage building.\n**Collection:** Fine Art #16\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,700\n**Cost to Register:** $9,900\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Inside a storage building.\n**Collection:** Fine Art #16\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,700\n**Cost to Register:** $9,900\n**Type:** Muscle\n**Era:** 1970s Antique\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Muscle",
+        "storageSlots": 6,
+        "roi": -7200,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115584,
@@ -3998,11 +4263,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Actively landing on, or parked near, the airstrip visited as part of Kyle McKittrick's missions.\n**Collection:** Retro #07\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1990s Classic\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Actively landing on, or parked near, the airstrip visited as part of Kyle McKittrick's missions.\n**Collection:** Retro #07\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Plane\n**Era:** 1990s Classic\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115585,
@@ -4016,7 +4285,11 @@
         "costToRegister": "$23,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked inside a barn beside Sycamore Avenue.\n**Collection:** Ripped & Shredded #11\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $5,450\n**Cost to Register:** $23,750\n**Type:** Muscle\n**Era:** 1960s Antique\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Scrap\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Parked inside a barn beside Sycamore Avenue.\n**Collection:** Ripped & Shredded #11\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $5,450\n**Cost to Register:** $23,750\n**Type:** Muscle\n**Era:** 1960s Antique\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Scrap\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": -18300,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115586,
@@ -4030,7 +4303,13 @@
         "costToRegister": "$18,500",
         "earliestChapter": "ch3+",
         "accessStatus": "key_cloner_ch3",
-        "fullDescription": "**Location:** In a parking lot off Dogwood Street.\n**Collection:** Patriot #07\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $2,350\n**Cost to Register:** $18,500\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road"
+        "fullDescription": "**Location:** In a parking lot off Dogwood Street.\n**Collection:** Patriot #07\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $2,350\n**Cost to Register:** $18,500\n**Type:** Pickup\n**Era:** 2010s Modern\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-Road",
+        "storageSlots": 6,
+        "roi": -16150,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Locked until Ch 3+ (Key Cloner required)",
+        "accessNoteMs": "Dikunci sehingga Ch 3+ (perlukan Key Cloner)"
       },
       {
         "id": 1115587,
@@ -4041,10 +4320,16 @@
         "security": "None",
         "tracker": "None",
         "sellValue": "$1,850",
-        "costToRegister": "None",
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Inside a standalone garage down the road to the east of Rodgers Ranch & Shooting Range\n**Collection:** Demolition Derby #02\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,850\n**Cost to Register:** None\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road"
+        "fullDescription": "**Location:** Inside a standalone garage down the road to the east of Rodgers Ranch & Shooting Range\n**Collection:** Demolition Derby #02\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,850\n**Cost to Register:** None\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null,
+        "accessNoteEn": "No registration fee listed yet — scan with WAiNK before keeping.",
+        "accessNoteMs": "Yuran daftar belum disenaraikan — imbas dengan WAiNK sebelum simpan."
       },
       {
         "id": 1115588,
@@ -4058,7 +4343,11 @@
         "costToRegister": "$5,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** In the front yard of a house on the northern edge of Gellhorn Avenue.\n**Collection:** Leonida Man #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $750\n**Cost to Register:** $5,750\n**Type:** Pickup\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-road"
+        "fullDescription": "**Location:** In the front yard of a house on the northern edge of Gellhorn Avenue.\n**Collection:** Leonida Man #01\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $750\n**Cost to Register:** $5,750\n**Type:** Pickup\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** Off-road",
+        "storageSlots": 6,
+        "roi": -5000,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115589,
@@ -4072,7 +4361,11 @@
         "costToRegister": "$8,150",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside the locked garage of a house on the northern edge of Gellhorn Avenue.\n**Collection:** Mudder #01\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,200\n**Cost to Register:** $8,150\n**Type:** Off-Road\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Off-road"
+        "fullDescription": "**Location:** Inside the locked garage of a house on the northern edge of Gellhorn Avenue.\n**Collection:** Mudder #01\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $2,200\n**Cost to Register:** $8,150\n**Type:** Off-Road\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Top\n**Specialist:** Off-road",
+        "storageSlots": 0,
+        "roi": -5950,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115590,
@@ -4086,7 +4379,11 @@
         "costToRegister": "$4,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Inside a standalone garage in the corner of a field.\n**Collection:** Mudder #02\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $675\n**Cost to Register:** $4,750\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road"
+        "fullDescription": "**Location:** Inside a standalone garage in the corner of a field.\n**Collection:** Mudder #02\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $675\n**Cost to Register:** $4,750\n**Type:** Pickup\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 6\n**Body Condition:** Poor\n**Specialist:** Off-road",
+        "storageSlots": 6,
+        "roi": -4075,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115591,
@@ -4096,11 +4393,17 @@
         "access": "Key Cloner",
         "security": "Alarmed",
         "tracker": "Standard",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch3+",
         "accessStatus": "key_cloner_ch3",
-        "fullDescription": "**Location:** Parked in front of a blue house on Gelhorn Avenue.\n**Collection:** Driveshaft Famous #02\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Off-road\n**Era:** 2020s Current\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked in front of a blue house on Gellhorn Avenue.\n**Collection:** Driveshaft Famous #02\n**Access:** Key Cloner\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Off-road\n**Era:** 2020s Current\n**Seats:** 4\n**Storage:** 6\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 6,
+        "roi": null,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Locked until Ch 3+ (Key Cloner required)",
+        "accessNoteMs": "Dikunci sehingga Ch 3+ (perlukan Key Cloner)"
       },
       {
         "id": 1115592,
@@ -4110,11 +4413,15 @@
         "access": "Unlocked",
         "security": "Deactivated",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Docked at the north-eastern end of the Kolt & Associates-controlled Brooks Boatworks Docks.\n**Collection:** Patriot #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Powerboat\n**Era:** 2000s Modern\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Docked at the north-eastern end of the Kolt & Associates-controlled Brooks Boatworks Docks.\n**Collection:** Patriot #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Powerboat\n**Era:** 2000s Modern\n**Seats:** 3\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115593,
@@ -4124,11 +4431,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Inside a locked garage accessed from behind the stores.\n**Collection:** Pedal Power #03\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Bicycle\n**Era:** 2010s Current\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** Inside a locked garage accessed from behind the stores.\n**Collection:** Pedal Power #03\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Bicycle\n**Era:** 2010s Current\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115594,
@@ -4138,11 +4449,15 @@
         "access": "Locked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked outside Sarena's Bargain Store\n**Collection:** Leonida Man #23\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked outside Sarena's Bargain Store\n**Collection:** Leonida Man #23\n**Access:** Locked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Utility\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115595,
@@ -4152,11 +4467,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Leaning against a pole outside of Sarena's Bargain Store\n**Collection:** Pedal Power #01\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Bicycle\n**Era:** 2010s Current\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** None"
+        "fullDescription": "**Location:** Leaning against a pole outside of Sarena's Bargain Store\n**Collection:** Pedal Power #01\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Bicycle\n**Era:** 2010s Current\n**Seats:** 1\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** None",
+        "storageSlots": 0,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115596,
@@ -4170,7 +4489,11 @@
         "costToRegister": "$2,750",
         "earliestChapter": "ch2",
         "accessStatus": "moses_no_tracker",
-        "fullDescription": "**Location:** Parked in front of the She's All That beauty supply store on Chickweed Street.\n**Collection:** Girly Pop #15\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $750\n**Cost to Register:** $2,750\n**Type:** Coupe\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Parked in front of the She's All That beauty supply store on Chickweed Street.\n**Collection:** Girly Pop #15\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** None\n**Sell Value:** $750\n**Cost to Register:** $2,750\n**Type:** Coupe\n**Era:** 1980s Restored\n**Seats:** 2\n**Storage:** 4\n**Body Condition:** Top\n**Specialist:** Tuner",
+        "storageSlots": 4,
+        "roi": -2000,
+        "stealChapter": "ch2",
+        "registerChapter": "ch2"
       },
       {
         "id": 1115597,
@@ -4180,11 +4503,15 @@
         "access": "Unlocked",
         "security": "None",
         "tracker": "None",
-        "sellValue": "None",
-        "costToRegister": "None",
+        "sellValue": null,
+        "costToRegister": null,
         "earliestChapter": "ch2",
         "accessStatus": "accessible_ch2",
-        "fullDescription": "**Location:** Parked behind the stores on Orchard Avenue.\n**Collection:** Leonida Man #30\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None"
+        "fullDescription": "**Location:** Parked behind the stores on Orchard Avenue.\n**Collection:** Leonida Man #30\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** None\n**Cost to Register:** None\n**Type:** Scooter\n**Era:** 2000s Modern\n**Seats:** 1\n**Storage:** 4\n**Body Condition:** Scrap\n**Specialist:** None",
+        "storageSlots": 4,
+        "roi": null,
+        "stealChapter": "ch2",
+        "registerChapter": null
       },
       {
         "id": 1115598,
@@ -4198,7 +4525,13 @@
         "costToRegister": "$14,250",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Inside a garage at the raceway.\n**Collection:** Street Racer #05\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $3,725\n**Cost to Register:** $14,250\n**Type:** Coupe\n**Era:** 1990s Classic\n**Seats:** 1\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Inside a garage at the raceway.\n**Collection:** Street Racer #05\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $3,725\n**Cost to Register:** $14,250\n**Type:** Coupe\n**Era:** 1990s Classic\n**Seats:** 1\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner",
+        "storageSlots": 2,
+        "roi": -10525,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1115599,
@@ -4212,7 +4545,13 @@
         "costToRegister": "$11,250",
         "earliestChapter": "ch2_steal_ch3_reg",
         "accessStatus": "standard_tracker_ch3",
-        "fullDescription": "**Location:** Inside a garage at the raceway.\n**Collection:** Stock Car #05\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $2,925\n**Cost to Register:** $11,250\n**Type:** Muscle\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle"
+        "fullDescription": "**Location:** Inside a garage at the raceway.\n**Collection:** Stock Car #05\n**Access:** Locked\n**Security:** Alarmed\n**Tracker:** Standard\n**Sell Value:** $2,925\n**Cost to Register:** $11,250\n**Type:** Muscle\n**Era:** 2000s Modern\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Muscle",
+        "storageSlots": 2,
+        "roi": -8325,
+        "stealChapter": "ch2",
+        "registerChapter": "ch3",
+        "accessNoteEn": "Stealable in Ch 2 · Register in Ch 3 (Standard Tracker)",
+        "accessNoteMs": "Boleh curi Ch 2 · Daftar Ch 3 (Standard Tracker)"
       },
       {
         "id": 1115600,
@@ -4226,7 +4565,13 @@
         "costToRegister": "$21,650",
         "earliestChapter": "ch3+",
         "accessStatus": "scoop_ch3",
-        "fullDescription": "**Location:** Inside the yellow Scoop shipping container in the restricted shipping yard in the southwest of Draper Island.  Move the red shipping container out of the way using the big forklift nearby to gain access.  To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Throwback #02\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $$5,850\n**Cost to Register:** $$21,650\n**Type:** Muscle\n**Era:** 1950s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Hot Rods"
+        "fullDescription": "**Location:** Inside the yellow Scoop shipping container in the restricted shipping yard in the southwest of Draper Island. Move the red shipping container out of the way using the big forklift nearby to gain access. To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Throwback #02\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $5,850\n**Cost to Register:** $21,650\n**Type:** Muscle\n**Era:** 1950s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Hot Rods",
+        "storageSlots": 2,
+        "roi": -15800,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Locked inside Scoop container until Ch 3 (Cut-Off Tool · Meet the Heders Part 2).",
+        "accessNoteMs": "Dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool · Meet the Heders Part 2)."
       },
       {
         "id": 1115601,
@@ -4240,7 +4585,13 @@
         "costToRegister": "$6,150",
         "earliestChapter": "ch3+",
         "accessStatus": "scoop_ch3",
-        "fullDescription": "**Location:** Inside the yellow Scoop shipping container stacked up high on the blue shipping containers close to the train tracks in central Draper Island.  Position and then climb upon a big truck to get up to the container.  To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Retro #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $6,150\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** Chopper"
+        "fullDescription": "**Location:** Inside the yellow Scoop shipping container stacked up high on the blue shipping containers close to the train tracks in central Draper Island. Position and then climb upon a big truck to get up to the container. To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Retro #10\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $1,650\n**Cost to Register:** $6,150\n**Type:** Chopper\n**Era:** 2010s Modern\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Average\n**Specialist:** Chopper",
+        "storageSlots": 0,
+        "roi": -4500,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Tracker: None (registerable at Moses once opened), but locked inside Scoop container until Ch 3 (Cut-Off Tool).",
+        "accessNoteMs": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
       },
       {
         "id": 1115602,
@@ -4254,7 +4605,13 @@
         "costToRegister": "$4,750",
         "earliestChapter": "ch3+",
         "accessStatus": "scoop_ch3",
-        "fullDescription": "**Location:** Inside the yellow Scoop shipping container behind the house on the cul-de-sac off of Cavalry St in Port Gellhorn.  To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Leonida Man #19\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $925\n**Cost to Register:** $4,750\n**Type:** Coupe\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Inside the yellow Scoop shipping container behind the house on the cul-de-sac off of Cavalry St in Port Gellhorn. To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Leonida Man #19\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** None\n**Sell Value:** $925\n**Cost to Register:** $4,750\n**Type:** Coupe\n**Era:** 1980s Classic\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Average\n**Specialist:** Tuner",
+        "storageSlots": 2,
+        "roi": -3825,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Tracker: None (registerable at Moses once opened), but locked inside Scoop container until Ch 3 (Cut-Off Tool).",
+        "accessNoteMs": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
       },
       {
         "id": 1115603,
@@ -4268,7 +4625,13 @@
         "costToRegister": "$6,750",
         "earliestChapter": "ch3+",
         "accessStatus": "scoop_ch3",
-        "fullDescription": "**Location:** Inside the yellow Scoop shipping container in the walled enclosure next to the building in the northern part of [Gellhorn Raceway](https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091721) just south of Port Gellhorn.  To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Stock Car #3\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $1,850\n**Cost to Register:** $6,750\n**Type:** Coupe\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Tuner"
+        "fullDescription": "**Location:** Inside the yellow Scoop shipping container in the walled enclosure next to the building in the northern part of [Gellhorn Raceway](https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091721) just south of Port Gellhorn. To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** Stock Car #3\n**Access:** Unlocked\n**Security:** Deactivated\n**Tracker:** Standard\n**Sell Value:** $1,850\n**Cost to Register:** $6,750\n**Type:** Coupe\n**Era:** 1990s Restored\n**Seats:** 2\n**Storage:** 2\n**Body Condition:** Top\n**Specialist:** Tuner",
+        "storageSlots": 2,
+        "roi": -4900,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Locked inside Scoop container until Ch 3 (Cut-Off Tool · Meet the Heders Part 2).",
+        "accessNoteMs": "Dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool · Meet the Heders Part 2)."
       },
       {
         "id": 1115604,
@@ -4282,7 +4645,13 @@
         "costToRegister": "$4,650",
         "earliestChapter": "ch3+",
         "accessStatus": "scoop_ch3",
-        "fullDescription": "**Location:** Parked inside the yellow Scoop shipping container in the construction site just north of the Starlet Motel in Kelly County, east from Port Gellhorn.  To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** All-Terrain #3\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,300\n**Cost to Register:** $4,650\n**Type:** Quad Bike\n**Era:** 2010s Current\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Poor\n**Specialist:** Dirt Bikes"
+        "fullDescription": "**Location:** Parked inside the yellow Scoop shipping container in the construction site just north of the Starlet Motel in Kelly County, east from Port Gellhorn. To get inside the shipping container: //use the cut-off tool given in Chapter 3: Meet the Heders//\n**Collection:** All-Terrain #3\n**Access:** Unlocked\n**Security:** None\n**Tracker:** None\n**Sell Value:** $1,300\n**Cost to Register:** $4,650\n**Type:** Quad Bike\n**Era:** 2010s Current\n**Seats:** 2\n**Storage:** None\n**Body Condition:** Poor\n**Specialist:** Dirt Bikes",
+        "storageSlots": 0,
+        "roi": -3350,
+        "stealChapter": "ch3+",
+        "registerChapter": "ch3+",
+        "accessNoteEn": "Tracker: None (registerable at Moses once opened), but locked inside Scoop container until Ch 3 (Cut-Off Tool).",
+        "accessNoteMs": "Tracker: None (boleh daftar di Moses bila dibuka), tetapi dikunci dalam kontena Scoop sehingga Ch 3 (Cut-Off Tool)."
       }
     ]
   }

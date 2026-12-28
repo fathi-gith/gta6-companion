@@ -196,6 +196,7 @@ test('Storage handles corrupt localStorage and validates backup JSON round-trip'
   // Round-trip save + export + import
   recovered.completedIds = ['lucia_yacht_sunglasses', 'book_off_the_hook'];
   recovered.savingsAmount = 5000;
+  recovered.mosesSort = 'storage';
   recovered.customItems = [
     {
       id: 'custom_1',
@@ -207,12 +208,20 @@ test('Storage handles corrupt localStorage and validates backup JSON round-trip'
     }
   ];
   saveUserState(fakeStorage, recovered);
+  const reloaded = loadUserState(fakeStorage, 16);
+  assert.equal(reloaded.mosesSort, 'storage');
+
   const exported = exportBackupJson(recovered);
   const parsed = parseBackupJson(exported);
   assert.equal(parsed.ok, true);
   assert.deepEqual(parsed.state.completedIds, recovered.completedIds);
   assert.equal(parsed.state.savingsAmount, 5000);
+  assert.equal(parsed.state.mosesSort, 'storage');
   assert.equal(parsed.state.customItems.length, 1);
+
+  // Invalid mosesSort falls back to 'roi'
+  mem.set('leonida_companion_v1', JSON.stringify({ mosesSort: 'invalid_sort' }));
+  assert.equal(loadUserState(fakeStorage, 16).mosesSort, 'roi');
 
   // Rejects bad JSON or wrong schema
   assert.equal(parseBackupJson('not json').ok, false);
@@ -472,4 +481,41 @@ test('2-layer separation keeps companion missables safe from MapGenie Atlas over
   assert.equal(atlas.vehicleCatalog.ch2.length, 80);
   assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.accessStatus === 'scoop_ch3').length, 5);
   assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.accessStatus === 'key_cloner_ch3').length, 4);
+
+  // Data v5.1 hygiene checks: normalized null (keep tracker: "None"), Ch 4 reg, 1097626 Ch 3+, zero typos, mapgenieId dedupe
+  assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.sellValue === 'None').length, 0);
+  assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.costToRegister === 'None').length, 0);
+  assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.tracker === 'None').length, 59);
+  assert.equal(atlas.vehicleCatalog.ch2.find((v) => v.id === 1091144).registerChapter, 'ch4');
+  assert.equal(atlas.vehicleCatalog.ch2.find((v) => v.id === 1111270).registerChapter, 'ch4');
+  assert.equal(atlas.vehicleCatalog.ch2.find((v) => v.id === 1097626).earliestChapter, 'ch3+');
+  assert.equal(atlas.vehicleCatalog.ch2.find((v) => v.id === 1097626).registerChapter, null);
+  assert.equal(mCh2.vehicleGuide.ch3LockedSummary.find((v) => Number(v.id) === 1097626).registerChapter, null);
+  assert.equal(enPack.chapters.ch2.vehicleGuide.ch3LockedSummary.find((v) => Number(v.id) === 1097626).registerChapter, null);
+  assert.equal(db.chapters[0].missions.find((m) => m.order === 21).hasSpoiler, true);
+  const driveShaft1 = mCh2.items.find((i) => i.id === 'ch2_at_mag_driveshaft_1');
+  assert.equal(driveShaft1.earliestChapter, 'ch3+');
+  assert.equal(driveShaft1.accessStatus, 'scoop_ch3');
+  assert.equal(atlasEn.dataVersion, atlas.dataVersion);
+  for (const scoopId of [1115600, 1115601, 1115602, 1115603, 1115604]) {
+    const v = atlas.vehicleCatalog.ch2.find((x) => x.id === scoopId);
+    assert.equal(/ {2,}/.test(v.fullDescription || ''), false, `Double space left on Scoop ${scoopId}`);
+    assert.equal((v.fullDescription || '').includes('$$'), false, `Double dollar left on Scoop ${scoopId}`);
+  }
+  assert.equal(mCh2.vehicleGuide.mosesNoTrackerList.length, 24);
+  assert.ok(mCh2.vehicleGuide.mosesNoTrackerList[0].roi >= mCh2.vehicleGuide.mosesNoTrackerList[1].roi);
+
+  // mapgenieId dedupe blocks accidental duplicate atlas pin unless allowSharedPin is true
+  const dupAtlas = {
+    chapters: {
+      ch2: [
+        { id: 'dup_clunker', mapgenieId: '1099323', tabs: ['loot'], title: 'Dup Clunker' },
+        { id: 'shared_moses', mapgenieId: '1090285', allowSharedPin: true, tabs: ['loot'], title: 'Shared Moses' }
+      ]
+    }
+  };
+  const deduped = mergeAtlasOverlay(db, enPack, dupAtlas, null);
+  const dCh2 = deduped.db.chapters.find((c) => c.id === 'ch2');
+  assert.equal(dCh2.items.some((i) => i.id === 'dup_clunker'), false);
+  assert.equal(dCh2.items.some((i) => i.id === 'shared_moses'), true);
 });

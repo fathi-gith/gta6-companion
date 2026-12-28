@@ -1,6 +1,7 @@
 import { localizeChapter, localizeDbMetadata, normalizeLang, t } from './i18n.js';
 import {
   createDefaultUserState,
+  escapeHtml,
   evaluateSavings,
   getActiveChapter,
   getUnseenUpdateSummary,
@@ -627,6 +628,17 @@ function bindEvents() {
       return;
     }
 
+    if (e.target.closest('[data-toggle-moses-sort]')) {
+      userState.mosesSort = userState.mosesSort === 'storage' ? 'roi' : 'storage';
+      persistAndRender({ preserveScroll: true });
+      requestAnimationFrame(() => {
+        const btn = document.querySelector('[data-toggle-moses-sort]');
+        const acc = btn?.closest('details');
+        if (acc) acc.open = true;
+      });
+      return;
+    }
+
     if (e.target.closest('[data-open-updates]')) {
       renderUpdatesDialog(db, chapter, userState);
       openDialogAnimated(document.getElementById('updates-dialog'));
@@ -789,7 +801,7 @@ async function init() {
     registerServiceWorker();
   } catch (err) {
     const main = document.getElementById('main-content');
-    main.innerHTML = `<div class="empty-state">${t('ms', 'loadError')} (${err.message})</div>`;
+    main.innerHTML = `<div class="empty-state">${t('ms', 'loadError')} (${escapeHtml(err.message)})</div>`;
   }
 }
 

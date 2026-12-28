@@ -12,6 +12,7 @@ export function createDefaultUserState(defaultMissionOrder = 16) {
     activeTab: 'timeline',
     lootFilter: 'all',
     missionFilter: 'all',
+    mosesSort: 'roi',
     hideCompleted: false,
     lastSeenDataVersion: 1,
     dismissedNewIds: [],
@@ -45,9 +46,20 @@ export function mergeAtlasOverlay(rawDb, rawEn, atlasOverlay, atlasEn) {
     const atlasItems = atlasOverlay.chapters[ch.id];
     if (!Array.isArray(atlasItems) || atlasItems.length === 0) continue;
 
-    // Companion-owned items ALWAYS win on ID collision (sync never deletes or overwrites missables!)
+    // Companion-owned items ALWAYS win on ID or exact mapgenieId collision (sync never deletes or overwrites missables!)
     const companionIds = new Set((ch.items || []).map((i) => i.id));
-    const additions = atlasItems.filter((a) => a && a.id && !companionIds.has(a.id));
+    const companionExactPins = new Set(
+      (ch.items || [])
+        .filter((i) => i.mapgenieId && i.mapPinType !== 'nearby')
+        .map((i) => String(i.mapgenieId))
+    );
+    const additions = atlasItems.filter((a) => {
+      if (!a || !a.id || companionIds.has(a.id)) return false;
+      if (a.mapgenieId && !a.allowSharedPin && companionExactPins.has(String(a.mapgenieId))) {
+        return false;
+      }
+      return true;
+    });
     ch.items = [...(ch.items || []), ...additions];
 
     const enAdditions = atlasEn?.chapters?.[ch.id];
