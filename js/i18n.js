@@ -85,6 +85,8 @@ export const UI_STRINGS = {
     legendWhiteTitle: 'Putih',
     legendWhiteDesc: 'Drop · Hilang jika jatuh',
     quickRouteTitle: 'Laluan Pusingan Pantas 1 Trip (Sebelum Swamped)',
+    safeCodesTitle: 'Direktori Kod Peti Besi & Operasi ({count})',
+    vehicleGuideTitle: 'Hukum Besi Moses & Kereta No-Tracker ({count})',
     filterAll: 'Semua ({count})',
     filterWeapon: 'Senjata Unik',
     filterLoot: 'Loot & Stash',
@@ -266,6 +268,8 @@ export const UI_STRINGS = {
     legendWhiteTitle: 'White',
     legendWhiteDesc: 'Drop · Lost if dropped',
     quickRouteTitle: 'Fast 1-Trip Loot Route (Before Swamped)',
+    safeCodesTitle: 'Safe Codes & Illegal Ops Directory ({count})',
+    vehicleGuideTitle: 'Moses Iron Law & No-Tracker Cars ({count})',
     filterAll: 'All ({count})',
     filterWeapon: 'Unique Guns',
     filterLoot: 'Loot & Stashes',
@@ -393,6 +397,9 @@ export function localizeChapter(chapter, lang, enPack) {
     ...chapter,
     quickRouteTitle: overlay.quickRouteTitle || chapter.quickRouteTitle,
     prepMeta: overlay.prepMeta ? { ...(chapter.prepMeta || {}), ...overlay.prepMeta } : chapter.prepMeta,
+    safeCodesShortcut: overlay.safeCodesShortcut || chapter.safeCodesShortcut,
+    safeCodes: Array.isArray(overlay.safeCodes) ? overlay.safeCodes : chapter.safeCodes,
+    vehicleGuide: overlay.vehicleGuide || chapter.vehicleGuide,
     missions: (chapter.missions || []).map((m) => ({
       ...m,
       note: overlay.missionNotes?.[String(m.order)] ?? m.note

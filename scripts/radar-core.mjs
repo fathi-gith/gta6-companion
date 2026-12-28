@@ -1,5 +1,5 @@
 const ALLOWED_TABS = new Set(['timeline', 'loot', 'prep']);
-const ALLOWED_CONFIDENCE = new Set(['verified', 'speculation', 'patch']);
+const ALLOWED_CONFIDENCE = new Set(['verified', 'speculation', 'patch', 'critical', 'branching', 'disputed', 'false_alarm']);
 const ALLOWED_CUTOFF_TYPES = new Set(['during', 'before']);
 const ALLOWED_WEAPON_TIERS = new Set(['yellow', 'blue']);
 

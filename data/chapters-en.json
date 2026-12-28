@@ -1,16 +1,20 @@
 {
   "schemaVersion": 1,
   "lang": "en",
-  "lastVerified": "27 Dec 2026",
-  "patchBaseline": "Patch 1.003.000+",
+  "lastVerified": "28 Dec 2026",
+  "patchBaseline": "Patch 1.003.001+",
   "sources": [
-    "IGN",
     "PowerPyx",
     "GTABase",
     "MapGenie",
+    "Tracker.gg",
+    "IGN",
+    "Eurogamer",
+    "ConquestCapped",
+    "GAMES.GG",
+    "Rock Paper Shotgun",
     "Output Lag",
     "ESO",
-    "ConquestCapped",
     "Reddit Community (r/GTA6)"
   ],
   "chapters": {
@@ -302,249 +306,637 @@
       "platinumNote": "0 missable trophies for Platinum (confirmed by PowerPyx & community). Missing 1–2 Chapter 1 cosmetics won't lock you out of 100% or Platinum."
     },
     "ch2": {
-      "quickRouteTitle": "Fast 1-Trip Port Gellhorn Unique Weapons & Stash Route",
+      "quickRouteTitle": "Fast 1-Trip Port Gellhorn Unique Weapons & Ops Route",
       "prepMeta": {
         "heading": "Prep Before Checking Out",
         "savingsSection": "Vice City Fund Target ($15,000)",
         "carryOverBadge": "Ch 3 Move",
-        "booksSection": "Starlet Motel Magazines & Collectibles",
+        "booksSection": "5 Starlet Motel Interior Collectibles",
         "carryOverSection": "Carry-Over Matrix (Ch 2 → Ch 3)"
+      },
+      "safeCodesShortcut": "1-Minute Shortcut: At Brooks Boatworks (north Port Gellhorn), slip through the eastern fence gap → climb the gray building stairs → hold L2/LT on the wall map to auto-log codes for Brooks Boatworks, La Cascara Motel & Kingpin Bowling.",
+      "safeCodes": [
+        {
+          "location": "Delights Cabaret (Afternoon Delight)",
+          "region": "Port Gellhorn",
+          "code": "2008",
+          "loot": "$10,000 BuckMe (next day) + ~$1,800 cash."
+        },
+        {
+          "location": "Brooks Boatworks (Warehouse)",
+          "region": "N. Port Gellhorn · Kolt",
+          "code": "6823",
+          "loot": "Clunker 556, Smuggler Caracara (docks), wall map with 3 Kolt codes. (Office: screwdriver)"
+        },
+        {
+          "location": "La Cascara Motel",
+          "region": "Draper Bay · Kolt",
+          "code": "6969",
+          "loot": "Scrapper VF5C, Firebug Dominator ($2,950), ~$21.6k–$47.2k reported take."
+        },
+        {
+          "location": "Kingpin Bowling (Let's Go Bowling)",
+          "region": "US-9 S. Port Gellhorn · Kolt",
+          "code": "0300",
+          "loot": "Gutterball Moreland 850 (NE pool table), Luxury Watch (SE), NE safe. (Warning: some guides typo 0330!)"
+        },
+        {
+          "location": "Sunrise RV Park (Dock)",
+          "region": "Cottonmouth Lake · Kingfishers",
+          "code": "6769",
+          "loot": "Kingfishers Akulus revolver (Osprey RV). (Office: no code)"
+        },
+        {
+          "location": "Big Day Motel (Room 115)",
+          "region": "US-35 North Ambrosia",
+          "code": "4242",
+          "loot": "Stoner K17 MCD Auto Pistol + Quinton Allen (Silver) card."
+        },
+        {
+          "location": "Farm Fix Meth Lab",
+          "region": "N. Belville · East Ambrosia",
+          "code": "2121",
+          "loot": "Throttler Verro shotgun, Searing Zombie Bobber (reg $3,750 / sell $8,540). Easier after McKittrick Farm!"
+        },
+        {
+          "location": "Declasse '74 Vamos Shed",
+          "region": "NE Grayson · Moses #5",
+          "code": "2727",
+          "loot": "Moses car #5 ($4,200). Code is printed on the trailer sign."
+        },
+        {
+          "location": "Cottonmouth Lake Trailer",
+          "region": "Kelly County",
+          "code": "44017",
+          "loot": "Safe under microwave (wall postcard clue)."
+        },
+        {
+          "location": "Leonida Carrier Warehouse",
+          "region": "South Balsero (accessible)",
+          "code": "9256",
+          "loot": "GRX 556, Canis Gunrunner Kamacho, Crowex Octane 'Midas'. Check office laptop."
+        },
+        {
+          "location": "Nova Auto Junkyard",
+          "region": "Hamlet · M7",
+          "code": "7777",
+          "loot": "Marabunta Grande KZ-59, Albany Teniente Manana. Code on side-room wall."
+        },
+        {
+          "location": "Evergreen Cabin (Horse Monument)",
+          "region": "Lake Tallaloko · Post-Ch 2",
+          "code": "7304",
+          "loot": "Ritual room (opens post-Ch 2 → Tallaloko Knife + Beast Chino)."
+        },
+        {
+          "location": "June Warehouse",
+          "region": "Port Gellhorn · Kolt",
+          "code": "Screwdriver",
+          "loot": "Kolt & Associates Vatra, Truth & Justice Caracara, fleeing blue pill van."
+        },
+        {
+          "location": "Stash House (Gellhorn Ave)",
+          "region": "Port Gellhorn · Kolt",
+          "code": "Screwdriver",
+          "loot": "Kolt & Associates 556. Inside notebook holds Brooks Boatworks code."
+        },
+        {
+          "location": "Hog Stars Garage",
+          "region": "Ambrosia · Final Chapter",
+          "code": "No code",
+          "loot": "Final Chapter Shortstraw shotgun + Devil's Rope Gauntlet ($8,500)."
+        },
+        {
+          "location": "Avery Pawn / Pawn & Gun",
+          "region": "Port Gellhorn",
+          "code": "Randomised",
+          "loot": "Avery: green sticky note on staff-room calendar (shoot CCTV, not cloud). Pawn & Gun: back-left counter corner."
+        },
+        {
+          "location": "Prairie Court House",
+          "region": "Port Gellhorn (~80m NE Grill Seekers)",
+          "code": "Randomised",
+          "loot": "Green sticky note beside laptop / workbench."
+        },
+        {
+          "location": "Backroom Weed Front / Manatee / Irons",
+          "region": "Kelly County & Ambrosia",
+          "code": "None / Random",
+          "loot": "Backroom Weed Front (behind Pearl House Salon), Manatee Motel, Industrial Weed Grow, Irons Building Supply."
+        }
+      ],
+      "vehicleGuide": {
+        "ironLaw": "Moses' Iron Law: (1) Pay via BuckMe ONLY (deposit cash at an ATM first). (2) Must scan Tracker: None on WAiNK. (3) Never steal too close to Moses' shop or with a Wanted Level. (4) Respray BEFORE registering! Daily Driver grants Port Gellhorn Station Garage free (cheapest Vice City Real Estate garage disputed $4,000 vs $5,000).",
+        "cars": [
+          {
+            "name": "Andrew Node's Thrax",
+            "fee": "$70,000",
+            "location": "Starfish Island Mansion (10 No Flusher tags, code 8554013)",
+            "note": "Fastest hypercar (9.2 speed)."
+          },
+          {
+            "name": "Purple Drank / Royal Ruby Emerus",
+            "fee": "$29,900",
+            "location": "Chatfield Storage (Waxman) / Vespucci Mansion",
+            "note": "No-tracker supercar. Disputed: Moses won't buy & not all saves accept free slot."
+          },
+          {
+            "name": "Pegassi Charred Toros",
+            "fee": "$8,950",
+            "location": "San4San front lot, La Perle",
+            "note": "Fastest SUV (4 seats, 6 slots, sells ~$22,800). DO NOT repaint or the charred finish disappears!"
+          },
+          {
+            "name": "Devil's Rope Gauntlet",
+            "fee": "$8,500",
+            "location": "Hog Stars Garage, Ambrosia",
+            "note": "Supercar pace (8.3) + nitro. Final Chapter MC stronghold."
+          },
+          {
+            "name": "Outlaw (base)",
+            "fee": "$8,150",
+            "location": "South Kelly County",
+            "note": "8.4 off-road handling (best standard)."
+          },
+          {
+            "name": "Declasse Burrito '98",
+            "fee": "$8,000",
+            "location": "Port Gellhorn street spawn",
+            "note": "10 storage slots (biggest loot hauler)."
+          },
+          {
+            "name": "Black Moth Kamacho",
+            "fee": "$6,700",
+            "location": "La Polilla Negra, Watson Bay",
+            "note": "6 seats, 6 slots, supports ATM winch. Grab before local missions activate (despawn risk)."
+          },
+          {
+            "name": "Red Hot Hustler",
+            "fee": "$6,500",
+            "location": "Beachfront hotel, SW Capri",
+            "note": "Requires Slim Jim."
+          },
+          {
+            "name": "Truth & Justice Caracara",
+            "fee": "$5,550",
+            "location": "June Warehouse yard, Port Gellhorn",
+            "note": "Strong off-road pickup right near Moses."
+          },
+          {
+            "name": "Smuggler Caracara",
+            "fee": "~$5,550",
+            "location": "Brooks Boatworks docks, N. Port Gellhorn",
+            "note": "Unlocked — no Slim Jim needed."
+          },
+          {
+            "name": "Nightlight Schafter",
+            "fee": "$3,650",
+            "location": "Casa Guardia, Little Cuba",
+            "note": "Fast sedan (7.3) + nitro, 4 slots."
+          },
+          {
+            "name": "Firebug Dominator",
+            "fee": "$2,950",
+            "location": "La Cascara Motel, Port Gellhorn",
+            "note": "Supercharger + nitro bargain to replace early slow cars."
+          },
+          {
+            "name": "Searing Zombie Bobber",
+            "fee": "$3,750",
+            "location": "Farm Fix Meth Lab (ground floor)",
+            "note": "Sells for $8,540 (net profit flip)."
+          },
+          {
+            "name": "Emperor Moses' Sultan",
+            "fee": "~$1,600",
+            "location": "Garage beside Moses",
+            "note": "Reward after completing all 6 Moses vehicle jobs."
+          },
+          {
+            "name": "Sal's Chino (JDGMNT)",
+            "fee": "Free",
+            "location": "One For the Road reward",
+            "note": "Free keys / drive right out."
+          }
+        ],
+        "extraNote": "Extra Kelly County visual standouts (fee unconfirmed): Acid Youga (near Gellhorn Raceway), Circles of Hell Youga (Gellhorn Ave Satanist house), Busted Cheater Rebel (Port Gellhorn), Sludge Wraith Injection (Thrillbilly Mud Club), Ghost Cruiser (Port Gellhorn roadside memorial), Glacier Erode, Naughty Boy & Big Game Airboat (Buckskin Swamp). Note: Blue Drake Penumbra inside SCOOP container needs Ch 3 Cut-Off Tool."
       },
       "missionNotes": {
         "1": "Chapter 2 begins in Port Gellhorn at the Starlet Motel.",
-        "3": "Linda demands motel rent ($900 early / $1,080 late) & holds Lucia's gold necklace as collateral.",
-        "6": "Unlocks Moses' car theft deliveries & the Slim Jim tool.",
-        "11": "Pay rent to Linda at the motel front desk to recover Lucia's necklace.",
-        "12": "Unlocks Dunk as a stolen goods fence (Dunk's Trailer).",
-        "15": "Unlocks free character switching between Lucia & Jason.",
-        "16": "Gather at least $15,000 to relocate to Vice City.",
-        "17": "Delights Cabaret robbery — includes office safe code & Jason's backstage choice.",
-        "18": "POINT OF NO RETURN: Starlet Motel bathroom door ('Move to Vice City'). Make a Manual Save first!"
+        "2": "Early Lucia story mission. (Overnight Charges, Play Nurse & New Look run in parallel via Story Log.)",
+        "3": "RENT TRAP: See Linda (Overnight Charges) FIRST before shopping = $900 (shopping first raises it to $1,080!).",
+        "4": "Timed Scene: Head straight back to Delights Cabaret (~3 PM / ~6 PM same evening) to cheer Vicki on stage.",
+        "5": "Unlocks Slim Jim tool + 1st free vehicle registration at Moses' shop.",
+        "6": "Unlocks free Port Gellhorn Station Garage, Vice City Real Estate app, and Moses' 6-car steal chain ($18,610+).",
+        "7": "HARD MISSABLE: Loot Dr. Bill's corpse ($1,145) before heading to find Dunk! Unlocks Dunk as a fence.",
+        "8": "Jason recovers. CUTOFF: Daily Play Nurse visits (relationship boost) end here!",
+        "9": "BIGGEST CH 2 UNLOCK: Character switch (D-Pad Right + R1/RB), $100,000 BuckMe cap, 20% RydeMe discount, $15,000 goal, Veteran Hunted & Missing Person finale.",
+        "10": "BRANCHING: Help vs Don't Help (safe code 2008; same payout $10,000 BuckMe + ~$1,800 cash).",
+        "11": "Billy side job ($2,500 1st / $1,250 2nd). False Alarm: not missable (reopens once early Ch 3 heat cools).",
+        "12": "Billy side job ($2,000 + Highwayman Sanchez). Not missable.",
+        "13": "HARD PoNR: Interact with Starlet Motel bathroom door after $15,000. Pull personal cars from impound & make a Manual Save first!"
       },
       "quickRoute": {
         "1": {
           "place": "Starlet Motel (US-183)",
-          "action": "Read both magazines (Help Me Help You Help Me & Children of Wizard Wang), sweep the 3 motel card spots, grab Lucia's poolside hairstyle, and help Wyman rev his Dominator in the lot."
+          "action": "See Linda FIRST ($900), sweep 2 magazines + 3 interior cards, pet 3 motel cats, use poolside weights (Lucia), grab Lucia's poolside hairstyle, and help Wyman tune his Dominator."
         },
         "2": {
-          "place": "Kingpin Bowling & Pawn & Gun (South Port Gellhorn)",
-          "action": "Raid the Kolt & Associates op at Kingpin Bowling for Gutterball Moreland 850 on the pool table + office safe, then stop by Pawn & Gun ($1,790) for Basher Gorse 425."
+          "place": "Brooks Boatworks (1-Minute Shortcut)",
+          "action": "Slip through east fence gap → climb gray building stairs to read the wall map (logs 6823, 6969, 0300!), grab Clunker 556 & unlocked Smuggler Caracara."
         },
         "3": {
-          "place": "June Warehouse & Tanglewood Ln (Dunk's Trailer)",
-          "action": "Grab Kolt & Associates Vatra in south June Warehouse, then visit Tanglewood Ln to shoot down the hanging couch & sit on it for Couch Potato Mustang .357."
+          "place": "Stash House → June Warehouse → Tanglewood Ln",
+          "action": "Grab Kolt 556 (Stash House), Kolt Vatra (June Warehouse), then shoot down the hanging couch across from Dunk's Trailer for Couch Potato Mustang .357."
         },
         "4": {
-          "place": "La Cascara Motel & Shrewsbury Drifter (Port Gellhorn Beach)",
-          "action": "Pick up Scrapper VF5C in the top-floor NW room of abandoned La Cascara Motel, and visit Shrewsbury Drifter ($2,420) if you want Darknite Drifter."
+          "place": "La Cascara Motel → Kingpin Bowling → Gun Stores",
+          "action": "Grab Scrapper VF5C (6969) & Firebug Dominator ($2,950). IMPORTANT: Finish One For the Road BEFORE raiding Kingpin Bowling (0300, Gutterball Moreland 850)!"
         },
         "5": {
-          "place": "Brooks Boatworks → North Kelly County",
-          "action": "Grab Clunker 556 on the 2nd floor of the shack at Brooks Boatworks, then finish at the western North Kelly County campsite (eat on the carved wooden throne) for Hellspawn Comshot 12."
+          "place": "Ambrosia & North Kelly (Night / Solo)",
+          "action": "Grab Stoner K17 MCD (Big Day Motel #115, 4242), Throttler Verro (Farm Fix Meth Lab, 2121), Jack Sheepe .38 (Biff's), and run Circles of Hell + UFO Abduction SOLO at night!"
         }
       },
       "items": {
-        "ch2_linda_rent_necklace": {
-          "title": "Pay Linda's Rent & Recover Lucia's Necklace",
-          "windowLabel": "After #3 Overnight Charges · Before #18 Checking Out",
-          "summary": "See Linda immediately ($900; rises to $1,080 if delayed) and pay rent at the motel reception desk as Lucia to permanently get her gold necklace back.",
-          "details": "Leaving Chapter 2 without settling up with Linda locks out this direct front-desk recovery interaction.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Starlet Motel front desk, US-183 Port Gellhorn (nearby pin at motel reception)"
+        "ch2_missing_tourists": {
+          "title": "Gellhorn's Missing Tourists → Missing Person (Alvan West)",
+          "windowLabel": "MUST FINISH IN CH 2 · Avoid Ch 3 Soft-Lock Bug",
+          "summary": "Starlet Motel poster → warehouse across from Moses (crawl right hole, 3 photos) → 3 bodies (Report Body) → wait after #9 Coffee Break → final meeting.",
+          "details": "CRITICAL BUG: Finishing the final meeting in early Ch 3 reportedly triggers a permanent soft-lock (Jason greyed out forever!). BRANCHING: Go ALONE → kidnapped to Abandoned Mine near Dawson Dam → 3 UNIQUE WEAPONS (Island Poacher FF-50, Mahi Nipper .38, Mason & Keen Longshot). Go TOGETHER (as Jason) → Alvan West's glasses (no cash reward).",
+          "confidenceLabel": "CRITICAL BUG + BRANCHING",
+          "mapHint": "Starlet Motel poster → warehouse across from Moses' shop (nearby pin at Moses)"
+        },
+        "ch2_overnight_charges_linda": {
+          "title": "Overnight Charges → See Linda FIRST & Recover Lucia's Necklace",
+          "windowLabel": "BEFORE #3 Just Moved In · Timed Penalty",
+          "summary": "See Linda at the Starlet Motel desk BEFORE shopping for Just Moved In: rent is only $900. Shopping first sends Linda to Room 06 and raises it to $1,080 (+10% late, +10% visit)!",
+          "details": "Pay using pocket cash (withdraw from ATM) during Behind on Payments to reclaim Lucia's gold necklace. Note: Your $5,000 Family Savings from Ch 1 CANNOT be withdrawn.",
+          "confidenceLabel": "Timed Penalty",
+          "mapHint": "Starlet Motel front desk, US-183 Port Gellhorn (nearby pin at reception)"
+        },
+        "ch2_girls_trip_vicki": {
+          "title": "Girls' Trip → Return to Delights Cabaret & Cheer Vicki",
+          "windowLabel": "AFTER #4 Girls' Trip (~3 PM / ~6 PM Same Day)",
+          "summary": "Head straight back to Delights Cabaret right after Girls' Trip (players report ~3 PM immediately after or ~6 PM same evening) to cheer Vicki on the main stage.",
+          "details": "Timed scene (won't affect 100%, but missable unique moment if you skip ahead).",
+          "confidenceLabel": "Scene / Timed",
+          "mapHint": "Delights Cabaret, Port Gellhorn"
+        },
+        "ch2_new_look_hair": {
+          "title": "New Look (Pearl House): Dye Color ONLY, Don't Cut!",
+          "windowLabel": "Story Log Errand · Temp Cosmetic",
+          "summary": "Change hair color only (e.g. Jet Black $35) instead of cutting (Wavy Ponytail $52–$95) — none of the 18 salons resell Lucia's original long hairstyle.",
+          "details": "Reality check: In Ch 3 (Peach!), a mandatory cutscene cuts Lucia's hair into a bob anyway — so this preserves her original long hair throughout Ch 2 into early Ch 3.",
+          "confidenceLabel": "Temp Cosmetic",
+          "mapHint": "Pearl House Hair Salon, south Port Gellhorn"
+        },
+        "ch2_slam_dunk_dr_bill": {
+          "title": "Slam Dunk: Loot Dr. Bill's Corpse ($1,145) Before Leaving!",
+          "spoilerMaskTitle": "Mission #7 — $1,145 Corpse Loot (Hard Missable)",
+          "windowLabel": "DURING #7 Slam Dunk · Hard Missable",
+          "summary": "Right after Kolt & Associates shoot Dr. Bill, loot his body (Triangle / Y) for $1,145 BEFORE heading off to find Dunk.",
+          "details": "Skipping this permanently loses the $1,145 loot for this playthrough.",
+          "confidenceLabel": "HARD MISSABLE"
+        },
+        "ch2_play_nurse": {
+          "title": "Play Nurse: Visit Jason Every End of Day (Pink Icon)",
+          "windowLabel": "BEFORE #8 Breakfast Run · Hard Missable",
+          "summary": "Check in on Jason as Lucia at the Starlet Motel every evening (pink icon) before he recovers in Breakfast Run for a relationship boost.",
+          "details": "Permanently ends once #8 Breakfast Run begins.",
+          "confidenceLabel": "HARD MISSABLE",
+          "mapHint": "Starlet Motel room, US-183 Port Gellhorn (nearby pin at Starlet Motel)"
+        },
+        "ch2_kyle_strawberry": {
+          "title": "Kyle's Mutated Strawberry (+Permanent Max Stamina!)",
+          "windowLabel": "McKittrick Farm · HARD MISSABLE (STAT!)",
+          "summary": "Grab the Pilot Wanted flyer at Starlet Motel reception/cafeteria → crop dust & chemical van for Kyle → EAT the strawberry he hands you immediately (+Permanent Max Stamina!).",
+          "details": "WARNING: Do NOT refuse or drop it — the Eat prompt can glitch out permanently! Usually applies to the active character only. Bonus: finishing this makes raiding Farm Fix Meth Lab (code 2121) much easier!",
+          "confidenceLabel": "HARD MISSABLE · STAT",
+          "mapHint": "Pilot Wanted flyer at Starlet Motel → McKittrick Farm, Frogswater (nearby pin at Kyle's airstrip)"
         },
         "ch2_wyman_dominator": {
-          "title": "Help Wyman Tune '67 Dominator (Permanent Focus Buff)",
-          "windowLabel": "Starlet Motel Parking Lot · Before #18 Checking Out",
-          "summary": "Find mechanic Wyman in the Starlet Motel parking lot and help with his throttle test — hold the gauge in the pink zone as he directs.",
-          "details": "Reward: permanent Focus stat boost + $50 via BuckMe. Permanently missable once you leave Starlet Motel during Checking Out.",
+          "title": "Wyman's Car (Motel Lot → Focus Boost + $50)",
+          "windowLabel": "Starlet Motel Parking Lot · Before #13 Checking Out",
+          "summary": "Meet Wyman in the Starlet Motel lot and hold the throttle as instructed for a Focus boost + $50 BuckMe and to open the Thrillbillies lead.",
+          "details": "Permanently disappears once Starlet Motel closes in Checking Out.",
+          "confidenceLabel": "HARD MISSABLE",
+          "mapHint": "Starlet Motel outside parking lot, US-183 (nearby pin at Starlet Motel)"
+        },
+        "ch2_three_motel_cats": {
+          "title": "Three Motel Cats (Focus & Criminal Profile)",
+          "windowLabel": "Around Starlet Motel · Before #13 Checking Out",
+          "summary": "Find and interact with all three cats around the Starlet Motel grounds for a Focus boost, Focus progress & Criminal Profile credit.",
+          "details": "Permanently inaccessible after leaving Starlet Motel.",
+          "confidenceLabel": "HARD MISSABLE",
+          "mapHint": "Around Starlet Motel grounds, US-183 (nearby pin at Starlet Motel)"
+        },
+        "ch2_poolside_weights": {
+          "title": "Poolside Weights (Train Lucia's Strength / HP)",
+          "windowLabel": "Starlet Motel Pool · Before #13 Checking Out",
+          "summary": "Use the weights by the Starlet Motel pool to train Lucia's Strength / HP before leaving the motel.",
+          "details": "Poolside gym access ends after Checking Out.",
+          "confidenceLabel": "HARD MISSABLE",
+          "mapHint": "Beside the front pool of Starlet Motel, US-183 (nearby pin at motel pool)"
+        },
+        "ch2_ue_mud_club": {
+          "title": "UE Mud Club Prompt ('67 Dominator Buggy — Ultimate Edition)",
+          "windowLabel": "Ultimate Edition Only · Before #13 Checking Out",
+          "summary": "Ultimate Edition owners: trigger the Mud Club prompt at Starlet Motel to unlock the '67 Vapid Dominator Buggy (Paradise Garage, Watson Bay) & Classic Car restoration chain.",
+          "details": "Marked optional so it never blocks 100% progress for Standard Edition players.",
+          "confidenceLabel": "HARD MISSABLE (UE)",
+          "mapHint": "Starlet Motel, US-183 Port Gellhorn (Ultimate Edition owners only)"
+        },
+        "ch2_moses_6_cars": {
+          "title": "Steal Vehicles for Moses (6 Cars = $18,610+ & Sultan)",
+          "windowLabel": "After #6 Daily Driver · Fixed Order",
+          "summary": "1) Yosemite 1500 ($1,850, Bastion St) → 2) Futo '85 ($1,500, Draper Island) → 3) Hellion '95 ($1,400, Orchard Ave) → 4) BF Bandito '77 ($3,350, Buckskin Swamp) → 5) Vamos '74 ($4,200, NE Grayson, shed code 2727) → 6) Western Nightblade ($6,310, Ambrosia).",
+          "details": "VERIFIED GTABase EXPLOIT: Park BF Bandito '77 near Buckskin Swamp → use nearby Meditation Spot → a 2nd Bandito spawns → deliver both (+~$3,185 extra!). Final reward: Emperor Moses' Sultan (~$1,600 register).",
+          "copyCodeLabel": "Vamos '74 Shed Keypad Code (Car #5)",
           "confidenceLabel": "Verified",
-          "mapHint": "Outside parking lot of Starlet Motel, US-183 (nearby pin at Starlet Motel)"
+          "mapHint": "Moses' auto shop, Port Gellhorn (Vamos #5 shed code: 2727 in NE Grayson)"
+        },
+        "ch2_one_for_the_road": {
+          "title": "One For the Road (Hidden Event → Free Sal's Chino)",
+          "windowLabel": "SOLO · Requirement: Kingpin Bowling NOT Greyed Out!",
+          "summary": "Cruise main road in south Port Gellhorn (near Lewis St. / Park Mall) SOLO and listen for gunfire. Help Sal → Ammu-Nation → raid Kingpin Bowling → drive him home.",
+          "details": "HIDDEN CONDITION (PowerPyx): Kingpin Bowling MUST NOT be greyed out (recently raided), otherwise the event won't spawn! Reward: Sal's Chino (JDGMNT plate, free!).",
+          "confidenceLabel": "Hidden Event",
+          "mapHint": "South Port Gellhorn main road near Lewis St. / Park Mall (nearby pin at Kingpin Bowling)"
+        },
+        "ch2_veteran_hunted": {
+          "title": "Veteran Hunted (Meet Bret → Killtelligence SM-69)",
+          "windowLabel": "After #9 Coffee Break · JASON SOLO",
+          "summary": "After Coffee Break, Jason alone receives a text from Bret Vogel — head solo to the cabin in north Lummox County (Mount Kalaga).",
+          "details": "Reward: $500 BuckMe + unique Killtelligence SM-69 + unlocks 15 hunting target decks.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Cabin in north Lummox County, Mount Kalaga (wait for Bret Vogel text as Jason)"
         },
         "ch2_afternoon_delight": {
-          "title": "Afternoon Delight: Safe Code 2008 & Jason Stage Choice",
-          "spoilerMaskTitle": "Mission #17 — Safe Code & Backstage Choice (Missable)",
-          "windowLabel": "DURING #17 Afternoon Delight",
-          "summary": "Backstage at Delights Cabaret, choose 'Help' when Mario asks Jason to perform on stage to keep cover & avoid a messy shootout, then enter 2008 on Frankie Delight's office safe.",
-          "details": "Vicki texts safe code 2008 right before the heist (cash payout from Vicki is identical either way, but choosing 'Help' unlocks unique stage dialogue/outfit and cleaner stealth).",
-          "copyCodeLabel": "Frankie's Office Safe Code",
-          "confidenceLabel": "Verified"
+          "title": "Afternoon Delight: Help vs Don't Help & Safe Code 2008",
+          "spoilerMaskTitle": "Mission #10 — Backstage Branching Choice & Safe Code",
+          "windowLabel": "DURING #10 Afternoon Delight · BRANCHING",
+          "summary": "HELP: Jason dances with Mario/Lucky (extra cutscene + calmer cops/bikers + mandatory new clothes + drive yourself to Vicki). DON'T HELP: Shoot ceiling, immediate heavy shootout, skips buying clothes (spawns straight at pier).",
+          "details": "Both routes use safe code 2008 in Frankie Delight's office and give the SAME payout: $10,000 BuckMe (next day) + ~$1,800 cash.",
+          "copyCodeLabel": "Delights Cabaret Safe Code",
+          "confidenceLabel": "BRANCHING",
+          "mapHint": "Delights Cabaret, Port Gellhorn"
         },
         "ch2_checking_out_ambush": {
-          "title": "Checking Out: Motel Ambush & Bed Shotgun",
-          "spoilerMaskTitle": "Mission #18 (Point of No Return) — Ambush Weapon & Final Warning",
-          "windowLabel": "DURING #18 Checking Out",
-          "summary": "Right as the ambush kicks off inside the Starlet Motel room, grab the shotgun off the bed before fighting your way out.",
-          "details": "Make sure you created a separate Manual Save before interacting with the bathroom door ('Move to Vice City'), since Starlet Motel permanently closes as a safehouse afterward.",
-          "confidenceLabel": "Verified"
+          "title": "Checking Out: Pull Impound Cars + Motel Bed Shotgun",
+          "spoilerMaskTitle": "Mission #13 (Hard PoNR) — Final Warning & Room Shotgun",
+          "windowLabel": "DURING #13 Checking Out · HARD PoNR",
+          "summary": "BEFORE touching the bathroom door: pull personal vehicles out of Port Gellhorn impound lot & create a Manual Save. DURING the ambush: grab the shotgun on the motel bed!",
+          "details": "Starlet Motel locks permanently as a safehouse afterward (Port Gellhorn is only \"too hot\" briefly and reopens early in Chapter 3).",
+          "confidenceLabel": "HARD PoNR"
         },
-        "ch2_arthur_morgan_hat": {
-          "title": "Arthur Morgan's Hat — RDR2 Easter Egg (Yard Sale)",
-          "windowLabel": "Orchard Ave · Port Gellhorn",
-          "summary": "Look for a yard sale event (marked by balloons & signs) on Orchard Avenue in south Port Gellhorn and buy the 'Genuine Cowboy Hat' ($5–$35) for Jason & Lucia's wardrobe.",
-          "details": "Reddit players also report a backup spawn on the roof near the Waning Sands mini-golf general store if you miss the yard sale.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Orchard Avenue, south Port Gellhorn (look for yard sale balloons & tables)"
+        "ch2_circles_of_hell": {
+          "title": "Circles of Hell (DOOM Homage → Max Health + Hellspawn 12)",
+          "windowLabel": "SOLO Night (~22:00–04:00) · Permanent Max Health!",
+          "summary": "Yellow corner house on Gellhorn Ave (north of Kolt Stash House) — go SOLO at night (bringing partner closes the garage!). Praise Beelzebub & Dave's song → van → stare at campfire → kill exploding goats/demons until Satan bar fills.",
+          "details": "CRITICAL: You MUST MANUALLY pick up Hellspawn Comshot 12 beside the wooden throne after waking up (does NOT auto-enter inventory!). Other rewards: Permanent Max Health, Circles of Hell top, demon tattoos & Circles of Hell Youga.",
+          "confidenceLabel": "Permanent Stat + Unique",
+          "mapHint": "Start at yellow corner house on Gellhorn Ave (~22:00–04:00 SOLO); exact pin on Hellspawn Comshot 12 pickup at wooden throne"
         },
-        "ch2_missing_tourists": {
-          "title": "Mystery Sidequest: Gellhorn's Missing Tourists",
-          "windowLabel": "Port Gellhorn Serial Killer Mystery",
-          "summary": "Inspect missing tourist posters around Port Gellhorn motels and creepy phone gallery clues (junkyard & tree spots) to uncover the serial killer's hidden trophy room.",
-          "details": "Best wrapped up while freely exploring Port Gellhorn during Chapter 2.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Missing posters around Port Gellhorn motels & outskirts"
+        "ch2_ufo_abduction": {
+          "title": "UFO Abduction (Permanent Health, Stamina & Focus!)",
+          "windowLabel": "SOLO ~22:00+ (Most Reliable 02:00 AM+) · 3 Permanent Stats",
+          "summary": "Quiet back road east of Port Gellhorn / NW Starlet Motel (SOLO, ~02:00 AM+) → flashing abandoned car → rescue woman → try car → abducted by UFO!",
+          "details": "Sleep several nights (same character) for mothership dream → unlocks alien base south of Hamlet (keypad code is unique per save!). Bonus sighting: climb ladder behind homemade shuttle house west of Ambrosia after 02:00 AM.",
+          "confidenceLabel": "Permanent 3 Stats!",
+          "mapHint": "Quiet back road east of Port Gellhorn / NW Starlet Motel (SOLO after 02:00 AM)"
         },
         "ch2_clunker_556": {
-          "title": "Clunker 556 Carbine Rifle (Unique Weapon)",
-          "windowLabel": "Brooks Boatworks · Illegal Operation",
-          "summary": "Permanent unique assault rifle (Yellow — kept forever for Jason & Lucia) on the 2nd floor of a shack inside the Brooks Boatworks gang compound in Port Gellhorn.",
-          "details": "High-security Kolt & Associates Illegal Operation — also features an Office Safe and Warehouse Safe nearby.",
+          "title": "Clunker 556 Carbine Rifle + Wall Map Code Shortcut",
+          "windowLabel": "Brooks Boatworks · Warehouse Code 6823",
+          "summary": "Permanent unique assault rifle (Yellow) on the 2nd floor of a shack inside Brooks Boatworks, north Port Gellhorn. Grab the unlocked Smuggler Caracara at the docks too!",
+          "details": "1-MINUTE SHORTCUT: Slip through eastern fence gap → climb gray building stairs → hold L2/LT on wall map to log codes for Brooks Boatworks (6823), La Cascara (6969) & Kingpin Bowling (0300).",
+          "copyCodeLabel": "Brooks Boatworks Warehouse Safe Code",
           "confidenceLabel": "Verified",
-          "mapHint": "2nd floor of shack in Brooks Boatworks compound, Port Gellhorn"
+          "mapHint": "2nd floor of shack in Brooks Boatworks compound, north Port Gellhorn"
         },
         "ch2_gutterball_moreland": {
           "title": "Gutterball Moreland 850 (Unique Shotgun)",
-          "windowLabel": "Kingpin Bowling · Illegal Operation",
-          "summary": "Custom blue-and-black ombre pump shotgun with bowling pin decal — found in a weapon case on top of the pool table in Kingpin Bowling's NE arcade area.",
-          "details": "Located at the abandoned Kingpin Bowling alley off US-9 in south Port Gellhorn (also has an Office Safe).",
+          "windowLabel": "Kingpin Bowling · Safe Code 0300",
+          "summary": "Custom blue-black bowling pin pump shotgun on the NE arcade pool table at Kingpin Bowling, off US-9 south Port Gellhorn. Also has Luxury Watch (SE room) & NE safe.",
+          "details": "Verified safe code: 0300 (watch out — several guides typo 0330!). Tip: Complete One For the Road FIRST before raiding here so Kingpin Bowling stays active.",
+          "copyCodeLabel": "Kingpin Bowling NE Safe Code",
           "confidenceLabel": "Verified",
-          "mapHint": "Pool table in NE arcade area of abandoned Kingpin Bowling, off US-9 Port Gellhorn"
+          "mapHint": "NE arcade pool table inside abandoned Kingpin Bowling, off US-9 Port Gellhorn"
         },
         "ch2_couch_potato_357": {
           "title": "Couch Potato Mustang .357 (Unique Revolver)",
-          "windowLabel": "Tanglewood Ln · Near Dunk's Trailer",
-          "summary": "Spot the couch hanging from a tree outside a mobile home off Tanglewood Ln — shoot the ropes and sit on the couch to unlock this unique revolver!",
-          "details": "Right next to Dunk's Trailer, making it easy to grab while dropping off stolen loot.",
+          "windowLabel": "Tanglewood Ln · Across from Dunk's Trailer",
+          "summary": "Find the couch hanging from a tree on Tanglewood Ln (across from Dunk's Trailer) — shoot the ropes and sit on the couch to unlock this unique revolver!",
+          "details": "Easy to grab right while fencing loot to Dunk.",
           "confidenceLabel": "Verified",
-          "mapHint": "Hanging couch in tree off Tanglewood Ln (near Dunk's Trailer), Port Gellhorn"
+          "mapHint": "Hanging couch in tree on Tanglewood Ln (across from Dunk's Trailer), Port Gellhorn"
         },
         "ch2_scrapper_vf5c": {
-          "title": "Scrapper VF5C Compact Military SMG (Unique Weapon)",
-          "windowLabel": "La Cascara Motel · Port Gellhorn Beach",
-          "summary": "Permanent unique compact SMG (great for drive-bys) inside a top-floor NW room of the abandoned La Cascara Motel on Port Gellhorn beach.",
-          "details": "High-security Kolt & Associates Illegal Operation — also check the Lieutenant Room Safe upstairs.",
+          "title": "Scrapper VF5C Compact Military SMG + Firebug Dominator",
+          "windowLabel": "La Cascara Motel · Safe Code 6969",
+          "summary": "Permanent unique compact SMG (great for drive-bys) in the top-floor NW room of abandoned La Cascara Motel, Draper Bay. Reported take ~$21.6k–$47.2k!",
+          "details": "Also spawns the Firebug Dominator ($2,950 Moses registration — cheapest supercharger + nitro upgrade early in Ch 2).",
+          "copyCodeLabel": "La Cascara Motel Safe Code",
           "confidenceLabel": "Verified",
-          "mapHint": "Top-floor NW room of abandoned La Cascara Motel on Port Gellhorn beach"
+          "mapHint": "Top-floor NW room of abandoned La Cascara Motel, Draper Bay, Port Gellhorn"
         },
         "ch2_kolt_vatra": {
           "title": "Kolt & Associates Vatra Heavy SMG (Unique Weapon)",
-          "windowLabel": "June Warehouse · Illegal Operation",
-          "summary": "Unique heavy SMG in a weapon case inside the south section of June Warehouse off US-9 and Glenwood Ave in Port Gellhorn.",
-          "details": "Also houses the June Warehouse Safe inside the same compound.",
+          "windowLabel": "June Warehouse · Screwdriver Safe",
+          "summary": "Unique heavy SMG in a case inside the south section of June Warehouse off US-9 & Glenwood Ave, Port Gellhorn.",
+          "details": "Also features Truth & Justice Caracara ($5,550 register) in the yard and a fleeing blue pill van.",
           "confidenceLabel": "Verified",
           "mapHint": "South interior of June Warehouse, off US-9 & Glenwood Ave, Port Gellhorn"
         },
-        "ch2_hellspawn_comshot": {
-          "title": "Hellspawn Comshot 12 (Secret Unique Shotgun)",
-          "windowLabel": "North Kelly County · Secret Challenge",
-          "summary": "Unique combat shotgun earned as a secret challenge reward at a campsite off a side road in western North Kelly County — eat something while sitting on the carved wooden throne!",
-          "details": "Bring a snack/food item before visiting. Permanently stored in your Ammu-Nation weapon locker once unlocked.",
+        "ch2_kolt_556": {
+          "title": "Kolt & Associates 556 Carbine Rifle (Unique Weapon)",
+          "windowLabel": "Stash House · Gellhorn Ave",
+          "summary": "Unique assault rifle on the kitchen counter of the Stash House (medium-security Kolt op) on Gellhorn Ave, Port Gellhorn.",
+          "details": "Safe past the kitchen by the fridge (screwdriver) plus an inside notebook listing the Brooks Boatworks code.",
           "confidenceLabel": "Verified",
-          "mapHint": "Campsite off a side road in western North Kelly County (carved wooden throne)"
+          "mapHint": "Kitchen counter of Stash House, Gellhorn Ave, Port Gellhorn"
+        },
+        "ch2_kingfishers_akulus": {
+          "title": "Kingfishers Akulus Heavy Revolver (Unique Weapon)",
+          "windowLabel": "Sunrise RV Park · Dock Safe Code 6769",
+          "summary": "Unique heavy revolver on the bed inside an Osprey RV at Sunrise RV Park (Kingfishers op), Cottonmouth Lake / Pelican Valley.",
+          "details": "Two safes on site: Dock Warehouse Safe (code 6769) & Office Safe behind counter (no code).",
+          "copyCodeLabel": "Sunrise RV Park Dock Safe Code",
+          "confidenceLabel": "Verified",
+          "mapHint": "On bed inside Osprey RV, Sunrise RV Park, Cottonmouth Lake"
+        },
+        "ch2_stoner_k17": {
+          "title": "Stoner K17 MCD Automatic Pistol (Unique Weapon)",
+          "windowLabel": "Big Day Motel Room 115 · Code 4242",
+          "summary": "Unique auto pistol on the nightstand in Room 115 of Big Day Motel off US-35 north of Ambrosia (door keypad 4242).",
+          "details": "Check the cabinet safe at the back of Room 115 for the Quinton Allen (Silver) trading card too!",
+          "copyCodeLabel": "Big Day Motel Room 115 Keypad",
+          "confidenceLabel": "Verified",
+          "mapHint": "Room 115, Big Day Motel off US-35 north of Ambrosia (keypad 4242)"
+        },
+        "ch2_throttler_vero": {
+          "title": "Throttler Verro Shotgun + Searing Zombie Bobber",
+          "windowLabel": "Farm Fix Meth Lab · Code 2121",
+          "summary": "Unique semi-auto stubby shotgun on the 2nd floor balcony by the SE office of Farm Fix Meth Lab (Chastity Ave, N. Belville, east Ambrosia).",
+          "details": "TIP: Finish Kyle's McKittrick Farm job first to avoid a brutal raid! Ground floor also spawns the Searing Zombie Bobber (reg $3,750 / sells $8,540).",
+          "copyCodeLabel": "Farm Fix Meth Lab Code",
+          "confidenceLabel": "Verified",
+          "mapHint": "2nd floor SE office balcony, Farm Fix Meth Lab, N. Belville"
+        },
+        "ch2_shortstraw_hog_stars": {
+          "title": "Final Chapter Shortstraw + Devil's Rope Gauntlet",
+          "windowLabel": "Hog Stars Garage · Ambrosia",
+          "summary": "Unique sawed-off shotgun mounted on the back bar wall inside Hog Stars Garage (Final Chapter MC stronghold, Acacia St., Ambrosia).",
+          "details": "Same garage holds the Devil's Rope Gauntlet (8.3 supercar pace + nitro — $8,500 Moses registration).",
+          "confidenceLabel": "Verified",
+          "mapHint": "Back bar wall inside Hog Stars Garage, Acacia St., Ambrosia"
         },
         "ch2_basher_gorse": {
           "title": "Basher Gorse 425 Stubby Shotgun ($1,790)",
           "windowLabel": "Pawn & Gun · Port Gellhorn",
-          "summary": "Unique stubby shotgun variant sold exclusively at Pawn & Gun in Port Gellhorn for $1,790.",
-          "details": "Store-purchased weapons stay permanent and carry over via your weapon locker.",
+          "summary": "Unique stubby shotgun sold exclusively at Pawn & Gun, Port Gellhorn ($1,790). Kept permanently once bought.",
+          "details": "Robbery note: Pawn & Gun safe (randomised code) sits in the back-left corner behind the counter.",
           "confidenceLabel": "Verified",
           "mapHint": "Pawn & Gun store, Port Gellhorn"
         },
         "ch2_darknite_drifter": {
           "title": "Darknite Drifter Double Barrel Shotgun ($2,420)",
-          "windowLabel": "Shrewsbury Drifter · Port Gellhorn",
-          "summary": "Unique double-barrel shotgun variant sold at Shrewsbury Drifter in Port Gellhorn for $2,420.",
-          "details": "Permanently kept in your weapon collection once bought.",
+          "windowLabel": "Gellhorn Outfitters / Shrewsbury · Port Gellhorn",
+          "summary": "Unique double-barrel shotgun sold in Port Gellhorn ($2,420 — listed at Gellhorn Outfitters / Shrewsbury Drifter). Permanent once bought.",
+          "details": "Pick Up a Gun tip (after Coffee Break): Drop street weapons first at Gellhorn Outfitters if you want to claim Lucia's pistol.",
           "confidenceLabel": "Verified",
-          "mapHint": "Shrewsbury Drifter, west Port Gellhorn"
+          "mapHint": "Port Gellhorn (exact pin on Darknite Drifter; also check Gellhorn Outfitters)"
+        },
+        "ch2_jack_sheepe_38": {
+          "title": "Jack Sheepe H&L .38 Revolver ($2,260)",
+          "windowLabel": "Biff's Gun Supply · Ambrosia",
+          "summary": "Unique double-action revolver sold exclusively at Biff's Gun Supply in Ambrosia for $2,260.",
+          "details": "Permanently accessible via Ammu-Nation weapon lockers.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Biff's Gun Supply, Ambrosia"
         },
         "ch2_lucia_pool_hairstyle": {
           "title": "Lucia Hairstyle: Lilac-Brown 90s Beachy Waves",
           "windowLabel": "Starlet Motel Pool · Bonus Unlock",
-          "summary": "Free hairstyle magazine for Lucia — hidden under a chair around the gross pool right in front of the Starlet Motel on US-183.",
-          "details": "Super easy to miss even though it's sitting right outside your Chapter 2 safehouse!",
+          "summary": "Free hairstyle magazine for Lucia — hidden under a chair around the front pool at Starlet Motel (US-183).",
+          "details": "Easy to overlook right outside your Chapter 2 safehouse!",
           "confidenceLabel": "Verified",
           "mapHint": "Under a chair by the front pool of Starlet Motel, US-183"
         },
-        "ch2_pitchpole_ufo": {
-          "title": "Nighttime UFO Sighting (Pitchpole Rd)",
-          "windowLabel": "Easter Egg · Kelly County",
-          "summary": "Recurring nighttime UFO phenomenon spotted around Pitchpole Rd in Kelly County.",
-          "details": "Free-roam Easter egg (not missable) — pull out your phone camera if you catch it!",
+        "ch2_meditation_kelly": {
+          "title": "3 Kelly County Meditation Spots (Jason & Lucia = 6/18)",
+          "windowLabel": "Positive Mental Attitude Trophy · 15/18 for 100%",
+          "summary": "1) Swamp (Buckskin Swamp dock) · 2) Worn Stone (Emerald River, Camp Moonflower) · 3) Red Rocks (Manifest Canyon rail/highway crossing).",
+          "details": "Complete all three with BOTH Jason & Lucia for 6/18 credit (15/18 needed for 100%, all spots for Positive Mental Attitude trophy). Also 19 Cocaine Flamingos in Kelly County.",
           "confidenceLabel": "Verified",
-          "mapHint": "Pitchpole Rd area, Kelly County (at night)"
+          "mapHint": "Pinned on Swamp Meditation Spot (Buckskin Swamp); Worn Stone at Emerald Springs & Red Rocks in Manifest Canyon"
+        },
+        "ch2_horse_monument": {
+          "title": "Monument of Leonidan Supremacy (Horse Monument)",
+          "windowLabel": "Manifest Canyon (SR-73) · Ritual Code 7304",
+          "summary": "Horse-ringed monolith off SR-73 in Manifest Canyon — lightning + Morse beeping during night storms; 4 symbols + 2 hidden emails unlock code 7304 for Evergreen Cabin at Lake Tallaloko.",
+          "details": "Evergreen Cabin ritual room opens post-Ch 2 (rewards: Tallaloko Knife + Beast Chino).",
+          "copyCodeLabel": "Evergreen Cabin Ritual Room Code",
+          "confidenceLabel": "Verified",
+          "mapHint": "Monument of Leonidan Supremacy, SR-73 west Manifest Canyon"
+        },
+        "ch2_stranger_things_cave": {
+          "title": "Stranger Things Cave (Manifest Canyon Easter Egg)",
+          "windowLabel": "Manifest Canyon · Scenic + Chrissie (Purple) Card",
+          "summary": "Mountain fissure cave near railroad tracks north of Port Gellhorn (easiest spotted by helicopter) — bikes, chalk marks, pizza box, glowing Upside Down hole & Chrissie purple card.",
+          "details": "No cash/stat reward — scenic Easter egg + Chrissie (Purple) card beside a crate inside.",
+          "confidenceLabel": "Verified",
+          "mapHint": "Mountain cave near railroad tracks, Manifest Canyon (exact pin on Chrissie - Purple card)"
+        },
+        "ch2_church_trucks_glitch": {
+          "title": "Port Gellhorn Church Trucks (Loot Refill Glitch)",
+          "windowLabel": "Gellhorn Center of Praise · Patch Risk",
+          "summary": "At Gellhorn Center of Praise & Purpose parking lot, pickup bed loot cases refill when you drive out of sight and circle back.",
+          "details": "Discovered 16 Dec 2026 after patch v1.003.001 — high risk of being patched in upcoming updates. Marked optional.",
+          "confidenceLabel": "PATCHED RISK",
+          "mapHint": "Gellhorn Center of Praise & Purpose parking lot, Port Gellhorn"
+        },
+        "ch2_arthur_morgan_hat": {
+          "title": "Arthur Morgan's Hat ($5) — RDR2 Easter Egg",
+          "windowLabel": "Port Gellhorn Yard Sale / Frontier Adventure Golf",
+          "summary": "FALSE ALARM (NOT MISSABLE): The Orchard Ave yard sale repeats in Ch 3–5/endgame, and the hat can also be found at Frontier Adventure Golf (Waning Sands)!",
+          "details": "Early guides mistakenly flagged this as a Ch 2 missable — zero stress if you don't catch the yard sale now.",
+          "confidenceLabel": "FALSE ALARM · Not Missable",
+          "mapHint": "Orchard Ave yard sale (Port Gellhorn) or backup spawn at Frontier Adventure Golf, Waning Sands"
         },
         "ch2_book_help_me": {
-          "title": "Magazine 1: Help Me Help You Help Me",
-          "windowLabel": "Starlet Motel · Before #18 Checking Out",
-          "summary": "Sitting on the table in the reception/lobby area of Starlet Motel near the window.",
-          "details": "Read before starting Checking Out while you still have full Starlet Motel access.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Reception/lobby table of Starlet Motel, US-183"
+          "title": "Magazine 1: Help Me, Help You, Help Me",
+          "windowLabel": "Starlet Motel Reception · Disputed (Grab Early)",
+          "summary": "On the table in the Starlet Motel reception area near the window.",
+          "details": "DISPUTED: RetroBroker calls it permanently missable, while Timesaver/MapGenie list a 2nd copy in a locked Port Gellhorn house. Safest: grab before Checking Out.",
+          "confidenceLabel": "DISPUTED · Grab Early",
+          "mapHint": "Starlet Motel reception table, US-183 Port Gellhorn"
         },
         "ch2_book_wizard_wang": {
           "title": "Magazine 2: Children of Wizard Wang",
-          "windowLabel": "Starlet Motel · Before #18 Checking Out",
-          "summary": "On the counter in the snack shop / cafeteria of Starlet Motel (to the right of the door).",
-          "details": "Read before starting Checking Out.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Snack shop / cafeteria counter of Starlet Motel, US-183"
+          "windowLabel": "Starlet Motel Cafeteria Counter · Disputed",
+          "summary": "On the Starlet Motel cafeteria / snack shop counter beside the radio (right of door).",
+          "details": "DISPUTED across major guides — grab early before Checking Out to be safe.",
+          "confidenceLabel": "DISPUTED · Grab Early",
+          "mapHint": "Starlet Motel snack shop / cafeteria counter beside radio, US-183"
         },
         "ch2_motel_cards_sweep": {
-          "title": "Sweep 3 Starlet Motel Interior Card Spots",
-          "windowLabel": "Starlet Motel · Before #18 Checking Out",
-          "summary": "Check 3 spots inside Starlet Motel: (1) lobby bathroom tucked in magazine by toilet, (2) cafeteria beside fridge, (3) laundry room on top of washing machine.",
-          "details": "MapGenie verification note: Standard card names can vary across spawn slots, so sweep all 3 motel rooms before Checking Out to save time.",
-          "confidenceLabel": "Verified",
-          "mapHint": "Lobby bathroom, cafeteria & laundry room of Starlet Motel (nearby pin at reception)"
+          "title": "Sweep 3 Starlet Motel Interior Cards (Vicki, Bryson, Victor)",
+          "windowLabel": "Starlet Motel · 2 Disputed + 1 False Alarm",
+          "summary": "1) Vicki Card (office bathroom beside toilet) · 2) Bryson Powers Card (on laundry washing machine) · 3) Victor Maravilla Card (kitchen fridge).",
+          "details": "Source audit: Vicki & Bryson are DISPUTED (some report Vicki still reachable in Ch 3–4), while Victor Maravilla is a FALSE ALARM (available elsewhere). Sweep all 3 in one go before Checking Out!",
+          "confidenceLabel": "DISPUTED · Grab Early",
+          "mapHint": "Office bathroom, laundry room & kitchen of Starlet Motel (nearby pin at reception)"
         },
         "ch2_prep_15k": {
-          "title": "Reach $15,000 for Prepare for Vice City",
-          "windowLabel": "Required for #16–#18 Checking Out",
-          "summary": "Build up at least $15,000 via Moses car deliveries, Kolt & Associates raids, Kenton's Ch 1 treasures, and fencing stolen goods to Dunk.",
-          "details": "Good news: unlike Ch 1 → Ch 2, cash above $15,000 is NOT wiped — your remaining bank/cash balance carries over into Chapter 3 (minus story move expenses).",
+          "title": "Reach $15,000 for Checking Out (Move to Vice City)",
+          "windowLabel": "Required for #13 Checking Out · $100k BuckMe Cap",
+          "summary": "Build $15,000 via #10 Afternoon Delight ($10k + ~$1.8k), Moses' 6 cars ($18.6k+), Kolt & Associates ops, or Avery Pawn (shoot CCTV not cloud, fence at Dunk).",
+          "details": "After #9 Coffee Break, BuckMe cap jumps to $100,000! Unlike Ch 1, extra cash over $15,000 is NOT wiped and carries into Chapter 3.",
           "confidenceLabel": "Verified"
         },
         "ch2_prep_manual_save": {
-          "title": "Create a Separate Manual Save Before Checking Out",
-          "windowLabel": "Essential · Before #18 Checking Out ('Move to Vice City')",
-          "summary": "Use 1 dedicated Manual Save slot before interacting with the Starlet Motel bathroom door ('Move to Vice City').",
-          "details": "GTA 6 has no mission replay or chapter select. Finishing Checking Out closes Starlet Motel as an active safehouse and locks Linda/Wyman encounters.",
-          "confidenceLabel": "Verified"
+          "title": "Pull Impound Cars & Make a Manual Save Before Checking Out",
+          "windowLabel": "ESSENTIAL · Before Starlet Motel Bathroom Door",
+          "summary": "1) Pull personal cars out of Port Gellhorn impound lot. 2) Finish Missing Person (Alvan West) inside Ch 2 (avoids Ch 3 soft-lock bug!). 3) Create 1 dedicated Manual Save.",
+          "details": "No Mission Replay in GTA 6. Starlet Motel permanently locks afterward (Port Gellhorn is only \"too hot\" briefly and reopens early in Ch 3).",
+          "confidenceLabel": "ESSENTIAL BEFORE PoNR"
         }
       },
       "carryOver": {
         "ch2_cash_bank": {
-          "category": "Cash & BuckMe bank balance",
+          "category": "Cash & BuckMe balance ($100,000 cap after Coffee Break)",
           "status": "KEPT",
-          "action": "Unlike Ch 1, extra cash is NOT wiped — story relocation costs come out of your $15,000 and the rest carries into Ch 3."
+          "action": "Unlike Ch 1, extra cash is NOT wiped — move costs come out of $15,000 and the rest carries into Ch 3."
         },
         "ch2_weapons": {
-          "category": "Unique weapons (Yellow), store weapons (Blue) & mods",
+          "category": "Unique weapons (Yellow), store guns (Blue) & Missing Person Alone guns",
           "status": "KEPT",
-          "action": "All weapons carry over. Lost unique variants can always be re-equipped at any Ammu-Nation weapon locker (Variants menu)."
+          "action": "All weapons carry over & can be re-equipped at Ammu-Nation lockers (Variants menu)."
         },
-        "ch2_buffs_necklace": {
-          "category": "Lucia's gold necklace & Wyman's Focus buff",
+        "ch2_perm_stats": {
+          "category": "Permanent Stats (Kyle Stamina, Circles Health, UFO 3 Stats, Wyman Focus)",
           "status": "KEPT",
-          "action": "Make sure to pay Linda & help Wyman in the parking lot before Checking Out."
+          "action": "Must grab Kyle's Strawberry & Wyman before Checking Out; Circles of Hell & UFO stay open Ch 2+."
         },
         "ch2_starlet_safehouse": {
-          "category": "Starlet Motel safehouse room access",
+          "category": "Starlet Motel safehouse access & Port Gellhorn Impound vehicles",
           "status": "LOST",
-          "action": "Starlet Motel closes as your active safehouse after Checking Out — make a Manual Save first."
+          "action": "Starlet Motel permanently locks after Checking Out. Pull cars out of impound lot before leaving!"
         },
-        "ch2_starlet_collectibles": {
-          "category": "2 Starlet Motel magazines & 3 card spots",
-          "status": "CH 2 ONLY",
-          "action": "Grab all of them before Checking Out so you don't need to break back in later."
+        "ch2_false_alarms": {
+          "category": "Thrillbillies, Arthur Morgan Hat, CPD Moreland 850, Delights Pool",
+          "status": "KEPT",
+          "action": "FALSE ALARM / TEMP LOCK: Only temporarily closed while Port Gellhorn is \"too hot\" early Ch 3, then reopens."
         }
       },
       "brianMailboxNote": {
-        "title": "Starlet Motel Return Raid Tip (Chapter 3)",
-        "badge": "Community Tip",
-        "body": "Don't panic if you miss minor loot at Starlet Motel: later in Chapter 3, Dunk tips you off that the abandoned motel became a drug den. You can return to Port Gellhorn and break into the motel office with a Snap Gun to recover rent cash and some left-behind collectibles!"
+        "title": "False Alarms & Dunk's Robbery Tips Audit",
+        "badge": "Dec 2026 Source Audit",
+        "body": "Ignore outdated panic guides: Thrillbillies, Twist Wrist, Arthur Morgan's Hat ($5), CPD Moreland 850 & Victor Maravilla Card are NOT missable (available once early Ch 3 heat cools). Dunk's Robbery Tips (Starlet Room 08, Scattered Pines, Lost Vista) are DISPUTED (PowerPyx lists them in Ch 3, some videos trigger in Ch 2) — don't stress if Dunk hasn't texted yet!"
       },
-      "platinumNote": "No Platinum trophy is locked out by Chapter 2 missables. Keep 1 Manual Save before Checking Out for complete peace of mind."
+      "platinumNote": "0 missable trophies & nothing in Ch 2 blocks 100% completion. The only critical risk is the Missing Person early Ch 3 soft-lock bug — finish it in Ch 2 & keep 1 Manual Save before Checking Out!"
     }
   }
 }

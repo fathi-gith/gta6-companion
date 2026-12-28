@@ -36,18 +36,24 @@ const ICONS = {
 const TAB_INDEX = { timeline: 0, loot: 1, prep: 2, notes: 3 };
 
 function renderConfidenceBadge(item, lang) {
-  const cls =
-    item.confidence === 'patch'
-      ? 'badge--patch'
-      : item.confidence === 'speculation'
-        ? 'badge--speculation'
-        : 'badge--verified';
-  const icon =
-    item.confidence === 'patch'
-      ? ICONS.patch
-      : item.confidence === 'speculation'
-        ? ICONS.warn
-        : ICONS.verified;
+  let cls = 'badge--verified';
+  let icon = ICONS.verified;
+  if (item.confidence === 'critical') {
+    cls = 'badge--critical';
+    icon = ICONS.warn;
+  } else if (item.confidence === 'branching') {
+    cls = 'badge--branching';
+    icon = ICONS.bolt;
+  } else if (item.confidence === 'patch') {
+    cls = 'badge--patch';
+    icon = ICONS.patch;
+  } else if (item.confidence === 'speculation' || item.confidence === 'disputed') {
+    cls = 'badge--speculation';
+    icon = ICONS.warn;
+  } else if (item.confidence === 'false_alarm') {
+    cls = 'badge--false-alarm';
+    icon = ICONS.check;
+  }
   const fallback = lang === 'en' ? 'Verified' : 'Disahkan';
   return `<span class="badge ${cls}">${icon} ${escapeHtml(item.confidenceLabel || fallback)}</span>`;
 }
@@ -596,6 +602,80 @@ function renderLootTab(db, chapter, userState) {
                     )
                     .join('')}
                 </ol>
+              </div>
+            </details>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      Array.isArray(chapter.safeCodes) && chapter.safeCodes.length > 0
+        ? `
+          <section class="section-block">
+            <details class="accordion">
+              <summary>
+                <span class="accordion-summary-label">${ICONS.lock}<span>${escapeHtml(t(lang, 'safeCodesTitle', { count: chapter.safeCodes.length }))}</span></span>
+                ${ICONS.chevron}
+              </summary>
+              <div class="accordion-body">
+                ${chapter.safeCodesShortcut ? `<div class="callout callout--ok" style="margin: 0 0 10px;">${escapeHtml(chapter.safeCodesShortcut)}</div>` : ''}
+                <div class="ref-list">
+                  ${chapter.safeCodes
+                    .map((sc) => {
+                      const isNumeric = /^\d+$/.test(String(sc.code || '').trim());
+                      return `
+                        <div class="ref-row">
+                          <div class="ref-row-main">
+                            <strong>${escapeHtml(sc.location)}</strong>
+                            ${sc.region ? `<div class="ref-row-meta">${escapeHtml(sc.region)}</div>` : ''}
+                            ${sc.loot ? `<p class="ref-row-note">${escapeHtml(sc.loot)}</p>` : ''}
+                          </div>
+                          ${
+                            isNumeric
+                              ? `<button type="button" class="ref-code-chip" data-copy-code="${escapeHtml(sc.code)}">${ICONS.copy}${escapeHtml(sc.code)}</button>`
+                              : `<span class="ref-code-static">${escapeHtml(sc.code)}</span>`
+                          }
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            </details>
+          </section>
+        `
+        : ''
+    }
+
+    ${
+      chapter.vehicleGuide && Array.isArray(chapter.vehicleGuide.cars) && chapter.vehicleGuide.cars.length > 0
+        ? `
+          <section class="section-block">
+            <details class="accordion">
+              <summary>
+                <span class="accordion-summary-label">${ICONS.bolt}<span>${escapeHtml(t(lang, 'vehicleGuideTitle', { count: chapter.vehicleGuide.cars.length }))}</span></span>
+                ${ICONS.chevron}
+              </summary>
+              <div class="accordion-body">
+                ${chapter.vehicleGuide.ironLaw ? `<div class="callout callout--warn" style="margin: 0 0 10px;">${escapeHtml(chapter.vehicleGuide.ironLaw)}</div>` : ''}
+                <div class="ref-list">
+                  ${chapter.vehicleGuide.cars
+                    .map(
+                      (car) => `
+                        <div class="ref-row">
+                          <div class="ref-row-main">
+                            <strong>${escapeHtml(car.name)}</strong>
+                            <div class="ref-row-meta">${escapeHtml(car.location)}</div>
+                            <p class="ref-row-note">${escapeHtml(car.note)}</p>
+                          </div>
+                          <span class="ref-fee-pill">${escapeHtml(car.fee)}</span>
+                        </div>
+                      `
+                    )
+                    .join('')}
+                </div>
+                ${chapter.vehicleGuide.extraNote ? `<p class="card-details" style="margin: 10px 0 0;">${escapeHtml(chapter.vehicleGuide.extraNote)}</p>` : ''}
               </div>
             </details>
           </section>

@@ -1,9 +1,29 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 2,
-  "lastVerified": "27 Dis 2026",
-  "patchBaseline": "Patch 1.003.000+",
+  "dataVersion": 3,
+  "lastVerified": "28 Dis 2026",
+  "patchBaseline": "Patch 1.003.001+",
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-28",
+      "patchBaseline": "Patch 1.003.001+",
+      "summaryMs": "Audit penuh Chapter 2 (Dossier Dis 2026): 13 misi tepat, amaran Critical Bug soft-lock Missing Person, Kyle Stamina Buff, 18 kod peti besi, panduan kereta Moses, Circles of Hell, UFO Abduction & 30+ pin MapGenie disahkan.",
+      "summaryEn": "Full Chapter 2 Dossier Audit (Dec 2026): accurate 13-mission arc, Missing Person soft-lock Critical Bug alert, Kyle Stamina Buff, 18 safe codes, Moses vehicle guide, Circles of Hell, UFO Abduction & 30+ verified MapGenie pins.",
+      "addedIds": [
+        "ch2_missing_tourists",
+        "ch2_kyle_strawberry",
+        "ch2_slam_dunk_dr_bill",
+        "ch2_play_nurse",
+        "ch2_three_motel_cats",
+        "ch2_poolside_weights",
+        "ch2_moses_6_cars",
+        "ch2_one_for_the_road",
+        "ch2_veteran_hunted",
+        "ch2_circles_of_hell",
+        "ch2_ufo_abduction"
+      ]
+    },
     {
       "version": 2,
       "date": "2026-12-27",
@@ -24,13 +44,17 @@
     }
   ],
   "sources": [
-    "IGN",
     "PowerPyx",
     "GTABase",
     "MapGenie",
+    "Tracker.gg",
+    "IGN",
+    "Eurogamer",
+    "ConquestCapped",
+    "GAMES.GG",
+    "Rock Paper Shotgun",
     "Output Lag",
     "ESO",
-    "ConquestCapped",
     "Komuniti Reddit (r/GTA6)"
   ],
   "mapProviders": {
@@ -60,28 +84,138 @@
       "unlocked": true,
       "defaultMissionOrder": 16,
       "missions": [
-        { "order": 1, "title": "Prologue", "lockout": null, "note": "Pembukaan cerita." },
-        { "order": 2, "title": "Gone Fishing", "lockout": null, "note": "" },
-        { "order": 3, "title": "Gear Up", "lockout": null, "note": "Buka Chuck's Tackle & Shot (Mahi Nipper .38)." },
-        { "order": 4, "title": "Just A Scratch", "lockout": null, "note": "" },
-        { "order": 5, "title": "Lab Fees", "lockout": null, "note": "" },
-        { "order": 6, "title": "Unwanted Attention", "lockout": null, "note": "" },
-        { "order": 7, "title": "Pipework", "lockout": null, "note": "Macizo Cigar di rumah Mandy." },
-        { "order": 8, "title": "Hey Arnold!", "lockout": null, "note": "" },
-        { "order": 9, "title": "Island Dreams", "lockout": null, "note": "" },
-        { "order": 10, "title": "Feng Shui", "lockout": null, "note": "" },
-        { "order": 11, "title": "Coming Home", "lockout": "minor", "note": "Tamat peluang beli Lucia's Necklace ($475)." },
-        { "order": 12, "title": "Buck Me", "lockout": null, "note": "Buka akaun BuckMe & Family Savings." },
-        { "order": 13, "title": "Clean Up After Donnie", "lockout": null, "note": "" },
-        { "order": 14, "title": "Down to Earth", "lockout": null, "note": "Meditasi balkoni selepas ini (tidak wajib Platinum)." },
-        { "order": 15, "title": "Clear Skies", "lockout": null, "note": "" },
-        { "order": 16, "title": "Day Release", "lockout": null, "note": "Cermin mata khas Lucia atas yacht!" },
-        { "order": 17, "title": "Swamped", "lockout": "major", "note": "Drop-off Donnie ditutup selepas misi ini; buat Ring the Bell! & jual dadah sebelum mula." },
-        { "order": 18, "title": "Don Gone", "lockout": "minor", "note": "Auto-mula selepas Swamped — ambil Revolver & Aviator Donnie!" },
-        { "order": 19, "title": "Recalibration", "lockout": null, "note": "Masa terbaik buat Manual Save berasingan." },
-        { "order": 20, "title": "Tourist Trap", "lockout": "point_of_no_return", "note": "POINT OF NO RETURN (muncul sebagai 'Take Up Mattia's Offer') — kunci terus ke #21 → #22 tanpa free roam!" },
-        { "order": 21, "title": "Home Sweet Home", "lockout": "minor", "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield)." },
-        { "order": 22, "title": "Discharge Time", "lockout": "chapter_end", "note": "Tamat Chapter 1 → masuk Chapter 2." }
+        {
+          "order": 1,
+          "title": "Prologue",
+          "lockout": null,
+          "note": "Pembukaan cerita."
+        },
+        {
+          "order": 2,
+          "title": "Gone Fishing",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 3,
+          "title": "Gear Up",
+          "lockout": null,
+          "note": "Buka Chuck's Tackle & Shot (Mahi Nipper .38)."
+        },
+        {
+          "order": 4,
+          "title": "Just A Scratch",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 5,
+          "title": "Lab Fees",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 6,
+          "title": "Unwanted Attention",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 7,
+          "title": "Pipework",
+          "lockout": null,
+          "note": "Macizo Cigar di rumah Mandy."
+        },
+        {
+          "order": 8,
+          "title": "Hey Arnold!",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 9,
+          "title": "Island Dreams",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 10,
+          "title": "Feng Shui",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 11,
+          "title": "Coming Home",
+          "lockout": "minor",
+          "note": "Tamat peluang beli Lucia's Necklace ($475)."
+        },
+        {
+          "order": 12,
+          "title": "Buck Me",
+          "lockout": null,
+          "note": "Buka akaun BuckMe & Family Savings."
+        },
+        {
+          "order": 13,
+          "title": "Clean Up After Donnie",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 14,
+          "title": "Down to Earth",
+          "lockout": null,
+          "note": "Meditasi balkoni selepas ini (tidak wajib Platinum)."
+        },
+        {
+          "order": 15,
+          "title": "Clear Skies",
+          "lockout": null,
+          "note": ""
+        },
+        {
+          "order": 16,
+          "title": "Day Release",
+          "lockout": null,
+          "note": "Cermin mata khas Lucia atas yacht!"
+        },
+        {
+          "order": 17,
+          "title": "Swamped",
+          "lockout": "major",
+          "note": "Drop-off Donnie ditutup selepas misi ini; buat Ring the Bell! & jual dadah sebelum mula."
+        },
+        {
+          "order": 18,
+          "title": "Don Gone",
+          "lockout": "minor",
+          "note": "Auto-mula selepas Swamped — ambil Revolver & Aviator Donnie!"
+        },
+        {
+          "order": 19,
+          "title": "Recalibration",
+          "lockout": null,
+          "note": "Masa terbaik buat Manual Save berasingan."
+        },
+        {
+          "order": 20,
+          "title": "Tourist Trap",
+          "lockout": "point_of_no_return",
+          "note": "POINT OF NO RETURN (muncul sebagai 'Take Up Mattia's Offer') — kunci terus ke #21 → #22 tanpa free roam!"
+        },
+        {
+          "order": 21,
+          "title": "Home Sweet Home",
+          "lockout": "minor",
+          "note": "Rantaian akhir Ch 1 (ada item missable Lucia di bawah Spoiler Shield)."
+        },
+        {
+          "order": 22,
+          "title": "Discharge Time",
+          "lockout": "chapter_end",
+          "note": "Tamat Chapter 1 → masuk Chapter 2."
+        }
       ],
       "quickRoute": [
         {
@@ -114,7 +248,9 @@
         {
           "id": "macizo_cigar",
           "title": "Macizo Cigar di Rumah Mandy",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 7,
           "cutoffType": "during",
@@ -130,7 +266,9 @@
         {
           "id": "lucia_necklace",
           "title": "Lucia's Necklace ($475)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -146,7 +284,9 @@
         {
           "id": "balcony_meditation",
           "title": "Meditasi Balkoni Bersama Lucia",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 14,
           "cutoffType": "during",
@@ -162,7 +302,9 @@
         {
           "id": "lucia_yacht_sunglasses",
           "title": "Cermin Mata Khas Lucia (Yacht)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "during",
@@ -178,7 +320,9 @@
         {
           "id": "clock_out_lucia",
           "title": "Clock Out — Jemput Lucia Sebelum 4:00 PM",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -197,7 +341,10 @@
         {
           "id": "lost_drugs_donnie",
           "title": "Find the Lost Drugs → Jual Kepada Donnie",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "loot",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -216,7 +363,9 @@
         {
           "id": "ring_the_bell_cal",
           "title": "Ring the Bell! (Teks Cal — The Rusty Anchor)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -235,7 +384,10 @@
         {
           "id": "donnie_revolver",
           "title": "Donnie's H&L .38 Revolver",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "availableFrom": 18,
@@ -255,7 +407,10 @@
         {
           "id": "donnie_aviators",
           "title": "Donnie's Aviator Sunglasses",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "missable",
           "availableFrom": 18,
           "cutoffType": "during",
@@ -274,7 +429,10 @@
         {
           "id": "shirley_rum",
           "title": "Get Shirley's Rum (+ Stash ~$1,300)",
-          "tabs": ["timeline", "loot"],
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "missable",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -293,7 +451,9 @@
         {
           "id": "shirley_scooter",
           "title": "Steal the Scooter (Tugasan Shirley #2)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -312,7 +472,9 @@
           "id": "andy_jacket",
           "title": "Andy's Jacket (\"Don't Trip\" Jacket — Lucia)",
           "spoilerMaskTitle": "Item Pakaian Unik Lucia (Sangat Missable)",
-          "tabs": ["timeline"],
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 21,
           "cutoffType": "during",
@@ -328,7 +490,9 @@
         {
           "id": "assassin_nipper",
           "title": "Assassin Nipper .38 (Pistol Berpenyenyap)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Paling Berbaloi · Free Roam Ch 1",
@@ -345,7 +509,9 @@
         {
           "id": "smuggler_gorse",
           "title": "Smuggler Gorse 425 (Shotgun Stubby)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Free Roam Ch 1 (1 Trip dgn Assassin Nipper)",
@@ -362,7 +528,9 @@
         {
           "id": "gun_nut_sms01",
           "title": "Gun Nut SMS-01 (Sniper Rifle Unik + 6 Senjata)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
           "windowLabel": "Waktu Malam · Key Lento",
@@ -380,7 +548,9 @@
         {
           "id": "mahi_nipper",
           "title": "Mahi Nipper .38 (Varian Unik Kedai / Ultimate)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
           "windowLabel": "Selepas #3 Gear Up",
@@ -397,7 +567,9 @@
         {
           "id": "apollo_aggregates",
           "title": "Serbu Gudang Apollo Aggregates (~$6,000 + Dadah)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "SEKALI SAHAJA · Jual Sebelum Swamped",
           "summary": "Bangunan merah (pintu biru gelap boleh masuk) di timur Hamlet tepi lebuh raya, sebelah 3 kolam segi empat dengan van teddy bear terbuka.",
@@ -413,7 +585,9 @@
         {
           "id": "pelican_valley",
           "title": "Pelican Valley Outpost (Misteri Gullet Marsh)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
           "windowLabel": "Bebas · Tidak Missable",
           "summary": "Naik bot ke Gullet Marsh (utara Key Lento — awas banyak buaya!). Hidupkan suis elektrik kotak kelabu di luar dan buka komputer dengan kata laluan CLEAVES.",
@@ -431,7 +605,9 @@
         {
           "id": "kenton_treasures",
           "title": "Kenton's Treasures / Shipwrecks (Tunggu Ch 2!)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "Tip Ekonomi · Tidak Perlu Kelam-Kabut",
           "summary": "Semua harta karam yang dikutip kekal, tetapi dalam Chapter 2 nanti Kenton akan teks semula dan bayar JAUH lebih tinggi daripada pendahuluan kecil Chapter 1.",
@@ -446,7 +622,9 @@
         {
           "id": "book_off_the_hook",
           "title": "Buku 1: Off the Hook",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -462,7 +640,9 @@
         {
           "id": "book_lethal_by_design",
           "title": "Buku 2: Lethal by Design",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -478,7 +658,9 @@
         {
           "id": "book_orca",
           "title": "Buku 3: Orca: A Whole Different Animal",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -494,7 +676,9 @@
         {
           "id": "book_ashes_of_glory",
           "title": "Buku 4: Ashes of Glory",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -510,7 +694,9 @@
         {
           "id": "book_body_copy",
           "title": "Buku 5: Body Copy",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
@@ -526,7 +712,9 @@
         {
           "id": "prep_family_savings",
           "title": "Kunci Tepat $5,000 Dalam BuckMe Family Savings",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 12,
           "cutoffType": "before",
@@ -542,7 +730,9 @@
         {
           "id": "prep_manual_save",
           "title": "Buat Manual Save Berasingan Sebelum Tourist Trap",
-          "tabs": ["prep"],
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 16,
           "cutoffType": "before",
@@ -630,249 +820,807 @@
         "heading": "Persediaan Sebelum Checking Out",
         "savingsSection": "Sasaran Dana Vice City ($15,000)",
         "carryOverBadge": "Pindah Ch 3",
-        "booksSection": "Koleksi & Majalah Starlet Motel",
+        "booksSection": "5 Koleksi Dalaman Starlet Motel",
         "carryOverSection": "Jadual Carry Over (Ch 2 → Ch 3)"
       },
-      "quickRouteTitle": "Laluan Sapu Senjata Unik & Stash Port Gellhorn (1 Trip)",
+      "quickRouteTitle": "Laluan Sapu Senjata Unik & Operasi Port Gellhorn (1 Trip)",
+      "safeCodesShortcut": "Shortcut 1 Minit: Di Brooks Boatworks (utara Port Gellhorn), masuk ikut lubang pagar timur → naik tangga bangunan kelabu → tahan L2/LT baca peta dinding untuk log terus kod Brooks Boatworks, La Cascara Motel & Kingpin Bowling.",
+      "safeCodes": [
+        {
+          "location": "Delights Cabaret (Afternoon Delight)",
+          "region": "Port Gellhorn",
+          "code": "2008",
+          "loot": "$10,000 BuckMe (esok) + ~$1,800 tunai."
+        },
+        {
+          "location": "Brooks Boatworks (Warehouse)",
+          "region": "N. Port Gellhorn · Kolt",
+          "code": "6823",
+          "loot": "Clunker 556, Smuggler Caracara (docks), peta dinding 3 kod Kolt. (Pejabat: screwdriver)"
+        },
+        {
+          "location": "La Cascara Motel",
+          "region": "Draper Bay · Kolt",
+          "code": "6969",
+          "loot": "Scrapper VF5C, Firebug Dominator ($2,950), ~$21.6k–$47.2k dilaporkan."
+        },
+        {
+          "location": "Kingpin Bowling (Let's Go Bowling)",
+          "region": "US-9 S. Port Gellhorn · Kolt",
+          "code": "0300",
+          "loot": "Gutterball Moreland 850 (meja pool NE), Luxury Watch (SE), safe NE. (Awas: beberapa guide typo 0330!)"
+        },
+        {
+          "location": "Sunrise RV Park (Dock)",
+          "region": "Cottonmouth Lake · Kingfishers",
+          "code": "6769",
+          "loot": "Kingfishers Akulus revolver (Osprey RV). (Pejabat: tiada kod)"
+        },
+        {
+          "location": "Big Day Motel (Room 115)",
+          "region": "US-35 Utara Ambrosia",
+          "code": "4242",
+          "loot": "Stoner K17 MCD Auto Pistol + kad Quinton Allen (Silver)."
+        },
+        {
+          "location": "Farm Fix Meth Lab",
+          "region": "N. Belville · Timur Ambrosia",
+          "code": "2121",
+          "loot": "Throttler Verro shotgun, Searing Zombie Bobber (reg $3,750 / jual $8,540). Lebih senang lepas McKittrick Farm!"
+        },
+        {
+          "location": "Declasse '74 Vamos Shed",
+          "region": "NE Grayson · Moses #5",
+          "code": "2727",
+          "loot": "Kereta ke-5 Moses ($4,200). Kod tertera pada papan tanda trailer."
+        },
+        {
+          "location": "Cottonmouth Lake Trailer",
+          "region": "Kelly County",
+          "code": "44017",
+          "loot": "Peti besi bawah microwave (petunjuk poskad dinding)."
+        },
+        {
+          "location": "Leonida Carrier Warehouse",
+          "region": "Selatan Balsero (accessible)",
+          "code": "9256",
+          "loot": "GRX 556, Canis Gunrunner Kamacho, Crowex Octane 'Midas'. Cek laptop pejabat."
+        },
+        {
+          "location": "Nova Auto Junkyard",
+          "region": "Hamlet · M7",
+          "code": "7777",
+          "loot": "Marabunta Grande KZ-59, Albany Teniente Manana. Kod atas dinding bilik tepi."
+        },
+        {
+          "location": "Evergreen Cabin (Horse Monument)",
+          "region": "Lake Tallaloko · Pasca Ch 2",
+          "code": "7304",
+          "loot": "Bilik ritual (terbuka lepas Ch 2 → Tallaloko Knife + Beast Chino)."
+        },
+        {
+          "location": "June Warehouse",
+          "region": "Port Gellhorn · Kolt",
+          "code": "Screwdriver",
+          "loot": "Kolt & Associates Vatra, Truth & Justice Caracara, van pil biru."
+        },
+        {
+          "location": "Stash House (Gellhorn Ave)",
+          "region": "Port Gellhorn · Kolt",
+          "code": "Screwdriver",
+          "loot": "Kolt & Associates 556. Buku nota dalam ada kod Brooks Boatworks."
+        },
+        {
+          "location": "Hog Stars Garage",
+          "region": "Ambrosia · Final Chapter",
+          "code": "Tiada kod",
+          "loot": "Final Chapter Shortstraw shotgun + Devil's Rope Gauntlet ($8,500)."
+        },
+        {
+          "location": "Avery Pawn / Pawn & Gun",
+          "region": "Port Gellhorn",
+          "code": "Rawak",
+          "loot": "Avery: nota hijau atas kalendar staff room (tembak CCTV bukan cloud). Pawn & Gun: sudut belakang kaunter kiri."
+        },
+        {
+          "location": "Prairie Court House",
+          "region": "Port Gellhorn (~80m NE Grill Seekers)",
+          "code": "Rawak",
+          "loot": "Nota hijau sebelah laptop / workbench."
+        },
+        {
+          "location": "Backroom Weed Front / Manatee / Irons",
+          "region": "Kelly County & Ambrosia",
+          "code": "Tiada / Rawak",
+          "loot": "Backroom Weed Front (belakang Pearl House Salon), Manatee Motel, Industrial Weed Grow, Irons Building Supply."
+        }
+      ],
+      "vehicleGuide": {
+        "ironLaw": "Hukum Besi Moses: (1) Bayar guna BuckMe SAHAJA (deposit tunai di ATM dulu). (2) Cuma terima Tracker: None (imbas WAiNK). (3) Jangan curi terlalu dekat kedai Moses atau ada Wanted Level. (4) Respray dulu baru Register! Daily Driver bagi Port Gellhorn Station Garage percuma (garaj termurah app Vice City Real Estate disputed $4,000 vs $5,000).",
+        "cars": [
+          {
+            "name": "Andrew Node's Thrax",
+            "fee": "$70,000",
+            "location": "Starfish Island Mansion (10 No Flusher tags, kod 8554013)",
+            "note": "Hypercar terlaju (9.2 speed)."
+          },
+          {
+            "name": "Purple Drank / Royal Ruby Emerus",
+            "fee": "$29,900",
+            "location": "Chatfield Storage (Waxman) / Vespucci Mansion",
+            "note": "Supercar no tracker. Disputed: Moses tak beli & tak semua save terima free slot."
+          },
+          {
+            "name": "Pegassi Charred Toros",
+            "fee": "$8,950",
+            "location": "Laman depan San4San, La Perle",
+            "note": "SUV terlaju (4 seat, 6 slot, jual ~$22,800). JANGAN repaint atau kesan charred hilang!"
+          },
+          {
+            "name": "Devil's Rope Gauntlet",
+            "fee": "$8,500",
+            "location": "Hog Stars Garage, Ambrosia",
+            "note": "Laju tahap supercar (8.3) + nitro. Kubu geng biker Final Chapter."
+          },
+          {
+            "name": "Outlaw (base)",
+            "fee": "$8,150",
+            "location": "South Kelly County",
+            "note": "Kawalan off-road 8.4 (terbaik standard)."
+          },
+          {
+            "name": "Declasse Burrito '98",
+            "fee": "$8,000",
+            "location": "Street spawn Port Gellhorn",
+            "note": "10 slot simpanan (terbesar untuk angkut barang)."
+          },
+          {
+            "name": "Black Moth Kamacho",
+            "fee": "$6,700",
+            "location": "La Polilla Negra, Watson Bay",
+            "note": "6 seat, 6 slot, boleh pasang winch ATM. Ambil sebelum misi situ aktif (risiko despawn)."
+          },
+          {
+            "name": "Red Hot Hustler",
+            "fee": "$6,500",
+            "location": "Hotel tepi pantai, SW Capri",
+            "note": "Guna Slim Jim."
+          },
+          {
+            "name": "Truth & Justice Caracara",
+            "fee": "$5,550",
+            "location": "June Warehouse yard, Port Gellhorn",
+            "note": "Pikap off-road padu dekat kedai Moses."
+          },
+          {
+            "name": "Smuggler Caracara",
+            "fee": "~$5,550",
+            "location": "Brooks Boatworks docks, N. Port Gellhorn",
+            "note": "Tidak berkunci — tak perlu Slim Jim."
+          },
+          {
+            "name": "Nightlight Schafter",
+            "fee": "$3,650",
+            "location": "Casa Guardia, Little Cuba",
+            "note": "Sedan laju (7.3) + nitro, 4 slot."
+          },
+          {
+            "name": "Firebug Dominator",
+            "fee": "$2,950",
+            "location": "La Cascara Motel, Port Gellhorn",
+            "note": "Supercharger + nitro paling berbaloi untuk ganti kereta perlahan awal."
+          },
+          {
+            "name": "Searing Zombie Bobber",
+            "fee": "$3,750",
+            "location": "Farm Fix Meth Lab (tingkat bawah)",
+            "note": "Jual $8,540 (untung bersih kalau nak buat duit)."
+          },
+          {
+            "name": "Emperor Moses' Sultan",
+            "fee": "~$1,600",
+            "location": "Garaj tepi Moses",
+            "note": "Ganjaran selepas habis semua 6 kereta Moses."
+          },
+          {
+            "name": "Sal's Chino (JDGMNT)",
+            "fee": "Percuma",
+            "location": "Ganjaran One For the Road",
+            "note": "Percuma terus dapat kunci / pandu keluar."
+          }
+        ],
+        "extraNote": "Standout Kelly County tambahan (fee belum disahkan): Acid Youga (dekat Gellhorn Raceway), Circles of Hell Youga (rumah Satanis Gellhorn Ave), Busted Cheater Rebel (Port Gellhorn), Sludge Wraith Injection (Thrillbilly Mud Club), Ghost Cruiser (memorial jalan Port Gellhorn), Glacier Erode, Naughty Boy & Big Game Airboat (Buckskin Swamp). Nota: Blue Drake Penumbra di kontena SCOOP perlukan Cut-Off Tool Ch 3."
+      },
       "missions": [
-        { "order": 1, "title": "What's in the Bag?", "lockout": null, "note": "Permulaan Chapter 2 di Port Gellhorn / Starlet Motel." },
-        { "order": 2, "title": "Take Care of Jason", "lockout": null, "note": "" },
-        { "order": 3, "title": "Overnight Charges", "lockout": "minor", "note": "Linda kutip sewa motel ($900 awal / $1,080 lewat) & tahan rantai emas Lucia sebagai cagaran." },
-        { "order": 4, "title": "Just Moved In", "lockout": null, "note": "" },
-        { "order": 5, "title": "Girls' Trip", "lockout": null, "note": "" },
-        { "order": 6, "title": "Moses", "lockout": null, "note": "Buka kerja curi/hantar kereta Moses & alat Slim Jim." },
-        { "order": 7, "title": "New Look", "lockout": null, "note": "" },
-        { "order": 8, "title": "How Do I Look?", "lockout": null, "note": "" },
-        { "order": 9, "title": "Painkiller Supplier", "lockout": null, "note": "" },
-        { "order": 10, "title": "Ambulance Chaser", "lockout": null, "note": "" },
-        { "order": 11, "title": "Behind on Payments", "lockout": null, "note": "Bayar sewa kepada Linda di kaunter resepsi untuk tebus semula rantai Lucia." },
-        { "order": 12, "title": "Slam Dunk", "lockout": null, "note": "Buka akses jual barang curi kepada Dunk (Dunk's Trailer)." },
-        { "order": 13, "title": "Daily Driver", "lockout": null, "note": "" },
-        { "order": 14, "title": "Breakfast Run", "lockout": null, "note": "" },
-        { "order": 15, "title": "Coffee Break", "lockout": null, "note": "Buka tukar watak bebas antara Lucia & Jason." },
-        { "order": 16, "title": "Prepare for Vice City", "lockout": "major", "note": "Kumpul sekurang-kurangnya $15,000 untuk bergerak ke Vice City." },
-        { "order": 17, "title": "Afternoon Delight", "lockout": "major", "note": "Rompakan Delights Cabaret — ada kod peti besi & pilihan pentas Jason." },
-        { "order": 18, "title": "Checking Out", "lockout": "point_of_no_return", "note": "POINT OF NO RETURN: Pintu bilik air Starlet Motel ('Move to Vice City'). Buat Manual Save dahulu!" }
+        {
+          "order": 1,
+          "title": "What's in the Bag?",
+          "lockout": null,
+          "note": "Permulaan Chapter 2 di Port Gellhorn / Starlet Motel."
+        },
+        {
+          "order": 2,
+          "title": "Ambulance Chaser",
+          "lockout": null,
+          "note": "Misi cerita awal Lucia. (Overnight Charges, Play Nurse & New Look berjalan selari di Story Log.)"
+        },
+        {
+          "order": 3,
+          "title": "Just Moved In",
+          "lockout": "minor",
+          "note": "PERANGKAP SEWA: Jumpa Linda (Overnight Charges) DULU sebelum beli barang = $900 (jika pergi kedai dulu naik $1,080!)."
+        },
+        {
+          "order": 4,
+          "title": "Girls' Trip",
+          "lockout": "minor",
+          "note": "Timed Scene: Patah balik ke Delights Cabaret (~3 PM / ~6 PM petang sama) untuk sorak Vicki di pentas."
+        },
+        {
+          "order": 5,
+          "title": "Moses",
+          "lockout": null,
+          "note": "Buka alat Slim Jim + 1 pendaftaran kereta percuma di kedai Moses."
+        },
+        {
+          "order": 6,
+          "title": "Daily Driver",
+          "lockout": null,
+          "note": "Buka Port Gellhorn Station Garage percuma, app Vice City Real Estate, dan rantaian 6 kereta Moses ($18,610+)."
+        },
+        {
+          "order": 7,
+          "title": "Slam Dunk",
+          "lockout": "minor",
+          "note": "HARD MISSABLE: Loot mayat Dr. Bill ($1,145) sebelum gerak cari Dunk! Buka Dunk sebagai fence."
+        },
+        {
+          "order": 8,
+          "title": "Breakfast Run",
+          "lockout": "major",
+          "note": "Jason pulih sepenuhnya. CUTOFF: Lawatan harian Play Nurse (boost hubungan) tamat di sini!"
+        },
+        {
+          "order": 9,
+          "title": "Coffee Break",
+          "lockout": "major",
+          "note": "UNLOCK TERBESAR CH 2: Tukar watak (D-Pad Right + R1/RB), had BuckMe $100,000, diskaun RydeMe 20%, sasaran $15,000, Veteran Hunted & finale Missing Person."
+        },
+        {
+          "order": 10,
+          "title": "Afternoon Delight",
+          "lockout": "major",
+          "note": "BRANCHING: Help vs Don't Help (kod safe 2008; payout sama $10,000 BuckMe + ~$1,800 tunai)."
+        },
+        {
+          "order": 11,
+          "title": "Thrillbillies",
+          "lockout": null,
+          "note": "Side Job Billy ($2,500 tempat 1 / $1,250 tempat 2). False Alarm: bukan missable (buka semula lepas heat awal Ch 3 reda)."
+        },
+        {
+          "order": 12,
+          "title": "Twist Wrist, Smash, Grab",
+          "lockout": null,
+          "note": "Side Job Billy ($2,000 + Highwayman Sanchez). Bukan missable."
+        },
+        {
+          "order": 13,
+          "title": "Checking Out",
+          "lockout": "point_of_no_return",
+          "note": "HARD PoNR: Sentuh pintu bilik air Starlet Motel lepas cukup $15,000. Tarik kereta dari impound & buat Manual Save dahulu!"
+        }
       ],
       "quickRoute": [
         {
           "step": 1,
           "place": "Starlet Motel (US-183)",
-          "action": "Baca 2 majalah (Help Me Help You Help Me & Children of Wizard Wang), sapu 3 kad koleksi motel, kutip gaya rambut Lucia tepi kolam, dan bantu Wyman baiki Dominator di parkir."
+          "action": "Jumpa Linda DULU ($900), sapu 2 majalah + 3 kad dalaman, belai 3 kucing motel, angkat berat tepi kolam (Lucia), ambil gaya rambut Lucia tepi kolam, dan bantu Wyman baiki Dominator."
         },
         {
           "step": 2,
-          "place": "Kingpin Bowling & Pawn & Gun (Selatan Port Gellhorn)",
-          "action": "Serbu operasi Kolt & Associates di Kingpin Bowling untuk Gutterball Moreland 850 atas meja snuker + peti besi pejabat, kemudian singgah Pawn & Gun ($1,790) untuk Basher Gorse 425."
+          "place": "Brooks Boatworks (Shortcut 1 Minit)",
+          "action": "Masuk lubang pagar timur → naik tangga bangunan kelabu baca peta dinding (log kod 6823, 6969, 0300!), ambil Clunker 556 & Smuggler Caracara (unlocked)."
         },
         {
           "step": 3,
-          "place": "June Warehouse & Tanglewood Ln (Dunk's Trailer)",
-          "action": "Ambil Kolt & Associates Vatra di bahagian selatan June Warehouse, lalu singgah Tanglewood Ln untuk tembak tali sofa tergantung & duduk bagi Couch Potato Mustang .357."
+          "place": "Stash House → June Warehouse → Tanglewood Ln",
+          "action": "Ambil Kolt 556 (Stash House), Kolt Vatra (June Warehouse), lalu tembak tali sofa tergantung tepi Dunk's Trailer untuk Couch Potato Mustang .357."
         },
         {
           "step": 4,
-          "place": "La Cascara Motel & Shrewsbury Drifter (Pantai Port Gellhorn)",
-          "action": "Ambil Scrapper VF5C di bilik tingkat atas barat-laut La Cascara Motel, dan singgah Shrewsbury Drifter ($2,420) jika mahu Darknite Drifter."
+          "place": "La Cascara Motel → Kingpin Bowling → Kedai Senjata",
+          "action": "Ambil Scrapper VF5C (kod 6969) & Firebug Dominator ($2,950). PENTING: Buat One For the Road DULU sebelum rompak Kingpin Bowling (0300, Gutterball Moreland 850)!"
         },
         {
           "step": 5,
-          "place": "Brooks Boatworks → North Kelly County",
-          "action": "Kutip Clunker 556 di tingkat 2 pondok Brooks Boatworks, kemudian tutup trip di tapak perkhemahan barat North Kelly County (makan di atas takhta kayu) untuk Hellspawn Comshot 12."
+          "place": "Ambrosia & North Kelly (Malam / Solo)",
+          "action": "Ambil Stoner K17 MCD (Big Day Motel #115, kod 4242), Throttler Verro (Farm Fix Meth Lab, kod 2121), Jack Sheepe .38 (Biff's), dan buat Circles of Hell + UFO Abduction secara SOLO waktu malam!"
         }
       ],
       "items": [
         {
-          "id": "ch2_linda_rent_necklace",
-          "title": "Bayar Sewa Linda & Tebus Semula Rantai Lucia",
-          "tabs": ["timeline"],
+          "id": "ch2_missing_tourists",
+          "title": "Gellhorn's Missing Tourists → Missing Person (Alvan West)",
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
           "category": "missable",
-          "availableFrom": 3,
+          "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Selepas #3 Overnight Charges · Sebelum #18 Checking Out",
-          "summary": "Jumpa Linda segera ($900; jika lambat naik jadi $1,080) dan bayar sewa di kaunter resepsi sebagai Lucia untuk tebus semula rantai emas Lucia.",
-          "details": "Jika kau keluar dari Chapter 2 tanpa melunaskan sewa dengan Linda, interaksi menebus rantai secara terus di kaunter akan terkunci.",
+          "cutoffMission": 13,
+          "windowLabel": "WAJIB HABIS DLM CH 2 · Elak Bug Soft-Lock Ch 3",
+          "summary": "Poster Starlet Motel → gudang seberang jalan dari Moses (merangkak lubang kanan, 3 foto) → 3 mayat (Report Body) → tunggu lepas #9 Coffee Break → meeting akhir.",
+          "details": "CRITICAL BUG: Habiskan meeting akhir di awal Ch 3 dilaporkan mencetuskan soft-lock (Jason greyed out kekal!). BRANCHING: Pilih ALONE → diculik ke Abandoned Mine dekat Dawson Dam → 3 SENJATA UNIK (Island Poacher FF-50, Mahi Nipper .38, Mason & Keen Longshot). Pilih TOGETHER (sebagai Jason) → Alvan West's glasses (tiada hadiah wang tunai).",
+          "confidence": "critical",
+          "confidenceLabel": "CRITICAL BUG + BRANCHING",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1090285",
+          "mapPinType": "nearby",
+          "mapHint": "Poster di Starlet Motel → gudang seberang jalan dari kedai Moses (pin rujukan di Moses)"
+        },
+        {
+          "id": "ch2_overnight_charges_linda",
+          "title": "Overnight Charges → Jumpa Linda DULU & Tebus Rantai Lucia",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 1,
+          "cutoffType": "before",
+          "cutoffMission": 3,
+          "windowLabel": "SEBELUM #3 Just Moved In · Timed Penalty",
+          "summary": "Jumpa Linda di kaunter Starlet Motel SEBELUM beli barang Just Moved In: sewa hanya $900. Jika pergi kedai dulu, Linda ketuk bilik 06 dan caj naik $1,080 (+10% lewat, +10% lawatan)!",
+          "details": "Bayar menggunakan wang tunai poket (keluarkan dari ATM) dalam misi Story Log Behind on Payments untuk tebus semula rantai emas Lucia. Nota: Family Savings $5,000 dari Ch 1 TIDAK boleh dikeluarkan.",
           "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "confidenceLabel": "Timed Penalty",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1101565",
           "mapPinType": "nearby",
-          "mapHint": "Kaunter resepsi Starlet Motel, US-183 Port Gellhorn (pin rujukan di resepsi Starlet Motel)"
+          "mapHint": "Kaunter resepsi Starlet Motel, US-183 Port Gellhorn (pin rujukan di resepsi motel)"
+        },
+        {
+          "id": "ch2_girls_trip_vicki",
+          "title": "Girls' Trip → Patah Balik Delights Cabaret & Sorak Vicki",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 4,
+          "cutoffType": "during",
+          "cutoffMission": 4,
+          "windowLabel": "SELEPAS #4 Girls' Trip (~3 PM / ~6 PM Petang Sama)",
+          "summary": "Terus patah balik ke Delights Cabaret sejurus tamat Girls' Trip (laporan pemain: ~3 PM terus lepas misi atau ~6 PM petang sama) untuk sorak Vicki di pentas utama.",
+          "details": "Adegan masa terhad (tidak jejaskan 100%, tapi hilang momen unik jika terus skip hari).",
+          "confidence": "verified",
+          "confidenceLabel": "Scene / Timed",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1089608",
+          "mapHint": "Delights Cabaret, Port Gellhorn"
+        },
+        {
+          "id": "ch2_new_look_hair",
+          "title": "New Look (Pearl House): Tukar Warna Sahaja, Jangan Potong!",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 2,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Story Log Errand · Temp Cosmetic",
+          "summary": "Pilih tukar warna rambut sahaja (cth. Jet Black $35), BUKAN potong rambut (Wavy Ponytail $52–$95) kerana tiada satu pun daripada 18 salon jual balik rambut panjang asal Lucia.",
+          "details": "Evaluasi jujur: Dalam Ch 3 (Peach!), cutscene wajib tetap potong rambut Lucia jadi bob — jadi tip ini menyelamatkan rambut panjang asal sepanjang Ch 2 hingga awal Ch 3.",
+          "confidence": "verified",
+          "confidenceLabel": "Temp Cosmetic",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091299",
+          "mapHint": "Pearl House Hair Salon, selatan Port Gellhorn"
+        },
+        {
+          "id": "ch2_slam_dunk_dr_bill",
+          "title": "Slam Dunk: Loot Mayat Dr. Bill ($1,145) Sebelum Cari Dunk!",
+          "spoilerMaskTitle": "Misi #7 — Loot Mayat $1,145 (Hard Missable)",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 7,
+          "cutoffType": "during",
+          "cutoffMission": 7,
+          "windowLabel": "SEMASA #7 Slam Dunk · Hard Missable",
+          "summary": "Sebaik sahaja geng Kolt & Associates menembak Dr. Bill, terus loot mayatnya (Triangle / Y) untuk $1,145 SEBELUM bergerak mencari Dunk.",
+          "details": "Jika terlepas dan teruskan objektif, $1,145 ini hilang kekal dalam playthrough ini.",
+          "confidence": "verified",
+          "confidenceLabel": "HARD MISSABLE",
+          "trackable": true,
+          "spoilerSensitive": true,
+          "hasMapLinks": false
+        },
+        {
+          "id": "ch2_play_nurse",
+          "title": "Play Nurse: Lawat Jason Setiap Hujung Hari (Ikon Pink)",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 2,
+          "cutoffType": "before",
+          "cutoffMission": 8,
+          "windowLabel": "SEBELUM #8 Breakfast Run · Hard Missable",
+          "summary": "Lawat Jason di bilik Starlet Motel sebagai Lucia setiap hujung hari (ikon pink) sebelum dia pulih dalam Breakfast Run untuk menaikkan tahap hubungan.",
+          "details": "Hilang kekal sebaik sahaja #8 Breakfast Run bermula.",
+          "confidence": "verified",
+          "confidenceLabel": "HARD MISSABLE",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1101565",
+          "mapPinType": "nearby",
+          "mapHint": "Bilik Starlet Motel, US-183 Port Gellhorn (pin rujukan di Starlet Motel)"
+        },
+        {
+          "id": "ch2_kyle_strawberry",
+          "title": "Kyle's Mutated Strawberry (+Permanent Max Stamina!)",
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
+          "category": "missable",
+          "availableFrom": 1,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "McKittrick Farm · HARD MISSABLE (STAT!)",
+          "summary": "Ambil flyer Pilot Wanted di resepsi/kafeteria Starlet Motel → buat kerja crop dust & van bahan kimia untuk Kyle → MAKAN TERUS strawberi yang Kyle hulur (+Permanent Max Stamina!).",
+          "details": "AMARAN: Jangan tolak atau campak strawberi — prompt Eat boleh glitch hilang kekal! Biasanya watak aktif sahaja dapat buff. Bonus: menyelesaikan tugasan ini buat serbuan Farm Fix Meth Lab (kod 2121) jauh lebih senang!",
+          "confidence": "critical",
+          "confidenceLabel": "HARD MISSABLE · STAT",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115584",
+          "mapPinType": "nearby",
+          "mapHint": "Flyer Pilot Wanted di resepsi/kafeteria Starlet Motel → McKittrick Farm, Frogswater (pin rujukan di landasan Kyle)"
         },
         {
           "id": "ch2_wyman_dominator",
-          "title": "Bantu Wyman Baiki '67 Dominator (Focus Buff Kekal)",
-          "tabs": ["timeline"],
+          "title": "Wyman's Car (Parkir Motel → Focus Boost + $50)",
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Parkir Starlet Motel · Sebelum #18 Checking Out",
-          "summary": "Cari mekanik bernama Wyman di parkir Starlet Motel dan bantu ujian pendikit keretanya — tahan jarum dalam zon merah jambu ikut arahannya.",
-          "details": "Ganjaran: bonus stat Focus kekal + $50 melalui BuckMe. Interaksi ini hilang terus selepas kau tinggalkan Starlet Motel dalam Checking Out.",
+          "cutoffMission": 13,
+          "windowLabel": "Parkir Starlet Motel · Sebelum #13 Checking Out",
+          "summary": "Jumpa Wyman di parkir Starlet Motel dan bantu ujian pendikit keretanya ikut arahan untuk Focus boost + $50 BuckMe serta membuka laluan Thrillbillies.",
+          "details": "Interaksi parkir ini hilang kekal sebaik Starlet Motel ditutup dalam Checking Out.",
           "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "confidenceLabel": "HARD MISSABLE",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1101565",
           "mapPinType": "nearby",
-          "mapHint": "Kawasan parkir luar Starlet Motel, US-183 (pin rujukan di Starlet Motel)"
+          "mapHint": "Parkir luar Starlet Motel, US-183 Port Gellhorn (pin rujukan di Starlet Motel)"
+        },
+        {
+          "id": "ch2_three_motel_cats",
+          "title": "Three Motel Cats (Focus & Criminal Profile)",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 1,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Sekitar Starlet Motel · Sebelum #13 Checking Out",
+          "summary": "Cari dan berinteraksi dengan ketiga-tiga kucing sekitar kawasan Starlet Motel untuk Focus boost, progres Focus & entri Criminal Profile.",
+          "details": "Hilang akses kekal selepas meninggalkan Starlet Motel.",
+          "confidence": "verified",
+          "confidenceLabel": "HARD MISSABLE",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1101565",
+          "mapPinType": "nearby",
+          "mapHint": "Sekitar bangunan & halaman Starlet Motel, US-183 (pin rujukan di Starlet Motel)"
+        },
+        {
+          "id": "ch2_poolside_weights",
+          "title": "Poolside Weights (Latih Strength / HP Lucia)",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 1,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Kolam Starlet Motel · Sebelum #13 Checking Out",
+          "summary": "Gunakan peralatan angkat berat di tepi kolam Starlet Motel untuk melatih stat Strength / HP Lucia sebelum motel ditutup.",
+          "details": "Akses peralatan senaman tepi kolam ini hilang selepas Checking Out.",
+          "confidence": "verified",
+          "confidenceLabel": "HARD MISSABLE",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099432",
+          "mapPinType": "nearby",
+          "mapHint": "Tepi kolam renang hadapan Starlet Motel, US-183 (pin rujukan di kolam motel)"
+        },
+        {
+          "id": "ch2_ue_mud_club",
+          "title": "UE Mud Club Prompt ('67 Dominator Buggy — Ultimate Edition)",
+          "tabs": [
+            "timeline"
+          ],
+          "category": "missable",
+          "availableFrom": 1,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Ultimate Edition Sahaja · Sebelum #13 Checking Out",
+          "summary": "Jika kau memiliki Ultimate Edition, aktifkan prompt Mud Club di Starlet Motel untuk buka '67 Vapid Dominator Buggy (Paradise Garage, Watson Bay) & rantaian restorasi Classic Car.",
+          "details": "Ditanda info opsional supaya tidak mengganggu peratusan progres pemain Standard Edition.",
+          "confidence": "verified",
+          "confidenceLabel": "HARD MISSABLE (UE)",
+          "trackable": false,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1101565",
+          "mapPinType": "nearby",
+          "mapHint": "Starlet Motel, US-183 Port Gellhorn (pemilik Ultimate Edition sahaja)"
+        },
+        {
+          "id": "ch2_moses_6_cars",
+          "title": "Steal Vehicles for Moses (6 Kereta = $18,610+ & Sultan)",
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
+          "category": "loot",
+          "availableFrom": 6,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Selepas #6 Daily Driver · Turutan Tetap",
+          "summary": "1) Yosemite 1500 ($1,850, Bastion St) → 2) Futo '85 ($1,500, Draper Island) → 3) Hellion '95 ($1,400, Orchard Ave) → 4) BF Bandito '77 ($3,350, Buckskin Swamp) → 5) Vamos '74 ($4,200, NE Grayson, kod shed 2727) → 6) Western Nightblade ($6,310, Ambrosia).",
+          "details": "EXPLOIT DISAHKAN GTABase: Park BF Bandito '77 dekat Buckskin Swamp → buat Meditation Spot berdekatan → Bandito baru spawn → hantar dua-dua (+~$3,185 ekstra!). Ganjaran akhir: Emperor Moses' Sultan (~$1,600 register).",
+          "copyCode": "2727",
+          "copyCodeLabel": "Kod Keypad Shed Vamos '74 (Kereta #5)",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1090285",
+          "mapHint": "Kedai Moses, Port Gellhorn (kod shed Vamos #5: 2727 di NE Grayson)"
+        },
+        {
+          "id": "ch2_one_for_the_road",
+          "title": "One For the Road (Hidden Event → Sal's Chino Percuma)",
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
+          "category": "missable",
+          "availableFrom": 6,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "SOLO · Syarat: Kingpin Bowling Belum Greyed Out!",
+          "summary": "Pusing jalan utama selatan Port Gellhorn (dekat Lewis St. / Park Mall) secara SOLO dan dengar bunyi tembakan. Bantu Sal → Ammu-Nation → serbu Kingpin Bowling → hantar pulang.",
+          "details": "SYARAT TERSEMBUNYI (PowerPyx): Kingpin Bowling TAK BOLEH greyed out (baru lepas dirompak), jika tidak event ini tidak akan spawn! Ganjaran: Sal's Chino (plat JDGMNT, percuma!).",
+          "confidence": "verified",
+          "confidenceLabel": "Hidden Event",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091956",
+          "mapPinType": "nearby",
+          "mapHint": "Jalan utama selatan Port Gellhorn dekat Lewis St. / Park Mall (pin rujukan di Kingpin Bowling)"
+        },
+        {
+          "id": "ch2_veteran_hunted",
+          "title": "Veteran Hunted (Meet Bret → Killtelligence SM-69)",
+          "tabs": [
+            "timeline",
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "yellow",
+          "availableFrom": 9,
+          "cutoffType": "before",
+          "cutoffMission": 13,
+          "windowLabel": "Selepas #9 Coffee Break · JASON SOLO",
+          "summary": "Selepas Coffee Break, Jason sahaja akan menerima teks daripada Bret Vogel — pergi secara solo ke kabin di utara Lummox County (Mount Kalaga).",
+          "details": "Ganjaran: $500 BuckMe + senjata unik Killtelligence SM-69 + membuka 15 hunting target decks.",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapHint": "Kabin utara Lummox County, Mount Kalaga (tunggu teks Bret Vogel sebagai Jason)"
         },
         {
           "id": "ch2_afternoon_delight",
-          "title": "Afternoon Delight: Kod Peti Besi 2008 & Pilihan Pentas Jason",
-          "spoilerMaskTitle": "Misi #17 — Kod Peti Besi & Pilihan Backstage (Missable)",
-          "tabs": ["timeline"],
+          "title": "Afternoon Delight: Help vs Don't Help & Kod Safe 2008",
+          "spoilerMaskTitle": "Misi #10 — Cabang Pilihan Backstage & Kod Peti Besi",
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
-          "availableFrom": 17,
+          "availableFrom": 10,
           "cutoffType": "during",
-          "cutoffMission": 17,
-          "windowLabel": "SEMASA #17 Afternoon Delight",
-          "summary": "Di bilik persalinan belakang Delights Cabaret, pilih 'Help' apabila Mario minta Jason naik pentas untuk elak tembak-menembak & buka dialog/pakaian ekstra, lalu guna kod 2008 di pejabat Frankie Delight.",
-          "details": "Vicki teks kod peti besi 2008 sebelum rompakan (bayaran tunai akhir Vicki sama sahaja sama ada Jason menari atau tidak, tetapi memilih 'Help' memberi laluan menyamar yang jauh lebih bersih + konten unik).",
+          "cutoffMission": 10,
+          "windowLabel": "SEMASA #10 Afternoon Delight · BRANCHING",
+          "summary": "HELP: Jason menari dengan Mario/Lucky (cutscene tambahan + polis/bikers kurang agresif + wajib beli baju baru + pandu sendiri jumpa Vicki). DON'T HELP: Tembak siling, terus shootout agresif, skip beli baju (terus spawn di jeti).",
+          "details": "Kedua-dua cabang guna kod peti besi 2008 di pejabat Frankie Delight dan beri payout SAMA: $10,000 BuckMe (esok) + ~$1,800 tunai.",
           "copyCode": "2008",
-          "copyCodeLabel": "Kod Peti Besi Pejabat Frankie",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "copyCodeLabel": "Kod Peti Besi Delights Cabaret",
+          "confidence": "branching",
+          "confidenceLabel": "BRANCHING",
           "trackable": true,
           "spoilerSensitive": true,
-          "hasMapLinks": false
+          "hasMapLinks": true,
+          "mapgenieId": "1089608",
+          "mapHint": "Delights Cabaret, Port Gellhorn"
         },
         {
           "id": "ch2_checking_out_ambush",
-          "title": "Checking Out: Serang Hendap Motel & Ambil Shotgun Atas Katil",
-          "spoilerMaskTitle": "Misi #18 (Point of No Return) — Senjata & Amaran Akhir",
-          "tabs": ["timeline"],
+          "title": "Checking Out: Tarik Impound + Shotgun Atas Katil Motel",
+          "spoilerMaskTitle": "Misi #13 (Hard PoNR) — Peringatan Akhir & Shotgun Bilik",
+          "tabs": [
+            "timeline"
+          ],
           "category": "missable",
-          "availableFrom": 18,
+          "availableFrom": 13,
           "cutoffType": "during",
-          "cutoffMission": 18,
-          "windowLabel": "SEMASA #18 Checking Out",
-          "summary": "Sebaik sahaja serang hendap bermula di dalam bilik Starlet Motel, ambil shotgun di atas katil sebelum keluar bertempur.",
-          "details": "Pastikan kau sudah buat Manual Save sebelum ketik pintu bilik air ('Move to Vice City') kerana Starlet Motel akan ditutup terus sebagai safehouse selepas misi ini.",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "cutoffMission": 13,
+          "windowLabel": "SEMASA #13 Checking Out · HARD PoNR",
+          "summary": "SEBELUM sentuh pintu bilik air: tarik keluar kereta personal dari Port Gellhorn impound lot & buat Manual Save. SEMASA shootout bermula: kutip shotgun di atas katil bilik motel!",
+          "details": "Starlet Motel dikunci kekal sebagai safehouse selepas misi ini (Port Gellhorn cuma \"too hot\" sekejap dan dibuka semula awal Chapter 3).",
+          "confidence": "critical",
+          "confidenceLabel": "HARD PoNR",
           "trackable": true,
           "spoilerSensitive": true,
           "hasMapLinks": false
         },
         {
-          "id": "ch2_arthur_morgan_hat",
-          "title": "Topi Arthur Morgan — RDR2 Easter Egg (Yard Sale)",
-          "tabs": ["timeline", "loot"],
+          "id": "ch2_circles_of_hell",
+          "title": "Circles of Hell (DOOM Homage → Max Health + Hellspawn 12)",
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
-          "availableFrom": 1,
-          "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Orchard Ave · Port Gellhorn",
-          "summary": "Cari acara yard sale (ada belon & papan tanda) di Orchard Avenue selatan Port Gellhorn dan beli 'Genuine Cowboy Hat' ($5–$35) untuk almari Jason & Lucia.",
-          "details": "Sesetengah pemain Reddit turut melaporkan lokasi ganti atas bumbung kedai berhampiran mini-golf Waning Sands jika terlepas acara yard sale.",
+          "weaponTier": "yellow",
+          "windowLabel": "SOLO Malam (~22:00–04:00) · Permanent Max Health!",
+          "summary": "Rumah sudut kuning di Gellhorn Ave (utara Kolt Stash House) — pergi SOLO waktu malam (partner ikut = garaj tutup!). Puji lagu Beelzebub & Dave → naik van → pandang unggun api → tumpaskan kambing & demon meletup sampai bar Satan merah.",
+          "details": "KRITIKAL: WAJIB kutip Hellspawn Comshot 12 secara MANUAL di sebelah takhta kayu selepas bangun (tak masuk inventori automatik!). Ganjaran lain: Permanent Max Health, baju Circles of Hell, tatu demon & Circles of Hell Youga.",
           "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "confidenceLabel": "Permanent Stat + Unik",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
-          "mapHint": "Orchard Avenue, selatan Port Gellhorn (cari belon & meja yard sale)"
+          "mapgenieId": "1099358",
+          "mapHint": "Mula di rumah sudut kuning Gellhorn Ave (~22:00–04:00 SOLO); pin tepat pada lokasi kutipan Hellspawn Comshot 12 di takhta kayu"
         },
         {
-          "id": "ch2_missing_tourists",
-          "title": "Siasatan Misteri: Gellhorn's Missing Tourists",
-          "tabs": ["timeline", "loot"],
+          "id": "ch2_ufo_abduction",
+          "title": "UFO Abduction (Permanent Health, Stamina & Focus!)",
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
-          "availableFrom": 1,
-          "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Misteri Port Gellhorn",
-          "summary": "Siasat poster pelancong hilang sekitar motel Port Gellhorn & foto misteri di galeri telefon (kawasan tempat besi buruk & pokok) untuk bongkar pembunuh bersiri dan bilik trofi rahsia.",
-          "details": "Sebaiknya selesaikan ketika sedang bebas meneroka Port Gellhorn dalam Chapter 2.",
+          "windowLabel": "SOLO ~22:00+ (Paling Konsisten 02:00 AM+) · 3 Permanent Stats",
+          "summary": "Jalan sunyi belakang timur Port Gellhorn / NW Starlet Motel (SOLO, ~02:00 AM+) → kereta tinggal berkelip → selamatkan wanita → cuba ambil kereta → kena sedut UFO!",
+          "details": "Tidur beberapa malam (watak sama) untuk mimpi kapal induk → buka pangkalan alien selatan Hamlet (kod keypad unik setiap save!). Bonus tontonan kecil: panjat tangga belakang rumah shuttle buatan barat Ambrosia lepas 02:00 AM.",
           "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "confidenceLabel": "Permanent 3 Stats!",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
-          "mapHint": "Poster hilang sekitar motel Port Gellhorn & kawasan pinggir bandar"
+          "mapHint": "Jalan sunyi timur Port Gellhorn / NW Starlet Motel (SOLO lepas 02:00 AM)"
         },
         {
           "id": "ch2_clunker_556",
-          "title": "Clunker 556 Carbine Rifle (Senjata Unik)",
-          "tabs": ["loot"],
+          "title": "Clunker 556 Carbine Rifle + Shortcut Peta Dinding",
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "Brooks Boatworks · Operasi Haraman",
-          "summary": "Raifal serbu unik (Kuning — kekal untuk Jason & Lucia) di tingkat 2 sebuah pondok dalam kawasan geng Brooks Boatworks di Port Gellhorn.",
-          "details": "Kawasan operasi Kolt & Associates (keselamatan tinggi) — turut mempunyai peti besi pejabat & peti besi gudang berhampiran.",
+          "windowLabel": "Brooks Boatworks · Kod Warehouse 6823",
+          "summary": "Raifal serbu unik (Kuning — kekal) di tingkat 2 pondok dalam kompaun Brooks Boatworks, utara Port Gellhorn. Jangan lupa Smuggler Caracara (unlocked) di dok!",
+          "details": "SHORTCUT 1 MINIT: Masuk lubang pagar timur → naik tangga bangunan kelabu → tahan L2/LT baca peta dinding untuk log terus kod Brooks Boatworks (6823), La Cascara (6969) & Kingpin Bowling (0300).",
+          "copyCode": "6823",
+          "copyCodeLabel": "Kod Safe Warehouse Brooks Boatworks",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099323",
-          "mapHint": "Tingkat 2 pondok dalam kompaun Brooks Boatworks, Port Gellhorn"
+          "mapHint": "Tingkat 2 pondok dalam kompaun Brooks Boatworks, utara Port Gellhorn"
         },
         {
           "id": "ch2_gutterball_moreland",
           "title": "Gutterball Moreland 850 (Shotgun Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "Kingpin Bowling · Operasi Haraman",
-          "summary": "Shotgun pam unik berwarna biru-hitam dengan corak pin boling — berada dalam beg senjata di atas meja snuker ruang arked Kingpin Bowling.",
-          "details": "Terletak di bahagian timur-laut pusat boling terbiar Kingpin Bowling, tepi US-9 di selatan Port Gellhorn (juga ada peti besi pejabat).",
+          "windowLabel": "Kingpin Bowling · Kod Safe 0300",
+          "summary": "Shotgun pam unik biru-hitam corak pin boling di atas meja pool ruang arked NE Kingpin Bowling, tepi US-9 selatan Port Gellhorn. Turut ada Luxury Watch (bilik SE) & peti besi NE.",
+          "details": "Kod peti besi sah: 0300 (awas: beberapa panduan online tersalah taip 0330!). Tip: Selesaikan event One For the Road DULU sebelum rompak sini supaya Kingpin Bowling tak greyed out.",
+          "copyCode": "0300",
+          "copyCodeLabel": "Kod Safe NE Kingpin Bowling",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099387",
-          "mapHint": "Meja snuker ruang arked timur-laut Kingpin Bowling, tepi US-9 Port Gellhorn"
+          "mapHint": "Meja pool ruang arked NE Kingpin Bowling, tepi US-9 selatan Port Gellhorn"
         },
         {
           "id": "ch2_couch_potato_357",
           "title": "Couch Potato Mustang .357 (Revolver Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "Tanglewood Ln · Berhampiran Dunk's Trailer",
-          "summary": "Cari sofa yang tergantung pada pokok di hadapan rumah bergerak tepi Tanglewood Ln — tembak tali sofa dan duduk di atasnya untuk dapat revolver unik ini!",
-          "details": "Sangat dekat dengan lokasi Dunk's Trailer, boleh kutip sekali gus masa singgah jual barang curi.",
+          "windowLabel": "Tanglewood Ln · Seberang Dunk's Trailer",
+          "summary": "Cari sofa tergantung dari pokok di Tanglewood Ln (seberang trailer Dunk) — tembak tali sofa dan duduk di atasnya untuk dapat revolver unik ini!",
+          "details": "Boleh kutip serentak masa singgah jual barang curi kepada Dunk.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099351",
-          "mapHint": "Sofa tergantung pada pokok di Tanglewood Ln (berhampiran Dunk's Trailer), Port Gellhorn"
+          "mapHint": "Sofa tergantung pada pokok di Tanglewood Ln (seberang Dunk's Trailer), Port Gellhorn"
         },
         {
           "id": "ch2_scrapper_vf5c",
-          "title": "Scrapper VF5C Compact Military SMG (Senjata Unik)",
-          "tabs": ["loot"],
+          "title": "Scrapper VF5C Compact Military SMG + Firebug Dominator",
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "La Cascara Motel · Pantai Port Gellhorn",
-          "summary": "SMG unik yang sangat berguna dalam kenderaan — terletak dalam bilik tingkat atas barat-laut motel terbiar La Cascara di pantai Port Gellhorn.",
-          "details": "Kawasan operasi Kolt & Associates (keselamatan tinggi) — semak juga peti besi bilik leftenan di situ.",
+          "windowLabel": "La Cascara Motel · Kod Safe 6969",
+          "summary": "SMG kompak unik (mantap untuk drive-by) di bilik tingkat atas barat-laut motel terbiar La Cascara, Draper Bay. Hasil rompakan dilaporkan ~$21.6k–$47.2k!",
+          "details": "Turut menempatkan kereta Firebug Dominator ($2,950 daftar di Moses — supercharger + nitro paling berbaloi awal Ch 2).",
+          "copyCode": "6969",
+          "copyCodeLabel": "Kod Safe La Cascara Motel",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099389",
-          "mapHint": "Bilik tingkat atas barat-laut La Cascara Motel, pantai Port Gellhorn"
+          "mapHint": "Bilik tingkat atas barat-laut La Cascara Motel, Draper Bay, Port Gellhorn"
         },
         {
           "id": "ch2_kolt_vatra",
           "title": "Kolt & Associates Vatra Heavy SMG (Senjata Unik)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "June Warehouse · Operasi Haraman",
-          "summary": "SMG berat unik dalam beg senjata di bahagian selatan June Warehouse, tepi persimpangan US-9 dan Glenwood Ave di Port Gellhorn.",
-          "details": "Juga terdapat peti besi gudang June Warehouse di dalam kawasan operasi yang sama.",
+          "windowLabel": "June Warehouse · Safe Screwdriver",
+          "summary": "SMG berat unik dalam beg senjata di bahagian selatan June Warehouse, tepi US-9 & Glenwood Ave, Port Gellhorn.",
+          "details": "Juga ada pikap Truth & Justice Caracara ($5,550 register) di laman luar dan van pil biru melarikan diri.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
@@ -882,31 +1630,117 @@
           "mapHint": "Bahagian selatan June Warehouse, tepi US-9 & Glenwood Ave, Port Gellhorn"
         },
         {
-          "id": "ch2_hellspawn_comshot",
-          "title": "Hellspawn Comshot 12 (Shotgun Unik Rahsia)",
-          "tabs": ["loot"],
+          "id": "ch2_kolt_556",
+          "title": "Kolt & Associates 556 Carbine Rifle (Senjata Unik)",
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "yellow",
-          "windowLabel": "North Kelly County · Cabaran Rahsia",
-          "summary": "Shotgun tempur unik sebagai ganjaran cabaran rahsia di tapak perkhemahan jalan sisi barat North Kelly County — makan sesuatu sambil duduk di atas takhta kayu berukir!",
-          "details": "Sediakan snek/makanan dalam inventori sebelum ke tapak perkhemahan ini. Kekal dalam weapon locker Ammu-Nation selepas dibuka.",
+          "windowLabel": "Stash House · Gellhorn Ave",
+          "summary": "Raifal serbu unik di atas kaunter dapur Stash House (operasi Kolt keselamatan sederhana) di Gellhorn Ave, Port Gellhorn.",
+          "details": "Peti besi di sebelah peti sejuk (guna screwdriver) dan buku nota di dalam turut mencatatkan kod Brooks Boatworks.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
-          "mapgenieId": "1099358",
-          "mapHint": "Tapak perkhemahan jalan sisi barat North Kelly County (takhta kayu berukir)"
+          "mapgenieId": "1099390",
+          "mapHint": "Kaunter dapur Stash House, Gellhorn Ave, Port Gellhorn"
+        },
+        {
+          "id": "ch2_kingfishers_akulus",
+          "title": "Kingfishers Akulus Heavy Revolver (Senjata Unik)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "yellow",
+          "windowLabel": "Sunrise RV Park · Kod Dock Safe 6769",
+          "summary": "Revolver berat unik di atas katil dalam karavan Osprey RV di operasi Kingfishers Sunrise RV Park, Cottonmouth Lake / Pelican Valley.",
+          "details": "Ada 2 peti besi: Dock Warehouse Safe (kod 6769) & Office Safe belakang kaunter (tiada kod).",
+          "copyCode": "6769",
+          "copyCodeLabel": "Kod Safe Dock Sunrise RV Park",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099362",
+          "mapHint": "Atas katil dalam Osprey RV, Sunrise RV Park, Cottonmouth Lake"
+        },
+        {
+          "id": "ch2_stoner_k17",
+          "title": "Stoner K17 MCD Automatic Pistol (Senjata Unik)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "yellow",
+          "windowLabel": "Big Day Motel Room 115 · Kod 4242",
+          "summary": "Pistol automatik unik di atas meja tepi katil dalam Bilik 115 Big Day Motel, tepi US-35 di utara Ambrosia (buka pintu guna keypad 4242).",
+          "details": "Periksa juga peti besi kabinet belakang Bilik 115 untuk kad koleksi Quinton Allen (Silver)!",
+          "copyCode": "4242",
+          "copyCodeLabel": "Kod Keypad Bilik 115 Big Day Motel",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099337",
+          "mapHint": "Bilik 115 Big Day Motel, tepi US-35 utara Ambrosia (keypad 4242)"
+        },
+        {
+          "id": "ch2_throttler_vero",
+          "title": "Throttler Verro Shotgun + Searing Zombie Bobber",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "yellow",
+          "windowLabel": "Farm Fix Meth Lab · Kod 2121",
+          "summary": "Shotgun separa-auto unik di balkoni tingkat 2 pejabat tenggara Farm Fix Meth Lab (Chastity Ave, N. Belville, timur Ambrosia).",
+          "details": "TIP: Siapkan kerja McKittrick Farm (Kyle) dahulu untuk elak serbuan keras! Tingkat bawah ada motosikal Searing Zombie Bobber (daftar $3,750 / jual $8,540).",
+          "copyCode": "2121",
+          "copyCodeLabel": "Kod Farm Fix Meth Lab",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099386",
+          "mapHint": "Balkoni tingkat 2 pejabat tenggara Farm Fix Meth Lab, N. Belville"
+        },
+        {
+          "id": "ch2_shortstraw_hog_stars",
+          "title": "Final Chapter Shortstraw + Devil's Rope Gauntlet",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "yellow",
+          "windowLabel": "Hog Stars Garage · Ambrosia",
+          "summary": "Shotgun laras pendek unik tergantung pada dinding bar belakang Hog Stars Garage (kubu Final Chapter MC, Acacia St., Ambrosia).",
+          "details": "Di dalam garaj yang sama terparkir Devil's Rope Gauntlet (pace supercar 8.3 + nitro — daftar $8,500 di Moses).",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099384",
+          "mapHint": "Dinding bar belakang Hog Stars Garage, Acacia St., Ambrosia"
         },
         {
           "id": "ch2_basher_gorse",
           "title": "Basher Gorse 425 Stubby Shotgun ($1,790)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
           "windowLabel": "Pawn & Gun · Port Gellhorn",
-          "summary": "Varian shotgun pendek unik yang dijual eksklusif di kedai Pawn & Gun, Port Gellhorn pada harga $1,790.",
-          "details": "Senjata dibeli di kedai adalah kekal dan boleh diakses semula dari loker senjata dalam bab seterusnya.",
+          "summary": "Varian shotgun pendek eksklusif kedai Pawn & Gun, Port Gellhorn ($1,790). Kekal dalam koleksi selepas dibeli.",
+          "details": "Nota rompakan: Peti besi Pawn & Gun (kod rawak) berada di sudut belakang kaunter kiri.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
@@ -918,120 +1752,232 @@
         {
           "id": "ch2_darknite_drifter",
           "title": "Darknite Drifter Double Barrel Shotgun ($2,420)",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "weapon",
           "weaponTier": "blue",
-          "windowLabel": "Shrewsbury Drifter · Port Gellhorn",
-          "summary": "Varian shotgun laras berkembar unik yang dijual di Shrewsbury Drifter, Port Gellhorn pada harga $2,420.",
-          "details": "Kekal dalam koleksi senjata selepas dibeli.",
+          "windowLabel": "Gellhorn Outfitters / Shrewsbury · Port Gellhorn",
+          "summary": "Varian shotgun laras berkembar eksklusif Port Gellhorn ($2,420 — disenaraikan di Gellhorn Outfitters / Shrewsbury Drifter). Kekal selepas dibeli.",
+          "details": "Nota Pick Up a Gun (lepas Coffee Break): Gugurkan senjata jalanan dahulu di Gellhorn Outfitters jika mahu tuntut pistol Lucia.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099316",
-          "mapHint": "Shrewsbury Drifter, barat Port Gellhorn"
+          "mapHint": "Port Gellhorn (pin tepat pada Darknite Drifter; semak juga Gellhorn Outfitters)"
+        },
+        {
+          "id": "ch2_jack_sheepe_38",
+          "title": "Jack Sheepe H&L .38 Revolver ($2,260)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "weaponTier": "blue",
+          "windowLabel": "Biff's Gun Supply · Ambrosia",
+          "summary": "Revolver double-action unik dijual eksklusif di Biff's Gun Supply, Ambrosia pada harga $2,260.",
+          "details": "Kekal dalam loker senjata Ammu-Nation selepas dibeli.",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099314",
+          "mapHint": "Biff's Gun Supply, Ambrosia"
         },
         {
           "id": "ch2_lucia_pool_hairstyle",
           "title": "Gaya Rambut Lucia: Lilac-Brown 90s Beachy Waves",
-          "tabs": ["loot"],
+          "tabs": [
+            "loot"
+          ],
           "category": "loot",
           "windowLabel": "Kolam Starlet Motel · Bonus",
           "summary": "Majalah gaya rambut percuma untuk Lucia — tersembunyi di bawah kerusi di tepi kolam renang hadapan Starlet Motel (US-183).",
-          "details": "Ramai pemain terlepas item ini walaupun betul-betul di depan safehouse Chapter 2!",
+          "details": "Ramai pemain terlepas walaupun terletak betul-betul di depan safehouse Chapter 2!",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1099432",
-          "mapHint": "Bawah kerusi di tepi kolam renang hadapan Starlet Motel, US-183"
+          "mapHint": "Bawah kerusi tepi kolam hadapan Starlet Motel, US-183"
         },
         {
-          "id": "ch2_pitchpole_ufo",
-          "title": "Misteri UFO Waktu Malam (Pitchpole Rd)",
-          "tabs": ["loot"],
+          "id": "ch2_meditation_kelly",
+          "title": "3 Meditation Spots Kelly County (Buat Jason & Lucia = 6/18)",
+          "tabs": [
+            "loot"
+          ],
           "category": "mystery",
-          "windowLabel": "Easter Egg · Kelly County",
-          "summary": "Fenomena kemunculan UFO waktu malam di sekitar Pitchpole Rd, Kelly County.",
-          "details": "Bebas diteroka bila-bila masa (tidak missable) — bawa kamera telefon jika mahu rakam!",
+          "windowLabel": "Trofi Positive Mental Attitude · 15/18 untuk 100%",
+          "summary": "1) Swamp (dok Buckskin Swamp) · 2) Worn Stone (Sungai Emerald, Camp Moonflower) · 3) Red Rocks (lintasan rel/lebuh raya Manifest Canyon).",
+          "details": "Buat ketiga-tiganya dengan KEDUA-DUA Jason & Lucia untuk 6/18 progres (perlu 15/18 untuk 100%, semua spot untuk trofi Positive Mental Attitude). Juga ada 19 Cocaine Flamingos di Kelly County.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
-          "mapHint": "Kawasan Pitchpole Rd, Kelly County (waktu malam)"
+          "mapgenieId": "1097630",
+          "mapPinType": "nearby",
+          "mapHint": "Pin pada Swamp Meditation Spot (Buckskin Swamp); Worn Stone di Emerald Springs & Red Rocks di Manifest Canyon"
+        },
+        {
+          "id": "ch2_horse_monument",
+          "title": "Monument of Leonidan Supremacy (Horse Monument)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Manifest Canyon (SR-73) · Kod Ritual 7304",
+          "summary": "Monolit dikelilingi patung kuda di SR-73 Manifest Canyon — kilat & bunyi Morse ketika ribut malam; 4 simbol + 2 emel membuka kod 7304 bilik ritual Evergreen Cabin (Lake Tallaloko).",
+          "details": "Bilik ritual Evergreen Cabin terbuka selepas Chapter 2 (ganjaran: Tallaloko Knife + Beast Chino).",
+          "copyCode": "7304",
+          "copyCodeLabel": "Kod Bilik Ritual Evergreen Cabin",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091713",
+          "mapHint": "Monument of Leonidan Supremacy, SR-73 barat Manifest Canyon"
+        },
+        {
+          "id": "ch2_stranger_things_cave",
+          "title": "Stranger Things Cave (Manifest Canyon Easter Egg)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Manifest Canyon · Scenic + Kad Chrissie (Purple)",
+          "summary": "Gua rekahan batu berhampiran landasan kereta api utara Port Gellhorn (paling senang nampak guna helikopter) — basikal, tanda kapur, kotak pizza, lubang Upside Down & kad ungu Chrissie.",
+          "details": "Tiada ganjaran stat/duit — Easter egg scenic + kad koleksi Chrissie (Purple) di tepi peti dalam gua.",
+          "confidence": "verified",
+          "confidenceLabel": "Disahkan",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091924",
+          "mapHint": "Gua gunung berhampiran landasan kereta api, Manifest Canyon (pin tepat pada kad Chrissie - Purple)"
+        },
+        {
+          "id": "ch2_church_trucks_glitch",
+          "title": "Port Gellhorn Church Trucks (Glitch Refill Loot)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "loot",
+          "windowLabel": "Gellhorn Center of Praise · Patch Risk",
+          "summary": "Di lot parkir Gellhorn Center of Praise & Purpose, peti loot atas katil trak pikap terisi semula apabila kau pandu hilang dari pandangan & patah balik.",
+          "details": "Ditemui 16 Dis 2026 selepas patch v1.003.001 — berisiko ditampal dalam patch akan datang. Ditanda opsional.",
+          "confidence": "patch",
+          "confidenceLabel": "PATCHED RISK",
+          "trackable": false,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapHint": "Lot parkir Gellhorn Center of Praise & Purpose, Port Gellhorn"
+        },
+        {
+          "id": "ch2_arthur_morgan_hat",
+          "title": "Topi Arthur Morgan ($5) — RDR2 Easter Egg",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Port Gellhorn Yard Sale / Frontier Adventure Golf",
+          "summary": "FALSE ALARM (TIDAK MISSABLE): Acara yard sale di Orchard Ave berulang dalam Ch 3–5/endgame, dan topi ini juga boleh ditemui di Frontier Adventure Golf (Waning Sands)!",
+          "details": "Panduan awal panik melabelkannya sebagai missable Ch 2 — tidak perlu stres jika tak jumpa semasa di Port Gellhorn.",
+          "confidence": "false_alarm",
+          "confidenceLabel": "FALSE ALARM · Tak Missable",
+          "trackable": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1089559",
+          "mapPinType": "nearby",
+          "mapHint": "Yard sale Orchard Ave (Port Gellhorn) atau lokasi ganti di Frontier Adventure Golf, Waning Sands"
         },
         {
           "id": "ch2_book_help_me",
-          "title": "Majalah 1: Help Me Help You Help Me",
-          "tabs": ["prep", "timeline"],
+          "title": "Majalah 1: Help Me, Help You, Help Me",
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Starlet Motel · Sebelum #18 Checking Out",
-          "summary": "Di atas meja kawasan resepsi/lobi Starlet Motel, berhampiran tingkap.",
-          "details": "Baca sebelum memulakan Checking Out sementara kau masih mempunyai akses penuh ke bangunan Starlet Motel.",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "cutoffMission": 13,
+          "windowLabel": "Resepsi Starlet Motel · Disputed (Kutip Awal)",
+          "summary": "Di atas meja kawasan resepsi Starlet Motel berhampiran tingkap.",
+          "details": "DISPUTED: RetroBroker melabelkannya missable kekal, manakala Timesaver/MapGenie catat ada salinan kedua dalam rumah berkunci di Port Gellhorn. Paling selamat: kutip sebelum Checking Out.",
+          "confidence": "disputed",
+          "confidenceLabel": "DISPUTED · Kutip Awal",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1101565",
-          "mapHint": "Meja kawasan resepsi/lobi Starlet Motel, US-183"
+          "mapHint": "Meja resepsi Starlet Motel, US-183 Port Gellhorn"
         },
         {
           "id": "ch2_book_wizard_wang",
           "title": "Majalah 2: Children of Wizard Wang",
-          "tabs": ["prep", "timeline"],
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Starlet Motel · Sebelum #18 Checking Out",
-          "summary": "Di atas kaunter kedai snek / meja kafeteria Starlet Motel (sebelah kanan pintu).",
-          "details": "Baca sebelum memulakan Checking Out.",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "cutoffMission": 13,
+          "windowLabel": "Kaunter Kafeteria Starlet Motel · Disputed",
+          "summary": "Di atas kaunter kafeteria/kedai snek Starlet Motel di tepi radio (kanan pintu).",
+          "details": "DISPUTED antara sumber besar — baca terus sebelum Checking Out supaya tak perlu risau.",
+          "confidence": "disputed",
+          "confidenceLabel": "DISPUTED · Kutip Awal",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1101566",
-          "mapHint": "Kaunter kedai snek / kafeteria Starlet Motel, US-183"
+          "mapHint": "Kaunter kedai snek / kafeteria Starlet Motel tepi radio, US-183"
         },
         {
           "id": "ch2_motel_cards_sweep",
-          "title": "Sapu 3 Kad Koleksi Dalaman Starlet Motel",
-          "tabs": ["prep", "timeline"],
+          "title": "Sapu 3 Kad Dalaman Starlet Motel (Vicki, Bryson, Victor)",
+          "tabs": [
+            "prep",
+            "timeline"
+          ],
           "category": "book",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Starlet Motel · Sebelum #18 Checking Out",
-          "summary": "Periksa 3 spot dalam Starlet Motel: (1) bilik air lobi tepi tandas dalam majalah, (2) tepi peti sejuk kafeteria, (3) atas mesin basuh bilik dobi.",
-          "details": "Nota semakan MapGenie: Kad koleksi Standard kadangkala bertukar lokasi spawn, jadi sapu ketiga-tiga bilik motel ini sebelum Checking Out untuk jimat masa.",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "cutoffMission": 13,
+          "windowLabel": "Starlet Motel · 2 Disputed + 1 False Alarm",
+          "summary": "1) Kad Vicki (bilik air pejabat tepi tandas) · 2) Kad Bryson Powers (atas mesin basuh bilik dobi) · 3) Kad Victor Maravilla (tepi peti sejuk dapur).",
+          "details": "Audit sumber: Vicki & Bryson berstatus DISPUTED (ada laporan Vicki masih boleh dikutip Ch 3–4), manakala Victor Maravilla ialah FALSE ALARM (ada di tempat lain). Sapu semua sekali jalan sebelum Checking Out!",
+          "confidence": "disputed",
+          "confidenceLabel": "DISPUTED · Kutip Awal",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": true,
           "mapgenieId": "1101565",
           "mapPinType": "nearby",
-          "mapHint": "Bilik air lobi, kafeteria & bilik dobi Starlet Motel (pin rujukan di resepsi motel)"
+          "mapHint": "Bilik air pejabat, bilik dobi & dapur Starlet Motel (pin rujukan di resepsi motel)"
         },
         {
           "id": "ch2_prep_15k",
-          "title": "Capai $15,000 Untuk Prepare for Vice City",
-          "tabs": ["prep"],
+          "title": "Capai $15,000 Untuk Checking Out (Move to Vice City)",
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Syarat #16–#18 Checking Out",
-          "summary": "Kumpul sekurang-kurangnya $15,000 melalui kerja kereta Moses, serbuan operasi Kolt & Associates, harta Kenton dari Ch 1, dan jualan barang curi kepada Dunk.",
-          "details": "Berita baik: tidak seperti Ch 1 → Ch 2, wang lebihan atas $15,000 TIDAK hangus — baki wang dan senjata akan dibawa masuk ke Chapter 3 (selepas kos pindah).",
+          "cutoffMission": 13,
+          "windowLabel": "Syarat #13 Checking Out · Had BuckMe $100k",
+          "summary": "Kumpul $15,000 melalui #10 Afternoon Delight ($10k + ~$1.8k), 6 kereta Moses ($18.6k+), operasi Kolt & Associates, atau rompakan Avery Pawn (tembak CCTV bukan cloud, fence di Dunk).",
+          "details": "Selepas #9 Coffee Break, had BuckMe naik ke $100,000! Berbeza dengan Ch 1, baki duit atas $15,000 TIDAK hangus dan kekal dibawa masuk ke Chapter 3.",
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
@@ -1040,17 +1986,19 @@
         },
         {
           "id": "ch2_prep_manual_save",
-          "title": "Buat Manual Save Berasingan Sebelum Checking Out",
-          "tabs": ["prep"],
+          "title": "Tarik Kereta Impound & Buat Manual Save Sebelum Checking Out",
+          "tabs": [
+            "prep"
+          ],
           "category": "prep",
           "availableFrom": 1,
           "cutoffType": "before",
-          "cutoffMission": 18,
-          "windowLabel": "Wajib · Sebelum #18 Checking Out ('Move to Vice City')",
-          "summary": "Simpan dalam 1 slot Manual Save berasingan sebelum mengetik pintu bilik air Starlet Motel ('Move to Vice City').",
-          "details": "Tiada mission replay atau chapter select dalam GTA 6. Sebaik Checking Out tamat, Starlet Motel ditutup sebagai safehouse dan interaksi Linda/Wyman terkunci.",
-          "confidence": "verified",
-          "confidenceLabel": "Disahkan",
+          "cutoffMission": 13,
+          "windowLabel": "WAJIB · Sebelum Sentuh Pintu Bilik Air Starlet Motel",
+          "summary": "1) Tarik keluar kereta personal dari Port Gellhorn impound lot. 2) Pastikan Missing Person (Alvan West) sudah SELESAI (elak bug soft-lock Ch 3!). 3) Simpan 1 slot Manual Save berasingan.",
+          "details": "Tiada Mission Replay dalam GTA 6. Starlet Motel dikunci kekal selepas Checking Out (Port Gellhorn cuma too hot sekejap & buka semula awal Ch 3).",
+          "confidence": "critical",
+          "confidenceLabel": "WAJIB SEBELUM PoNR",
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": false
@@ -1059,41 +2007,41 @@
       "carryOver": [
         {
           "id": "ch2_cash_bank",
-          "category": "Wang tunai & baki akaun BuckMe",
+          "category": "Wang tunai & baki BuckMe (had $100,000 lepas Coffee Break)",
           "status": "KEKAL",
-          "action": "Berbeza dengan Ch 1: baki wang TIDAK hangus. Kos pindah ke Vice City akan ditolak daripada $15,000, selebihnya dibawa ke Ch 3."
+          "action": "Berbeza dengan Ch 1: baki wang TIDAK hangus. Kos pindah ditolak daripada $15,000, selebihnya dibawa ke Ch 3."
         },
         {
           "id": "ch2_weapons",
-          "category": "Senjata unik (Kuning), senjata kedai (Biru) & mod",
+          "category": "Senjata unik (Kuning), kedai (Biru) & senjata Alone Missing Person",
           "status": "KEKAL",
-          "action": "Semua senjata kekal. Jika tercicir senjata unik, ambil semula di loker senjata Ammu-Nation (menu Variants)."
+          "action": "Semua senjata kekal & boleh diambil semula dari loker Ammu-Nation (menu Variants)."
         },
         {
-          "id": "ch2_buffs_necklace",
-          "category": "Rantai emas Lucia & Focus buff Wyman",
+          "id": "ch2_perm_stats",
+          "category": "Stat Kekal (Kyle Stamina, Circles Health, UFO 3 Stats, Wyman Focus)",
           "status": "KEKAL",
-          "action": "Pastikan tebus rantai dari Linda & bantu Wyman di parkir motel sebelum Checking Out."
+          "action": "Wajib kutip Kyle's Strawberry & Wyman sebelum Checking Out; Circles of Hell & UFO boleh dibuat Ch 2+."
         },
         {
           "id": "ch2_starlet_safehouse",
-          "category": "Akses bilik safehouse Starlet Motel",
+          "category": "Akses bilik safehouse Starlet Motel & kereta di Impound Port Gellhorn",
           "status": "HANGUS",
-          "action": "Starlet Motel ditutup selepas Checking Out — buat Manual Save dahulu."
+          "action": "Starlet Motel dikunci kekal selepas Checking Out. Tarik kereta keluar dari impound lot sebelum sentuh pintu!"
         },
         {
-          "id": "ch2_starlet_collectibles",
-          "category": "2 majalah & 3 kad dalaman Starlet Motel",
-          "status": "CH 2 SAHAJA",
-          "action": "Sapu semua sebelum Checking Out supaya tidak perlu bersusah payah pecah masuk semula nanti."
+          "id": "ch2_false_alarms",
+          "category": "Thrillbillies, Arthur Morgan Hat, CPD Moreland 850, Delights Pool",
+          "status": "KEKAL",
+          "action": "FALSE ALARM / TEMP LOCK: Cuma tutup sementara masa Port Gellhorn \"too hot\" awal Ch 3 dan buka semula kemudian."
         }
       ],
       "brianMailboxNote": {
-        "title": "Tip Serbuan Semula Starlet Motel (Chapter 3)",
-        "badge": "Berita Baik Komuniti",
-        "body": "Jika kau terlepas barang kecil di Starlet Motel, jangan panik: kemudian dalam Chapter 3, Dunk akan beri maklumat bahawa Starlet Motel terbiar telah dijadikan sarang dadah. Kau boleh kembali ke Port Gellhorn dan pecah masuk pejabat motel menggunakan Snap Gun untuk merampas semula sebahagian wang sewa dan barang terlepas!"
+        "title": "Nota False Alarms & Dunk's Robbery Tips",
+        "badge": "Audit Sumber Dis 2026",
+        "body": "Jangan panik ikut guide lama: Thrillbillies, Twist Wrist, Arthur Morgan's Hat ($5), CPD Moreland 850 & Victor Maravilla Card BUKAN missable (masih ada lepas heat awal Ch 3 reda). Dunk's Robbery Tips (Starlet Bilik 08, Scattered Pines, Lost Vista) berstatus DISPUTED (PowerPyx senarai sebagai Ch 3, video tertentu trigger di Ch 2) — jadi jangan stres jika belum terima teks Dunk!"
       },
-      "platinumNote": "Tiada trofi Platinum dikunci oleh mana-mana missable Chapter 2. Simpan 1 Manual Save sebelum Checking Out untuk ketenangan jiwa 100%."
+      "platinumNote": "0 missable trophies & tiada item Ch 2 menyekat 100% completion. Satu-satunya risiko kritikal ialah bug soft-lock Missing Person di awal Ch 3 — habiskan dalam Ch 2 & simpan 1 Manual Save sebelum Checking Out!"
     },
     {
       "id": "ch3",

@@ -47,9 +47,9 @@ test('Chapter 1 contains all 22 chronological missions with key lockouts', () =>
   const ch2 = db.chapters.find((c) => c.id === 'ch2');
   assert.ok(ch2, 'Chapter 2 must exist');
   assert.equal(ch2.unlocked, true);
-  assert.equal(ch2.missions.length, 18);
-  assert.equal(ch2.missions[17].title, 'Checking Out');
-  assert.equal(ch2.missions[17].lockout, 'point_of_no_return');
+  assert.equal(ch2.missions.length, 13);
+  assert.equal(ch2.missions[12].title, 'Checking Out');
+  assert.equal(ch2.missions[12].lockout, 'point_of_no_return');
 
   const ch3 = db.chapters.find((c) => c.id === 'ch3');
   assert.ok(ch3, 'Chapter 3 locked stub must exist');
@@ -61,7 +61,7 @@ test('All Chapter 2 items have unique IDs, verified MapGenie IDs, safe code 2008
   const ch2 = db.chapters.find((c) => c.id === 'ch2');
   const ids = new Set();
   const allowedTabs = new Set(['timeline', 'loot', 'prep']);
-  const allowedConfidence = new Set(['verified', 'speculation', 'patch']);
+  const allowedConfidence = new Set(['verified', 'speculation', 'patch', 'critical', 'branching', 'disputed', 'false_alarm']);
 
   for (const item of ch2.items) {
     assert.ok(item.id && !ids.has(item.id), `Duplicate or missing id: ${item.id}`);
@@ -76,9 +76,15 @@ test('All Chapter 2 items have unique IDs, verified MapGenie IDs, safe code 2008
     }
   }
 
+  assert.ok(Array.isArray(ch2.safeCodes) && ch2.safeCodes.length >= 15, 'Ch 2 safeCodes directory must exist');
+  assert.ok(ch2.vehicleGuide && Array.isArray(ch2.vehicleGuide.cars) && ch2.vehicleGuide.cars.length >= 10, 'Ch 2 vehicleGuide must exist');
+
   const afternoon = ch2.items.find((i) => i.id === 'ch2_afternoon_delight');
   assert.equal(afternoon.spoilerSensitive, true);
   assert.equal(afternoon.copyCode, '2008');
+
+  const missing = ch2.items.find((i) => i.id === 'ch2_missing_tourists');
+  assert.equal(missing.confidence, 'critical');
 
   const clunker = ch2.items.find((i) => i.id === 'ch2_clunker_556');
   assert.equal(clunker.mapgenieId, '1099323');
