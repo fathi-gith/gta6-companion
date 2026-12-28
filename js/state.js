@@ -33,6 +33,38 @@ export function getActiveChapter(db, userState) {
   return chapters.find((c) => c.unlocked && Array.isArray(c.missions) && c.missions.length > 0) || chapters[0];
 }
 
+export function mergeAtlasOverlay(rawDb, rawEn, atlasOverlay, atlasEn) {
+  if (!rawDb || !atlasOverlay?.chapters) {
+    return { db: rawDb, enPack: rawEn };
+  }
+  const mergedDb = structuredClone(rawDb);
+  const mergedEn = rawEn ? structuredClone(rawEn) : { chapters: {} };
+  if (!mergedEn.chapters) mergedEn.chapters = {};
+
+  for (const ch of mergedDb.chapters || []) {
+    const atlasItems = atlasOverlay.chapters[ch.id];
+    if (!Array.isArray(atlasItems) || atlasItems.length === 0) continue;
+
+    // Companion-owned items ALWAYS win on ID collision (sync never deletes or overwrites missables!)
+    const companionIds = new Set((ch.items || []).map((i) => i.id));
+    const additions = atlasItems.filter((a) => a && a.id && !companionIds.has(a.id));
+    ch.items = [...(ch.items || []), ...additions];
+
+    const enAdditions = atlasEn?.chapters?.[ch.id];
+    if (enAdditions && typeof enAdditions === 'object') {
+      if (!mergedEn.chapters[ch.id]) mergedEn.chapters[ch.id] = { items: {} };
+      if (!mergedEn.chapters[ch.id].items) mergedEn.chapters[ch.id].items = {};
+      for (const a of additions) {
+        if (enAdditions[a.id] && !mergedEn.chapters[ch.id].items[a.id]) {
+          mergedEn.chapters[ch.id].items[a.id] = enAdditions[a.id];
+        }
+      }
+    }
+  }
+
+  return { db: mergedDb, enPack: mergedEn };
+}
+
 export function switchActiveChapter(userState, nextChapter) {
   if (!nextChapter || !nextChapter.unlocked) return userState;
   const currentId = userState.activeChapterId || 'ch1';

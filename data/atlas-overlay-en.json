@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "sourceLayer": "mapgenie",
+  "lang": "en",
+  "chapters": {
+    "ch1": {
+      "ch1_at_donnie_knife": {
+        "title": "Donnie's Knife",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Sticking out of a table — appears only after the Swamped mission.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_donnie_cap": {
+        "title": "Donnie's Cap",
+        "windowLabel": "Grassrivers · Style & Tattoo",
+        "summary": "On the ground at the edge of the pig pen — appears only after Swamped.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mossy_mediator": {
+        "title": "Mossy Mediator Tactical Rifle ($1,890)",
+        "windowLabel": "Southwind · Unique Weapon",
+        "summary": "Sold at Barrage Gun Supply, Southwind ($1,890).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Southwind (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_fincredible_laird": {
+        "title": "Fincredible Laird 350 Sniper ($2,000)",
+        "windowLabel": "Watson Bay · Unique Weapon",
+        "summary": "Sold at Guns Aplenty!, Watson Bay ($2,000).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_woodhatch_longshot": {
+        "title": "Woodhatch Longshot Shotgun ($2,990)",
+        "windowLabel": "Capri · Unique Weapon",
+        "summary": "Sold at Woodhatch, Capri ($2,990).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_shack_attack_w14": {
+        "title": "Shack Attack W-14 Combat Rifle ($2,940)",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Sold at Richardson Hunting, Grassrivers ($2,940).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_drug_mule_kz59": {
+        "title": "Drug Mule KZ-59 Assault Rifle",
+        "windowLabel": "Riquezas Keys · Unique Weapon",
+        "summary": "Ocean floor at the northern edge of Riquezas Keys (look for floating packages).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Riquezas Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cold_war_556": {
+        "title": "Cold War 556 Carbine Rifle",
+        "windowLabel": "North Mariana · Unique Weapon",
+        "summary": "Inside a bunker in Big Pine, North Mariana County (enter from SW).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Mariana (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_soldiers_combat_knife": {
+        "title": "Soldier's Combat Knife",
+        "windowLabel": "Bobcat Key · Unique Weapon",
+        "summary": "Inside a partially submerged tank hatch between Bobcat Bight and Bobcat Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Bobcat Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_turnt_nipper": {
+        "title": "Turnt Nipper .38 Pistol",
+        "windowLabel": "Bobcat Key · Unique Weapon",
+        "summary": "Northern Bobcat Bight — look up for a crashed paratrike stuck in a tree.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Bobcat Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_unpacked_comshot": {
+        "title": "Unpacked Comshot 12 Shotgun",
+        "windowLabel": "Key Lento · Unique Weapon",
+        "summary": "Upstairs ensuite bathroom behind the door on NW coast of Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_brainwasher_1922": {
+        "title": "Brainwasher 1922 Heavy Pistol",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Unique heavy pistol variant in Grassrivers (Mariana County).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_swamp_bait_akulus": {
+        "title": "Swamp Bait Akulus Heavy Revolver",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "On the floor inside a waterfront shack in the marsh southwest of Hamlet.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cruel_huntsman_sm69": {
+        "title": "Cruel Huntsman's SM-69 Sniper",
+        "windowLabel": "Pelican Valley · Unique Weapon",
+        "summary": "Boardwalk floor of a hunter's cabin in Pelican Valley marsh.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Pelican Valley (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_kingfishers_w22": {
+        "title": "Kingfishers W-22 Small Game Rifle",
+        "windowLabel": "Wetman Bay · Unique Weapon",
+        "summary": "Largest dock structure on a tiny island in Wetman Bay (Kingfishers op).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wetman Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_kingfishers_laird": {
+        "title": "Kingfishers Laird 350 Sniper",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Inside a motel room at Manatee Motel just outside Gullet Marsh.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_polilla_vfg1": {
+        "title": "La Polilla Negra VF-G1 Carbine",
+        "windowLabel": "Watson Bay · Unique Weapon",
+        "summary": "2nd floor case near the front entrance of Watson Bay Safehouse.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_polilla_kz59": {
+        "title": "La Polilla Negra KZ-59 Rifle",
+        "windowLabel": "Bobcat Key · Unique Weapon",
+        "summary": "Upstairs office of Palmer Fisheries at the south end of Bobcat Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Bobcat Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_hostile_super400": {
+        "title": "Hostile Super400 Heavy Shotgun",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Central room with roof access at Mill Station Radar Base (SW stairs).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_chronic_vatra": {
+        "title": "Chronic Vatra Heavy SMG",
+        "windowLabel": "North Mariana · Unique Weapon",
+        "summary": "Fenced armory inside SE end of Industrial Weed Grow warehouse (Tola Bay).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Mariana (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mister_mangrove_laird": {
+        "title": "Mister Mangrove Laird 350",
+        "windowLabel": "Grassrivers · Unique Weapon",
+        "summary": "Automatically awarded during the final Skunk Ape mission (kept permanently).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_double_cross_vatra": {
+        "title": "Double Cross Vatra Heavy SMG",
+        "windowLabel": "Offshore (West Bobcat Key) · Unique Weapon",
+        "summary": "On the bottom of Gulf Leonida west of Bobcat Key (offshore).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Offshore (West Bobcat Key) (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_conspiracist_type9": {
+        "title": "Conspiracist Type 9 Machine Pistol (+ Free Early RPG)",
+        "windowLabel": "Vice-Dale · Obtainable in Ch 1",
+        "summary": "Underground hatch in a mobile home in Balsero (SW of Griffin Shooting Range) — also includes a free early Hauners H-AT Rocket Launcher / RPG & grenades!",
+        "details": "Cross-region anomaly: located in Vice-Dale County, explicitly verified obtainable as early as Chapter 1.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Balsero, Vice City (Vice-Dale County — MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_manatee_motel": {
+        "title": "Op: Manatee Motel (Kingfishers)",
+        "windowLabel": "Grassrivers · Illegal Op / Safe",
+        "summary": "High-security op outside Gullet Marsh — safe inside motel room + Laird 350.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_fishing_shacks": {
+        "title": "Op: Fishing Shacks (Kingfishers)",
+        "windowLabel": "Wetman Bay · Illegal Op / Safe",
+        "summary": "High-security dock op in Wetman Bay with Kingfishers W-22 Key Valuable.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wetman Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_palmer_fisheries": {
+        "title": "Op: Palmer Fishing Warehouse (La Polilla)",
+        "windowLabel": "Bobcat Key · Illegal Op / Safe",
+        "summary": "High-security op on south Bobcat Key — 2nd floor safe + KZ-59.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Bobcat Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_watson_safehouse": {
+        "title": "Op: Watson Bay Safehouse (La Polilla)",
+        "windowLabel": "Watson Bay · Illegal Op / Safe",
+        "summary": "High-security op — 2nd floor kitchen safe + VF-G1.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_industrial_weed": {
+        "title": "Op: Industrial Weed Grow",
+        "windowLabel": "North Mariana · Illegal Op / Safe",
+        "summary": "High-security warehouse near Tola Bay — NW elevated safe + Cultivator Sandking.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Mariana (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_op_mill_station": {
+        "title": "Op: Mill Station Radar Base",
+        "windowLabel": "Grassrivers · Illegal Op / Safe",
+        "summary": "High-security base — storage safe via underpass + Hostile Super400.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_derelict_spy": {
+        "title": "Curiosity: Derelict Spy Vessel",
+        "windowLabel": "Permit Keys · Mystery & Art",
+        "summary": "Scan the beached boat on the southern beach of SE Permit Keys.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Permit Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_dead_sharks": {
+        "title": "Curiosity: Dead Sharks",
+        "windowLabel": "Wetman Bay · Mystery & Art",
+        "summary": "Scan the group of dead sharks along a long island in Wetman Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wetman Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_beach_party": {
+        "title": "Curiosity: Beach Party Site",
+        "windowLabel": "Permit Keys · Mystery & Art",
+        "summary": "Scan the wooden platform near the east dock of the middle Permit Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Permit Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_halloween_house": {
+        "title": "Curiosity: Halloween House",
+        "windowLabel": "Capri · Mystery & Art",
+        "summary": "Scan the house decked out in Halloween decorations in central Capri.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_christmas_house": {
+        "title": "Curiosity: Christmas House",
+        "windowLabel": "Key Lento · Mystery & Art",
+        "summary": "Scan the house decked out in Christmas decorations in central Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_noflusher_home": {
+        "title": "Curiosity: NoFlusher Homestead",
+        "windowLabel": "Wetman Bay · Mystery & Art",
+        "summary": "Scan the main building on the Y-shaped island in Wetman Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wetman Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_desert_piano": {
+        "title": "Curiosity: Desert Island Piano",
+        "windowLabel": "Shoeless Keys · Mystery & Art",
+        "summary": "Scan the lone piano on the small western island of Shoeless Keys.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Shoeless Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_abismo_carcass": {
+        "title": "Curiosity: Abismo Key Carcass",
+        "windowLabel": "Abismo Key · Mystery & Art",
+        "summary": "Scan the strange creature carcass on the southern shore of Abismo Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Abismo Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_wetman_carcass": {
+        "title": "Curiosity: Wetman Bay Carcass",
+        "windowLabel": "Wetman Bay · Mystery & Art",
+        "summary": "Scan the strange creature carcass on a central island in Wetman Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wetman Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_goose_carcass": {
+        "title": "Curiosity: Goose Key Carcass",
+        "windowLabel": "Mile Zero · Mystery & Art",
+        "summary": "Scan the strange creature carcass on the northern shore of Mile Zero Air Station.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Mile Zero (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_fingerpost": {
+        "title": "Curiosity: Fingerpost",
+        "windowLabel": "Permit Keys · Mystery & Art",
+        "summary": "Scan the signpost in the middle of the large central Permit Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Permit Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_vibrant_pond": {
+        "title": "Curiosity: Vibrant Pond",
+        "windowLabel": "Gullet Marsh · Mystery & Art",
+        "summary": "Scan the Advisory sign beside the dead-fish lake in southern Gullet Marsh.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gullet Marsh (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_uap_barn": {
+        "title": "Curiosity: Unidentified Animal Pen (UAP)",
+        "windowLabel": "Watson Bay · Mystery & Art",
+        "summary": "Scan the UFO-shaped animal barn behind a light-blue house on Kingston Rd.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_cur_plunge_masters": {
+        "title": "Curiosity: Plunge Masters Mural",
+        "windowLabel": "Key Lento · Mystery & Art",
+        "summary": "Scan the mural on Plunge-Masters B.E.N.D.S Dive Center, south Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_badger_tower": {
+        "title": "Landmark: Badger R&D Tower",
+        "windowLabel": "Key Lento · Mystery & Art",
+        "summary": "Scan the concrete tower on western central Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_belpoint_light": {
+        "title": "Landmark: Belpoint Lighthouse",
+        "windowLabel": "Belpoint · Mystery & Art",
+        "summary": "Scan the metal lighthouse at the southern tip of Belpoint.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Belpoint (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_thicc_herbie": {
+        "title": "Landmark: Thicc Herbie Blimp",
+        "windowLabel": "Abismo Key · Mystery & Art",
+        "summary": "Scan the blimp on Maroon Key from the Sunbelt Hwy lot in Abismo Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Abismo Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_bobcat_home": {
+        "title": "Landmark: Bobcat Key Experimental Home",
+        "windowLabel": "Bobcat Key · Mystery & Art",
+        "summary": "Scan the sunken concrete home just off Bobcat Key shore.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Bobcat Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_pelican_tower": {
+        "title": "Landmark: Pelican Valley Observation Tower",
+        "windowLabel": "Grassrivers · Mystery & Art",
+        "summary": "Scan the tower walkway off Sweetbay Rd in eastern Grassrivers.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_lm_riquezas_radome": {
+        "title": "Landmark: Riquezas Keys Radome",
+        "windowLabel": "Riquezas Keys · Mystery & Art",
+        "summary": "Scan the radome facility on the southern island of Riquezas Keys.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Riquezas Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sc_visitor_statue": {
+        "title": "Sculpture: Grassrivers Visitor Center Statue",
+        "windowLabel": "Shoeless Keys · Mystery & Art",
+        "summary": "Scan the animal statue on Old Fort Rd across from the Visitor Center.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Shoeless Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sc_fatal_incursion": {
+        "title": "Sculpture: Fatal Incursion Plaque",
+        "windowLabel": "Key Lento · Mystery & Art",
+        "summary": "Scan the statues near the plaques at the southern water edge of Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sc_triangler": {
+        "title": "Sculpture: Triangler Marlin Sculpture",
+        "windowLabel": "Corsair Key · Mystery & Art",
+        "summary": "Scan the marlin sculpture just off the southern coast of Corsair Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Corsair Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sc_grand_turkey": {
+        "title": "Sculpture: The Grand Turkey of Capri",
+        "windowLabel": "Capri · Mystery & Art",
+        "summary": "Scan the turkey statue inside the eastern waterfront park in Capri.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sc_wonder_whale": {
+        "title": "Sculpture: The Wonder Whale",
+        "windowLabel": "Key Lento · Mystery & Art",
+        "summary": "Scan the giant whale statue at Sunbelt Hwy & Lemon St, south Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_med_smooth_sand": {
+        "title": "Meditation Spot: Smooth Sand (Individual)",
+        "windowLabel": "Belpoint · Mystery & Art",
+        "summary": "Individual meditation spot on Belpoint beach.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Belpoint (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_bb_mariana_peewee": {
+        "title": "Peewee Billboard: Mariana County",
+        "windowLabel": "Grassrivers · Mystery & Art",
+        "summary": "Scan the billboard in the US-82 median between North Mariana & Grassrivers.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_off_the_hook_2": {
+        "title": "Off the Hook 2",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Dining table inside the cream waterfront house on Surfside Dr, east Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_trigger_happy_2": {
+        "title": "Trigger Happy 2",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Dining table corner inside the white waterfront house on Sunset Dr, SW Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_peche_2": {
+        "title": "Pêche 2",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "On the bed inside the party house on Dolphin Dr, north Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_foiled_1": {
+        "title": "Foiled 1",
+        "windowLabel": "Gullet Marsh · Book & Mag",
+        "summary": "On a dock chair against a shed in western Gullet Marsh fishing compound.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gullet Marsh (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_rx_men": {
+        "title": "RX-MEN",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Magazine rack inside the 247 gas station store, north Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_off_the_hook_247": {
+        "title": "Off the Hook (247 Rack)",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Magazine rack inside the 247 gas station store, north Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_remote_strike": {
+        "title": "Remote Strike: Modern Military Memoir",
+        "windowLabel": "Southwind · Book & Mag",
+        "summary": "Small porch table outside Moorings Restaurant, Southwind.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Southwind (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_cowboy_prayer": {
+        "title": "The Cowboy's Prayer Is To Die Young",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Upstairs table inside Brian's office at Brian's Boat Works & Marina.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_passion_bc": {
+        "title": "PASSION B.C.",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Counter of Tiki Touchdown outdoor bar behind the Key Lento condo.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_mag_dicked_space": {
+        "title": "Dicked Down in Deep Space",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Round wicker table outside behind the Psychic shop, south Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_bswap_1": {
+        "title": "Book Swap 1",
+        "windowLabel": "Watson Bay · Book & Mag",
+        "summary": "Front yard bookshelf at Beaumont Ave & Longship Dr, Watson Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_bswap_2": {
+        "title": "Book Swap 2",
+        "windowLabel": "Key Lento · Book & Mag",
+        "summary": "Turtle-shaped bookshelf outside blue house on Dolphin Dr, NE Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_bswap_7": {
+        "title": "Book Swap 7",
+        "windowLabel": "Capri · Book & Mag",
+        "summary": "Casket-shaped bookcase outside Halloween House, Fortuna St & Viola St, Capri.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_clo_cone_castle": {
+        "title": "Cone Castle Cap",
+        "windowLabel": "Grassrivers · Style & Tattoo",
+        "summary": "Dangling from a parasol outside Cone Castle, Grassrivers.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_clo_bucket_hat": {
+        "title": "Bucket Hat",
+        "windowLabel": "Grassrivers · Style & Tattoo",
+        "summary": "On top of a cage near barrels on an isolated Grassrivers island.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Grassrivers (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_clo_half_resp": {
+        "title": "Half Respirator",
+        "windowLabel": "Capri · Style & Tattoo",
+        "summary": "Workbench behind the colorful house on Vela Rota Drive, Capri.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_clo_us_aviators": {
+        "title": "US Flag Aviators",
+        "windowLabel": "Permit Keys · Style & Tattoo",
+        "summary": "On a table inside a remote bar drifting at sea in Permit Keys.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Permit Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_clo_verdant_shades": {
+        "title": "Verdant Shades",
+        "windowLabel": "Capri · Style & Tattoo",
+        "summary": "Top overhead beam of the bridge (climb ladders on north side, Capri).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_tat_freedom_raft": {
+        "title": "Tattoo: The Freedom Raft",
+        "windowLabel": "Permit Keys · Style & Tattoo",
+        "summary": "Magazine on a wooden platform on the north beach of center Permit Key.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Permit Keys (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_lucia_bun": {
+        "title": "Lucia Hairstyle: High Bun & MyMy Clip",
+        "windowLabel": "Capri · Style & Tattoo",
+        "summary": "3rd-floor windowed nook cushion in a mansion on Coconut Cove Ct, Capri.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Capri (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_lucia_sunset": {
+        "title": "Makeup Style: Sunset Blush",
+        "windowLabel": "Key Lento · Style & Tattoo",
+        "summary": "Bedroom bed inside blue waterfront house on Sunset Dr, west Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_lucia_popstar": {
+        "title": "Makeup Style: Pop Star",
+        "windowLabel": "Abismo Key · Style & Tattoo",
+        "summary": "Under a chair by back door of Abismo Key State Park Lifeguard Office.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Abismo Key (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_jason_cornrows": {
+        "title": "Jason Hairstyle: Red Braided Cornrows",
+        "windowLabel": "Key Lento · Style & Tattoo",
+        "summary": "Between side table & chair on the roof of the octagon hotel, Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_jason_goatee": {
+        "title": "Facial Style: Square Goatee",
+        "windowLabel": "Key Lento · Style & Tattoo",
+        "summary": "Bed inside mobile home at Peach Palm Dr & Egret Ln, Key Lento.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Key Lento (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_jason_horseshoe": {
+        "title": "Facial Style: Cowboy Horseshoe Mustache",
+        "windowLabel": "Watson Bay · Style & Tattoo",
+        "summary": "Upper-floor bedroom chair of waterfront house on Kingston Rd, Watson Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      },
+      "ch1_at_sty_jason_chops": {
+        "title": "Facial Style: Mutton Chops",
+        "windowLabel": "Watson Bay · Style & Tattoo",
+        "summary": "Hallway table past reception inside Plaza Island reception office, Watson Bay.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Watson Bay (MapGenie auto-pinpoint)"
+      }
+    },
+    "ch2": {
+      "ch2_at_kvga12_irons": {
+        "title": "Final Chapter KVGA-12 Auto Shotgun",
+        "windowLabel": "Ambrosia · Unique Weapon",
+        "summary": "Armory wall beneath the stairs inside Irons Building Supply, Ambrosia.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_explorers_knife": {
+        "title": "Explorer's Knife (Melee)",
+        "windowLabel": "Emerald Springs · Unique Weapon",
+        "summary": "Underground Emerald River via Selkie Hole (grab scuba gear at Selkie Hole).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_buntosaurus_bat": {
+        "title": "Buntosaurus Bat (Melee)",
+        "windowLabel": "Frogswater · Unique Weapon",
+        "summary": "Inside the batting cages at Dino Golf off SR-32 in Frogswater.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_convict_kalinga": {
+        "title": "Convict Kalinga .50 Cal Pistol",
+        "windowLabel": "Gellhorn · Unique Weapon",
+        "summary": "Underground tunnel entered from a barn just north of Leonida State Prison.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_ejs_k17_pistol": {
+        "title": "EJ's K17 Service Pistol",
+        "windowLabel": "North Kelly County · Unique Weapon",
+        "summary": "Found next to the corpse of a dirt bike rider in North Kelly County.",
+        "details": "Full MapGenie description verified: next to the corpse of a dirt bike rider in North Kelly County (no extra notes).",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Kelly County (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_op_gas_meth": {
+        "title": "Op: Gas Station Meth Front",
+        "windowLabel": "Emerald Springs · Illegal Op / Safe",
+        "summary": "Low-security op at 247 Gas off CR 62 — safe through \"Staff Only\" back door.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_op_walker_farm": {
+        "title": "Op: Walker Farm",
+        "windowLabel": "Frogswater · Illegal Op / Safe",
+        "summary": "High-security farm op — safe by computers inside main north entrance.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_anti_sugar": {
+        "title": "Curiosity: Anti Sugar Residence",
+        "windowLabel": "Ambrosia · Mystery & Art",
+        "summary": "Scan the lone house inside the construction area west of Ambrosia.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_spaceship_house": {
+        "title": "Curiosity: Spaceship House",
+        "windowLabel": "Ambrosia · Mystery & Art",
+        "summary": "Scan the lander on the roof at Maple Ln & Cedar St, west Ambrosia.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_camp_moonflower": {
+        "title": "Curiosity: Camp Moonflower",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the Camp Moonflower sign along Emerald Springs Dr.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_deserted_home": {
+        "title": "Curiosity: Deserted Home",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the leaf-covered abandoned house near the swamp in SW Emerald Springs.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_selkie_hole": {
+        "title": "Curiosity: Selkie Hole",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the lightbeam from the dock inside Selkie Hole, west Emerald Springs.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_dino_golf": {
+        "title": "Curiosity: Dino Golf",
+        "windowLabel": "Frogswater · Mystery & Art",
+        "summary": "Scan the sign at abandoned Dino Adventure Golf, south Frogswater.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_cur_hovercraft_crash": {
+        "title": "Curiosity: Hovercraft Crash",
+        "windowLabel": "Sandbars · Mystery & Art",
+        "summary": "Scan the wrecked hovercraft on the northern edge of south Sandbars island.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Sandbars (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_old_goliath": {
+        "title": "Landmark: Old Goliath Tree",
+        "windowLabel": "Ambrosia · Mystery & Art",
+        "summary": "Scan the giant tree at Magnolia Rd & Sycamore Ave, NW Ambrosia.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_big_udder": {
+        "title": "Landmark: Howe Dairy Farm's Big Udder",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the cowprint silo at Howe Dairy Farm beside CR 62.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_sky_ride": {
+        "title": "Landmark: Sky Ride",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the top of the amusement ride along Emerald River.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_tuckers_tower": {
+        "title": "Landmark: Tucker's Citrus Water Tower",
+        "windowLabel": "Emerald Springs · Mystery & Art",
+        "summary": "Scan the water tower from inside Tucker's Citrus Farms, north Emerald Springs.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_farmer_scrumpy": {
+        "title": "Landmark: Farmer Scrumpy's Apple Orchard",
+        "windowLabel": "Manifest Canyon · Mystery & Art",
+        "summary": "Scan the central barn surrounded by the apple orchard.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Manifest Canyon (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_hoffman_obs": {
+        "title": "Landmark: Hoffman Observatory",
+        "windowLabel": "North Kelly County · Mystery & Art",
+        "summary": "Scan the abandoned observatory along the dirt road, west North Kelly County.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Kelly County (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_gellhorn_fair": {
+        "title": "Landmark: Gellhorn Fun Fair",
+        "windowLabel": "Port Gellhorn · Mystery & Art",
+        "summary": "Scan the center of the ferris wheel at abandoned Gellhorn Fun Fair.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_lm_wild_hog_radar": {
+        "title": "Landmark: Wild Hog Point Radar Base",
+        "windowLabel": "Wild Hog Point · Mystery & Art",
+        "summary": "Scan the radar tower dome near Wild Hog Point airport.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Wild Hog Point (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_sc_buckskin_totem": {
+        "title": "Sculpture: Buckskin Swamp Totem",
+        "windowLabel": "Buckskin Swamp · Mystery & Art",
+        "summary": "Scan the totem pole behind the plaque on an island in Buckskin Swamp.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Buckskin Swamp (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_sc_thrillbilly_mascot": {
+        "title": "Sculpture: Thrillbilly Mascot",
+        "windowLabel": "Frogswater · Mystery & Art",
+        "summary": "Scan the tire-man sculpture beside the Thrillbilly Mud Club track.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_sc_monument_leonida": {
+        "title": "Sculpture: Monument of Leonida",
+        "windowLabel": "Gellhorn · Mystery & Art",
+        "summary": "Scan the cliff-edge pillar in the forest north of Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_med_fallback_gellhorn": {
+        "title": "Meditation Spot: Together Intro (Fallback)",
+        "windowLabel": "Gellhorn · Mystery & Art",
+        "summary": "Fallback intro spot for meditating together if missed during Chapter 1.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_peche_3": {
+        "title": "Pêche 3",
+        "windowLabel": "Buckskin Swamp · Book & Mag",
+        "summary": "Magazine rack in the back of closed Cougar's Cave store on Cargo Rd.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Buckskin Swamp (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_driveshaft_1": {
+        "title": "Drive Shaft 1",
+        "windowLabel": "Draper Island · Book & Mag",
+        "summary": "On top of a pallet of beer inside a locked yellow shipping container stacked beside the railroads in central Draper Island.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Draper Island (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_trigger_happy_247": {
+        "title": "Trigger Happy (247 Rack)",
+        "windowLabel": "Emerald Springs · Book & Mag",
+        "summary": "Magazine rack in the 247 gas station store south of CR 62.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_foiled_247": {
+        "title": "Foiled (247 Rack)",
+        "windowLabel": "Emerald Springs · Book & Mag",
+        "summary": "Magazine rack in the 247 gas station store south of CR 62.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Emerald Springs (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_manly_gaze": {
+        "title": "Manly Gaze",
+        "windowLabel": "Manifest Canyon · Book & Mag",
+        "summary": "On a barrel in the back room of Farmer Scrumpy's Orchard near SR-73.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Manifest Canyon (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_off_the_hook_3": {
+        "title": "Off the Hook 3",
+        "windowLabel": "Port Gellhorn · Book & Mag",
+        "summary": "Living room dresser of blue & white mobile home on Washburn Ave.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_trigger_happy_3": {
+        "title": "Trigger Happy 3",
+        "windowLabel": "Port Gellhorn · Book & Mag",
+        "summary": "Couch inside red & white mobile home near Gellhorn Ave.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_dicked_space": {
+        "title": "Dicked Down in Deep Space",
+        "windowLabel": "Port Gellhorn · Book & Mag",
+        "summary": "Bedroom dresser of red mobile home by the river off Gellhorn Ave.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_ashes_glory": {
+        "title": "Ashes of Glory",
+        "windowLabel": "Port Gellhorn · Book & Mag",
+        "summary": "Lobby square table of the semi-truck industrial building, east Port Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_mag_help_me_backup": {
+        "title": "Help Me Help You (Backup Copy)",
+        "windowLabel": "Port Gellhorn · Book & Mag",
+        "summary": "Dining table inside a locked house in Port Gellhorn (2nd copy).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_bswap_5": {
+        "title": "Book Swap 5",
+        "windowLabel": "Ambrosia · Book & Mag",
+        "summary": "Boat-shaped bookshelf at Reservoir St on SW coast of Lake...",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_clo_dino_cap": {
+        "title": "Dino Golf Cap",
+        "windowLabel": "Frogswater · Style & Tattoo",
+        "summary": "On the middle horn of the dilapidated triceratops statue at Dino Golf.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_clo_circles_shirt": {
+        "title": "Circles of Hell Shirt",
+        "windowLabel": "North Kelly County · Style & Tattoo",
+        "summary": "Earned from the Circles of Hell challenge (alongside Hellspawn Comshot 12).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Kelly County (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_mars_venus": {
+        "title": "Tattoo: Men from Mars & Women from Venus",
+        "windowLabel": "Ambrosia · Style & Tattoo",
+        "summary": "Magazine beside lawn chair in front yard of Spaceship House, Cedar St.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_teed_dino": {
+        "title": "Tattoo: Tee'd Off Dino",
+        "windowLabel": "Frogswater · Style & Tattoo",
+        "summary": "Middle table on the back patio of Dino Golf entrance.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Frogswater (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_bridge_enlight": {
+        "title": "Tattoo: The Bridge to Enlightenment",
+        "windowLabel": "Gellhorn · Style & Tattoo",
+        "summary": "Between two tents under the bridge between Frogswater & Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_home_street": {
+        "title": "Tattoo: Home Street Home",
+        "windowLabel": "Gellhorn · Style & Tattoo",
+        "summary": "Outside an old camper in woods camp off Butternut Rd, Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_tower_tarot": {
+        "title": "Tattoo: Tower & High Priestess Tarot",
+        "windowLabel": "North Kelly County · Style & Tattoo",
+        "summary": "On mattress inside 1st floor of abandoned conservatory near Moonstone Hwy.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "North Kelly County (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_circles_skull": {
+        "title": "Tattoo: Circles of Hell Skull",
+        "windowLabel": "Port Gellhorn · Style & Tattoo",
+        "summary": "Red ledge beside side entrance of Welcome to the Hellhole house, Gellhorn Ave.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_tat_glide_die": {
+        "title": "Tattoo: Glide or Die Hovercraft",
+        "windowLabel": "Sandbars · Style & Tattoo",
+        "summary": "Shore between two lawn chairs near Hovercraft Crash on south Sandbars island.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Sandbars (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_sty_lucia_blue_smoky": {
+        "title": "Makeup Style: Blue Smoky",
+        "windowLabel": "Port Gellhorn · Style & Tattoo",
+        "summary": "Under a lawn chair by the Easy Inn pool off I-404, NE Port Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_sty_jason_mullet": {
+        "title": "Jason Hairstyle: Platinum Undercut Mullet",
+        "windowLabel": "Port Gellhorn · Style & Tattoo",
+        "summary": "Under a lawn chair on upper balcony of tan square house, Port Gellhorn.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — marked optional so it never inflates your critical missables header bar.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_contact_moses": {
+        "title": "Contact: Moses (Auto Shop & Registration)",
+        "windowLabel": "Kelly County / Port Gellhorn · MapGenie Atlas",
+        "summary": "Buys untracked vehicles, repairs, resprays & registers personal vehicles (BuckMe only).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — stored cleanly in atlas-overlay.json.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Kelly County / Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_contact_dunk": {
+        "title": "Contact: Dunk's Trailer (Stolen Goods Fence)",
+        "windowLabel": "Kelly County / Port Gellhorn · MapGenie Atlas",
+        "summary": "Fences stolen goods at his trailer (Narcotics: Low, Jewelry: Low, Marked Bills: Very Low).",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — stored cleanly in atlas-overlay.json.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Kelly County / Port Gellhorn (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_contact_pete": {
+        "title": "Contact: Pete (Aerial Drop-offs)",
+        "windowLabel": "Kelly County / Wild Hog Point · MapGenie Atlas",
+        "summary": "Sends aerial narcotics drop-off locations via text.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — stored cleanly in atlas-overlay.json.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Kelly County / Wild Hog Point (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_watch_ark_royal": {
+        "title": "Watch: Ark Royal Quantum - Red (Inside Safe)",
+        "windowLabel": "Kelly County / Ambrosia · MapGenie Atlas",
+        "summary": "INSIDE A SAFE on a hallway table of a white & green house on Reservoir St, east Ambrosia.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — stored cleanly in atlas-overlay.json.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Kelly County / Ambrosia (MapGenie auto-pinpoint)"
+      },
+      "ch2_at_card_lexi_campbell": {
+        "title": "Card: Lexi Campbell - Gold (Inside Safe)",
+        "windowLabel": "Kelly County / Port Gellhorn · MapGenie Atlas",
+        "summary": "INSIDE A SAFE in the storage room of a side building at abandoned Gellhorn Drive-In, Gellhorn Ave.",
+        "details": "Verified Tier 1 MapGenie Atlas discovery — stored cleanly in atlas-overlay.json.",
+        "confidenceLabel": "Atlas Verified",
+        "mapHint": "Kelly County / Port Gellhorn (MapGenie auto-pinpoint)"
+      }
+    }
+  }
+}

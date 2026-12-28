@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leonida-companion-v11';
+const CACHE_NAME = 'leonida-companion-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const CORE_ASSETS = [
   './styles/app.css',
   './data/chapters.json',
   './data/chapters-en.json',
+  './data/atlas-overlay.json',
+  './data/atlas-overlay-en.json',
   './js/i18n.js',
   './js/state.js',
   './js/storage.js',
@@ -38,8 +40,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON databases so Chapter 2+ updates arrive immediately when online
-  if (url.pathname.endsWith('/chapters.json') || url.pathname.endsWith('/chapters-en.json')) {
+  // Network-first for JSON databases so Chapter 2+ & Atlas sync updates arrive immediately when online
+  if (
+    url.pathname.endsWith('/chapters.json') ||
+    url.pathname.endsWith('/chapters-en.json') ||
+    url.pathname.endsWith('/atlas-overlay.json') ||
+    url.pathname.endsWith('/atlas-overlay-en.json')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {

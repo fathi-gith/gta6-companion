@@ -185,6 +185,8 @@ function renderItemCard(item, options) {
             ${isNew && !effectiveSkipped ? `<span class="badge badge--new">${escapeHtml(t(lang, 'newBadge'))}</span>` : ''}
             ${effectiveSkipped ? `<span class="badge badge--window badge--skipped-tag">${escapeHtml(t(lang, 'skippedBadge'))}</span>` : ''}
             ${item.isCustom ? `<span class="badge badge--custom">${escapeHtml(t(lang, 'customBadge'))}</span>` : renderConfidenceBadge(item, lang)}
+            ${item.accessStatus === 'cross_region' ? `<span class="badge badge--branching">${escapeHtml(item.region || '')}</span>` : ''}
+            ${item.earliestChapter === 'ch3+' ? `<span class="badge badge--critical">CH 3+</span>` : ''}
             ${!showCheckbox ? `<span class="badge badge--window">${escapeHtml(t(lang, 'optionalInfoBadge'))}</span>` : ''}
             ${renderWeaponBadge(item, lang)}
             ${item.windowLabel ? `<span class="badge badge--window">${escapeHtml(item.windowLabel)}</span>` : ''}
@@ -684,6 +686,52 @@ function renderLootTab(db, chapter, userState) {
                     )
                     .join('')}
                 </div>
+                ${
+                  Array.isArray(chapter.vehicleGuide.stdStealCh2Summary) && chapter.vehicleGuide.stdStealCh2Summary.length > 0
+                    ? `
+                      <div class="callout callout--ok" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Stealable Ch 2 / Register Ch 3 (Standard Tracker)' : 'Boleh Curi Ch 2 / Daftar Ch 3 (Standard Tracker)')} (${chapter.vehicleGuide.stdStealCh2Summary.length})</strong></div>
+                      <div class="ref-list">
+                        ${chapter.vehicleGuide.stdStealCh2Summary
+                          .map(
+                            (v) => `
+                              <div class="ref-row">
+                                <div class="ref-row-main">
+                                  <strong>${escapeHtml(v.name)}</strong>
+                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(v.lock)}</div>
+                                  <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)}</p>
+                                </div>
+                                <span class="ref-code-static">#${v.id}</span>
+                              </div>
+                            `
+                          )
+                          .join('')}
+                      </div>
+                    `
+                    : ''
+                }
+                ${
+                  Array.isArray(chapter.vehicleGuide.ch3LockedSummary) && chapter.vehicleGuide.ch3LockedSummary.length > 0
+                    ? `
+                      <div class="callout callout--danger" style="margin: 12px 0 8px;"><strong>${escapeHtml(lang === 'en' ? 'Locked Ch 3+ (Scoop / Key Cloner)' : 'Dikunci Ch 3+ (Scoop / Key Cloner)')} (${chapter.vehicleGuide.ch3LockedSummary.length})</strong></div>
+                      <div class="ref-list">
+                        ${chapter.vehicleGuide.ch3LockedSummary
+                          .map(
+                            (v) => `
+                              <div class="ref-row">
+                                <div class="ref-row-main">
+                                  <strong>${escapeHtml(v.name)}</strong>
+                                  <div class="ref-row-meta">${escapeHtml(v.region)} · ${escapeHtml(v.lock)}</div>
+                                  <p class="ref-row-note">${lang === 'en' ? 'Sell' : 'Jual'}: ${escapeHtml(v.sell)} · Reg: ${escapeHtml(v.fee)}</p>
+                                </div>
+                                <span class="ref-code-static">CH 3+</span>
+                              </div>
+                            `
+                          )
+                          .join('')}
+                      </div>
+                    `
+                    : ''
+                }
                 ${chapter.vehicleGuide.extraNote ? `<p class="card-details" style="margin: 10px 0 0;">${escapeHtml(chapter.vehicleGuide.extraNote)}</p>` : ''}
               </div>
             </details>

@@ -5,6 +5,7 @@ import {
   getActiveChapter,
   getUnseenUpdateSummary,
   markMissionsBeforeDone,
+  mergeAtlasOverlay,
   sanitizeExternalUrl,
   searchItems,
   switchActiveChapter,
@@ -763,15 +764,21 @@ function registerServiceWorker() {
 
 async function init() {
   try {
-    const [dbRes, enRes] = await Promise.all([
+    const [dbRes, enRes, atlasRes, atlasEnRes] = await Promise.all([
       fetch('./data/chapters.json'),
-      fetch('./data/chapters-en.json').catch(() => null)
+      fetch('./data/chapters-en.json').catch(() => null),
+      fetch('./data/atlas-overlay.json').catch(() => null),
+      fetch('./data/atlas-overlay-en.json').catch(() => null)
     ]);
     if (!dbRes.ok) throw new Error(`HTTP ${dbRes.status}`);
-    rawDb = await dbRes.json();
-    if (enRes && enRes.ok) {
-      enPack = await enRes.json();
-    }
+    const baseDb = await dbRes.json();
+    const baseEn = enRes && enRes.ok ? await enRes.json() : null;
+    const atlasOverlay = atlasRes && atlasRes.ok ? await atlasRes.json() : null;
+    const atlasEn = atlasEnRes && atlasEnRes.ok ? await atlasEnRes.json() : null;
+
+    const merged = mergeAtlasOverlay(baseDb, baseEn, atlasOverlay, atlasEn);
+    rawDb = merged.db;
+    enPack = merged.enPack;
 
     userState = loadUserState(window.localStorage, rawDb.chapters[0].defaultMissionOrder);
     const { db, chapter } = getViewModels();

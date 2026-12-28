@@ -441,3 +441,35 @@ test('Multi-chapter switcher preserves Ch 1 progress, unlocks Ch 2 ($15k goal), 
   assert.equal(restored.state.chapterProgress.ch2.currentMissionOrder, 11);
   assert.equal(restored.state.chapterProgress.ch2.savingsAmount, 12000);
 });
+
+test('2-layer separation keeps companion missables safe from MapGenie Atlas overlay sync', async () => {
+  const { mergeAtlasOverlay } = await import('../js/state.js');
+  const atlas = JSON.parse(readFileSync(resolve(__dirname, '../data/atlas-overlay.json'), 'utf8'));
+  const atlasEn = JSON.parse(readFileSync(resolve(__dirname, '../data/atlas-overlay-en.json'), 'utf8'));
+
+  // Companion chapters.json has ZERO atlas-only items mixed in
+  assert.equal(db.sourceLayer, 'companion');
+  assert.ok(db.chapters[0].items.every((i) => !i.id.startsWith('ch1_at_')));
+  assert.ok(db.chapters[1].items.every((i) => !i.id.startsWith('ch2_at_')));
+
+  // Atlas overlay merges cleanly and NEVER overrides companion missables
+  const merged = mergeAtlasOverlay(db, enPack, atlas, atlasEn);
+  const mCh2 = merged.db.chapters.find((c) => c.id === 'ch2');
+  assert.ok(mCh2.items.some((i) => i.id === 'ch2_missing_tourists' && i.confidence === 'critical'));
+  assert.ok(mCh2.items.some((i) => i.id === 'ch2_at_contact_moses'));
+  assert.ok(mCh2.items.some((i) => i.id === 'ch2_at_watch_ark_royal'));
+  assert.ok(mCh2.items.some((i) => i.id === 'ch2_at_card_lexi_campbell'));
+
+  // Cross-region labels & fact fixes verified
+  const throttler = mCh2.items.find((i) => i.id === 'ch2_throttler_vero');
+  assert.equal(throttler.region, 'Leonard County / Belville');
+  const akulus = mCh2.items.find((i) => i.id === 'ch2_kingfishers_akulus');
+  assert.equal(akulus.region, 'Mariana County / Grassrivers (Pelican Valley)');
+  const helpMe = mCh2.items.find((i) => i.id === 'ch2_book_help_me');
+  assert.equal(helpMe.confidence, 'false_alarm');
+  assert.ok(mCh2.safeCodes.some((s) => s.code === '120113'));
+  assert.ok(mCh2.safeCodes.some((s) => s.code === '360782'));
+  assert.equal(atlas.vehicleCatalog.ch2.length, 80);
+  assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.accessStatus === 'scoop_ch3').length, 5);
+  assert.equal(atlas.vehicleCatalog.ch2.filter((v) => v.accessStatus === 'key_cloner_ch3').length, 4);
+});
