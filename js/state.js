@@ -301,6 +301,8 @@ export function getChapterProgress(chapter, userState) {
 
   for (const item of chapter.items || []) {
     if (!item.trackable) continue;
+    // Keep bulk MapGenie Atlas entries checkable in Loot tab without inflating critical header progress
+    if (item.atlasOptional) continue;
 
     // Exclude locked future spoilers until revealed or reached
     if (isSpoilerLocked(item, current, revealed)) continue;

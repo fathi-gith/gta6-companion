@@ -558,17 +558,26 @@ function renderLootTab(db, chapter, userState) {
     return item.category === activeFilter;
   });
 
+  const countCat = (cat) => allLoot.filter((i) => i.category === cat).length;
+  const incompleteCount = allLoot.filter((i) => !completedSet.has(i.id) && !ignoredSet.has(i.id)).length;
+  const activeLootPool = allLoot.filter((i) => !ignoredSet.has(i.id));
+  const doneLootCount = activeLootPool.filter((i) => completedSet.has(i.id)).length;
+
   const filters = [
     { id: 'all', label: t(lang, 'filterAll', { count: allLoot.length }) },
-    { id: 'weapon', label: t(lang, 'filterWeapon') },
-    { id: 'loot', label: t(lang, 'filterLoot') },
-    { id: 'mystery', label: t(lang, 'filterMystery') },
-    { id: 'incomplete', label: t(lang, 'filterIncomplete') }
-  ];
+    { id: 'weapon', label: t(lang, 'filterWeapon', { count: countCat('weapon') }), count: countCat('weapon') },
+    { id: 'op', label: t(lang, 'filterOp', { count: countCat('op') }), count: countCat('op') },
+    { id: 'loot', label: t(lang, 'filterLoot', { count: countCat('loot') }), count: countCat('loot') },
+    { id: 'mystery', label: t(lang, 'filterMystery', { count: countCat('mystery') }), count: countCat('mystery') },
+    { id: 'book', label: t(lang, 'filterBook', { count: countCat('book') }), count: countCat('book') },
+    { id: 'style', label: t(lang, 'filterStyle', { count: countCat('style') }), count: countCat('style') },
+    { id: 'incomplete', label: t(lang, 'filterIncomplete', { count: incompleteCount }) }
+  ].filter((f) => f.id === 'all' || f.id === 'incomplete' || f.count > 0);
 
   return `
     <div class="tab-toolbar">
       <h1 class="tab-heading">${escapeHtml(t(lang, 'lootHeading'))}</h1>
+      <span class="section-count" id="loot-atlas-progress">${doneLootCount}/${activeLootPool.length}</span>
     </div>
 
     <div class="legend-bar">

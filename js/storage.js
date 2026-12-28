@@ -5,7 +5,7 @@ export const BACKUP_APP_ID = 'gta6-leonida-companion';
 
 const VALID_TABS = new Set(['timeline', 'loot', 'prep', 'notes']);
 const VALID_CUSTOM_TABS = new Set(['timeline', 'loot', 'notes']);
-const VALID_LOOT_FILTERS = new Set(['all', 'weapon', 'loot', 'mystery', 'incomplete']);
+const VALID_LOOT_FILTERS = new Set(['all', 'weapon', 'op', 'loot', 'mystery', 'book', 'style', 'incomplete']);
 const VALID_MISSION_FILTERS = new Set(['all', 'todo', 'done']);
 
 function normalizeUserState(raw, fallbackMissionOrder = 16) {

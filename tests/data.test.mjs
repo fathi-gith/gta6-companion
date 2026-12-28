@@ -95,7 +95,7 @@ test('All Chapter 1 items have unique IDs, valid tabs, confidence, and spoiler c
   const ch1 = db.chapters[0];
   const ids = new Set();
   const allowedTabs = new Set(['timeline', 'loot', 'prep']);
-  const allowedConfidence = new Set(['verified', 'speculation', 'patch']);
+  const allowedConfidence = new Set(['verified', 'speculation', 'patch', 'critical', 'branching', 'disputed', 'false_alarm']);
 
   for (const item of ch1.items) {
     assert.ok(item.id && !ids.has(item.id), `Duplicate or missing id: ${item.id}`);

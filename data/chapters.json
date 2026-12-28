@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 3,
+  "dataVersion": 4,
   "lastVerified": "28 Dis 2026",
   "patchBaseline": "Patch 1.003.001+",
   "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-28",
+      "patchBaseline": "Patch 1.003.001+",
+      "summaryMs": "Atlas MapGenie Tier 1 (Fasa 1): +82 penemuan Mariana County (Ch 1) & +48 Kelly County (Ch 2) termasuk senjata unik, operasi, Curiosities, buku, tatu & gaya — plus penapis baru di tab Loot & Peta.",
+      "summaryEn": "MapGenie Tier 1 Atlas (Phase 1): +82 Mariana County (Ch 1) & +48 Kelly County (Ch 2) discoveries including unique weapons, ops, Curiosities, books, tattoos & styles — plus new Loot & Map filters.",
+      "addedIds": [
+        "ch1_at_donnie_knife",
+        "ch1_at_mister_mangrove_laird",
+        "ch1_at_conspiracist_type9",
+        "ch2_at_kvga12_irons",
+        "ch2_at_explorers_knife",
+        "ch2_at_convict_kalinga"
+      ]
+    },
     {
       "version": 3,
       "date": "2026-12-28",
@@ -635,7 +650,9 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
-          "spoilerSensitive": false
+          "spoilerSensitive": false,
+          "mapgenieId": "1091821",
+          "hasMapLinks": true
         },
         {
           "id": "book_lethal_by_design",
@@ -653,7 +670,9 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
-          "spoilerSensitive": false
+          "spoilerSensitive": false,
+          "mapgenieId": "1101562",
+          "hasMapLinks": true
         },
         {
           "id": "book_orca",
@@ -671,7 +690,9 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
-          "spoilerSensitive": false
+          "spoilerSensitive": false,
+          "mapgenieId": "1101561",
+          "hasMapLinks": true
         },
         {
           "id": "book_ashes_of_glory",
@@ -689,7 +710,9 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
-          "spoilerSensitive": false
+          "spoilerSensitive": false,
+          "mapgenieId": "1101563",
+          "hasMapLinks": true
         },
         {
           "id": "book_body_copy",
@@ -707,7 +730,9 @@
           "confidence": "verified",
           "confidenceLabel": "Disahkan",
           "trackable": true,
-          "spoilerSensitive": false
+          "spoilerSensitive": false,
+          "mapgenieId": "1091829",
+          "hasMapLinks": true
         },
         {
           "id": "prep_family_savings",
@@ -744,6 +769,1596 @@
           "confidenceLabel": "Disahkan",
           "trackable": true,
           "spoilerSensitive": false
+        },
+        {
+          "id": "ch1_at_donnie_knife",
+          "title": "Donnie's Knife",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Tercacak di atas meja — muncul hanya selepas misi Swamped.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1146348",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch1_at_donnie_cap",
+          "title": "Donnie's Cap",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Grassrivers · Gaya & Tatu",
+          "summary": "Di atas tanah tepi kandang babi — muncul hanya selepas misi Swamped.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1146346",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch1_at_mossy_mediator",
+          "title": "Mossy Mediator Tactical Rifle ($1,890)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Southwind · Senjata Unik",
+          "summary": "Dijual di Barrage Gun Supply, Southwind ($1,890).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099296",
+          "mapHint": "Southwind (auto-pinpoint MapGenie)",
+          "weaponTier": "blue"
+        },
+        {
+          "id": "ch1_at_fincredible_laird",
+          "title": "Fincredible Laird 350 Sniper ($2,000)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Watson Bay · Senjata Unik",
+          "summary": "Dijual di Guns Aplenty!, Watson Bay ($2,000).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099300",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)",
+          "weaponTier": "blue"
+        },
+        {
+          "id": "ch1_at_woodhatch_longshot",
+          "title": "Woodhatch Longshot Shotgun ($2,990)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Capri · Senjata Unik",
+          "summary": "Dijual di Woodhatch, Capri ($2,990).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099318",
+          "mapHint": "Capri (auto-pinpoint MapGenie)",
+          "weaponTier": "blue"
+        },
+        {
+          "id": "ch1_at_shack_attack_w14",
+          "title": "Shack Attack W-14 Combat Rifle ($2,940)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Dijual di Richardson Hunting, Grassrivers ($2,940).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099319",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "blue"
+        },
+        {
+          "id": "ch1_at_drug_mule_kz59",
+          "title": "Drug Mule KZ-59 Assault Rifle",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Riquezas Keys · Senjata Unik",
+          "summary": "Di dasar laut hujung utara Riquezas Keys (cari bungkusan terapung).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099320",
+          "mapHint": "Riquezas Keys (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_cold_war_556",
+          "title": "Cold War 556 Carbine Rifle",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "North Mariana · Senjata Unik",
+          "summary": "Di dalam kubu di Big Pine, North Mariana County (masuk dari barat-daya).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099326",
+          "mapHint": "North Mariana (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_soldiers_combat_knife",
+          "title": "Soldier's Combat Knife",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Bobcat Key · Senjata Unik",
+          "summary": "Dalam kereta kebal separa tenggelam antara Bobcat Bight dan Bobcat Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099329",
+          "mapHint": "Bobcat Key (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_turnt_nipper",
+          "title": "Turnt Nipper .38 Pistol",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Bobcat Key · Senjata Unik",
+          "summary": "Utara Bobcat Bight — pandang atas cari paratrike tersangkut di pokok.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099331",
+          "mapHint": "Bobcat Key (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_unpacked_comshot",
+          "title": "Unpacked Comshot 12 Shotgun",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Key Lento · Senjata Unik",
+          "summary": "Bilik air tingkat atas di belakang pintu, pantai NW Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099334",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_brainwasher_1922",
+          "title": "Brainwasher 1922 Heavy Pistol",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Varian pistol berat unik di Grassrivers (Mariana County).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099336",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_swamp_bait_akulus",
+          "title": "Swamp Bait Akulus Heavy Revolver",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Atas lantai pondok tepi air di paya barat-daya Hamlet.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099347",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_cruel_huntsman_sm69",
+          "title": "Cruel Huntsman's SM-69 Sniper",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Pelican Valley · Senjata Unik",
+          "summary": "Di atas pelantar kayu kabin pemburu di paya Pelican Valley.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099356",
+          "mapHint": "Pelican Valley (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_kingfishers_w22",
+          "title": "Kingfishers W-22 Small Game Rifle",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Wetman Bay · Senjata Unik",
+          "summary": "Bangunan dok terbesar di pulau kecil Wetman Bay (operasi Kingfishers).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099364",
+          "mapHint": "Wetman Bay (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_kingfishers_laird",
+          "title": "Kingfishers Laird 350 Sniper",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Dalam bilik Manatee Motel berhampiran Gullet Marsh.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099365",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_polilla_vfg1",
+          "title": "La Polilla Negra VF-G1 Carbine",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Watson Bay · Senjata Unik",
+          "summary": "Tingkat 2 berhampiran pintu depan Watson Bay Safehouse.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099366",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_polilla_kz59",
+          "title": "La Polilla Negra KZ-59 Rifle",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Bobcat Key · Senjata Unik",
+          "summary": "Pejabat tingkat atas Palmer Fisheries di hujung selatan Bobcat Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099367",
+          "mapHint": "Bobcat Key (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_hostile_super400",
+          "title": "Hostile Super400 Heavy Shotgun",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Bilik tengah dengan laluan bumbung di Mill Station Radar Base (tangga SW).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099368",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_chronic_vatra",
+          "title": "Chronic Vatra Heavy SMG",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "North Mariana · Senjata Unik",
+          "summary": "Bilik senjata berpagar bahagian SE gudang Industrial Weed Grow (Tola Bay).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099371",
+          "mapHint": "North Mariana (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow"
+        },
+        {
+          "id": "ch1_at_mister_mangrove_laird",
+          "title": "Mister Mangrove Laird 350",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Grassrivers · Senjata Unik",
+          "summary": "Diperoleh secara automatik dalam misi akhir Skunk Ape (kekal).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115581",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch1_at_double_cross_vatra",
+          "title": "Double Cross Vatra Heavy SMG",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Offshore (West Bobcat Key) · Senjata Unik",
+          "summary": "Di dasar laut Gulf Leonida sebelah barat Bobcat Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099354",
+          "mapHint": "Offshore (West Bobcat Key) (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch1_at_conspiracist_type9",
+          "title": "Conspiracist Type 9 Machine Pistol",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Balsero (Ch 1 Accessible) · Senjata Unik",
+          "summary": "Ditanda boleh diperoleh sejak Ch 1: hatch bawah tanah rumah bergerak SW Griffin Range.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099359",
+          "mapHint": "Balsero (Ch 1 Accessible) (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch1_at_op_manatee_motel",
+          "title": "Op: Manatee Motel (Kingfishers)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Grassrivers · Operasi / Safe",
+          "summary": "Operasi keselamatan tinggi di luar Gullet Marsh — peti besi dalam bilik motel + Laird 350.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091953",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_op_fishing_shacks",
+          "title": "Op: Fishing Shacks (Kingfishers)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Wetman Bay · Operasi / Safe",
+          "summary": "Operasi dok keselamatan tinggi di Wetman Bay dengan Kingfishers W-22.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091954",
+          "mapHint": "Wetman Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_op_palmer_fisheries",
+          "title": "Op: Palmer Fishing Warehouse (La Polilla)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Bobcat Key · Operasi / Safe",
+          "summary": "Operasi selatan Bobcat Key — peti besi pejabat tingkat 2 + KZ-59.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091962",
+          "mapHint": "Bobcat Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_op_watson_safehouse",
+          "title": "Op: Watson Bay Safehouse (La Polilla)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Watson Bay · Operasi / Safe",
+          "summary": "Operasi Watson Bay — peti besi dapur tingkat 2 + VF-G1.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091963",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_op_industrial_weed",
+          "title": "Op: Industrial Weed Grow",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "North Mariana · Operasi / Safe",
+          "summary": "Gudang keselamatan tinggi dekat Tola Bay — peti besi NW + Cultivator Sandking.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091981",
+          "mapHint": "North Mariana (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_op_mill_station",
+          "title": "Op: Mill Station Radar Base",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Grassrivers · Operasi / Safe",
+          "summary": "Pangkalan radar keselamatan tinggi — peti besi bilik stor + Hostile Super400.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091986",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_derelict_spy",
+          "title": "Curiosity: Derelict Spy Vessel",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Permit Keys · Misteri & Seni",
+          "summary": "Imbas bot tersadai di pantai selatan pulau SE Permit Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091642",
+          "mapHint": "Permit Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_dead_sharks",
+          "title": "Curiosity: Dead Sharks",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Wetman Bay · Misteri & Seni",
+          "summary": "Imbas sekumpulan jerung mati di tepi pulau panjang Wetman Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091651",
+          "mapHint": "Wetman Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_beach_party",
+          "title": "Curiosity: Beach Party Site",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Permit Keys · Misteri & Seni",
+          "summary": "Imbas pelantar kayu dekat dok timur pulau tengah Permit Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091655",
+          "mapHint": "Permit Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_halloween_house",
+          "title": "Curiosity: Halloween House",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Capri · Misteri & Seni",
+          "summary": "Imbas rumah berhias penuh tema Halloween di tengah Capri.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091665",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_christmas_house",
+          "title": "Curiosity: Christmas House",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Key Lento · Misteri & Seni",
+          "summary": "Imbas rumah berhias penuh tema Krismas di tengah Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091666",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_noflusher_home",
+          "title": "Curiosity: NoFlusher Homestead",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Wetman Bay · Misteri & Seni",
+          "summary": "Imbas bangunan utama di pulau berbentuk Y, Wetman Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091668",
+          "mapHint": "Wetman Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_desert_piano",
+          "title": "Curiosity: Desert Island Piano",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Shoeless Keys · Misteri & Seni",
+          "summary": "Imbas piano di tengah pulau kecil hujung barat Shoeless Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091685",
+          "mapHint": "Shoeless Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_abismo_carcass",
+          "title": "Curiosity: Abismo Key Carcass",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Abismo Key · Misteri & Seni",
+          "summary": "Imbas bangkai makhluk pelik di pantai selatan Abismo Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091691",
+          "mapHint": "Abismo Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_wetman_carcass",
+          "title": "Curiosity: Wetman Bay Carcass",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Wetman Bay · Misteri & Seni",
+          "summary": "Imbas bangkai makhluk pelik di pulau tengah Wetman Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091692",
+          "mapHint": "Wetman Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_goose_carcass",
+          "title": "Curiosity: Goose Key Carcass",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Mile Zero · Misteri & Seni",
+          "summary": "Imbas bangkai makhluk pelik di pantai utara Mile Zero Air Station.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091693",
+          "mapHint": "Mile Zero (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_fingerpost",
+          "title": "Curiosity: Fingerpost",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Permit Keys · Misteri & Seni",
+          "summary": "Imbas papan tanda di tengah pulau besar Permit Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091699",
+          "mapHint": "Permit Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_vibrant_pond",
+          "title": "Curiosity: Vibrant Pond",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Gullet Marsh · Misteri & Seni",
+          "summary": "Imbas papan tanda amaran tepi tasik ikan mati di selatan Gullet Marsh.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091704",
+          "mapHint": "Gullet Marsh (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_uap_barn",
+          "title": "Curiosity: Unidentified Animal Pen (UAP)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Watson Bay · Misteri & Seni",
+          "summary": "Imbas bangsal haiwan berbentuk UFO belakang rumah biru muda di Kingston Rd.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091707",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_cur_plunge_masters",
+          "title": "Curiosity: Plunge Masters Mural",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Key Lento · Misteri & Seni",
+          "summary": "Imbas mural di sisi pusat selam Plunge-Masters, selatan Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091708",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_badger_tower",
+          "title": "Landmark: Badger R&D Tower",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Key Lento · Misteri & Seni",
+          "summary": "Imbas menara konkrit besar di barat tengah Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091637",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_belpoint_light",
+          "title": "Landmark: Belpoint Lighthouse",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Belpoint · Misteri & Seni",
+          "summary": "Imbas rumah api logam di hujung selatan Belpoint.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091639",
+          "mapHint": "Belpoint (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_thicc_herbie",
+          "title": "Landmark: Thicc Herbie Blimp",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Abismo Key · Misteri & Seni",
+          "summary": "Imbas belon udara Maroon Key dari parkir tepi Sunbelt Hwy, Abismo Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091644",
+          "mapHint": "Abismo Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_bobcat_home",
+          "title": "Landmark: Bobcat Key Experimental Home",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Bobcat Key · Misteri & Seni",
+          "summary": "Imbas rumah konkrit tenggelam berhampiran pantai Bobcat Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091646",
+          "mapHint": "Bobcat Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_pelican_tower",
+          "title": "Landmark: Pelican Valley Observation Tower",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Grassrivers · Misteri & Seni",
+          "summary": "Imbas menara tinjau tepi Sweetbay Rd, timur Grassrivers.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091678",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_lm_riquezas_radome",
+          "title": "Landmark: Riquezas Keys Radome",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Riquezas Keys · Misteri & Seni",
+          "summary": "Imbas kubah radar di pulau selatan Riquezas Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091687",
+          "mapHint": "Riquezas Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sc_visitor_statue",
+          "title": "Sculpture: Grassrivers Visitor Center Statue",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Shoeless Keys · Misteri & Seni",
+          "summary": "Imbas arca haiwan di Old Fort Rd seberang Grassrivers Visitor Center.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091663",
+          "mapHint": "Shoeless Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sc_fatal_incursion",
+          "title": "Sculpture: Fatal Incursion Plaque",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Key Lento · Misteri & Seni",
+          "summary": "Imbas arca & plak di tepi air hujung selatan Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091672",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sc_triangler",
+          "title": "Sculpture: Triangler Marlin Sculpture",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Corsair Key · Misteri & Seni",
+          "summary": "Imbas arca ikan marlin di luar pantai selatan Corsair Key.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091674",
+          "mapHint": "Corsair Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sc_grand_turkey",
+          "title": "Sculpture: The Grand Turkey of Capri",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Capri · Misteri & Seni",
+          "summary": "Imbas arca ayam belanda di taman tepi air timur Capri.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091709",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sc_wonder_whale",
+          "title": "Sculpture: The Wonder Whale",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Key Lento · Misteri & Seni",
+          "summary": "Imbas arca paus gergasi di Sunbelt Hwy & Lemon St, selatan Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091716",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_med_smooth_sand",
+          "title": "Meditation Spot: Smooth Sand (Individual)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Belpoint · Misteri & Seni",
+          "summary": "Spot meditasi individu di pantai Belpoint.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1097637",
+          "mapHint": "Belpoint (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_bb_mariana_peewee",
+          "title": "Peewee Billboard: Mariana County",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Grassrivers · Misteri & Seni",
+          "summary": "Imbas papan iklan di pembahagi jalan US-82 antara North Mariana & Grassrivers.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1098898",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_off_the_hook_2",
+          "title": "Off the Hook 2",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Meja makan rumah tepi air krim di Surfside Dr, timur Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091822",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_trigger_happy_2",
+          "title": "Trigger Happy 2",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Bucu meja makan rumah putih tepi air di Sunset Dr, SW Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091825",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_peche_2",
+          "title": "Pêche 2",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Atas katil rumah parti di Dolphin Dr, utara Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091836",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_foiled_1",
+          "title": "Foiled 1",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Gullet Marsh · Buku & Majalah",
+          "summary": "Di dok depan kerusi lipat pondok nelayan barat Gullet Marsh.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091839",
+          "mapHint": "Gullet Marsh (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_rx_men",
+          "title": "RX-MEN",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Rak majalah kedai stesen minyak 247, utara Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102847",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_off_the_hook_247",
+          "title": "Off the Hook (247 Rack)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Rak majalah kedai stesen minyak 247, utara Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102848",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_remote_strike",
+          "title": "Remote Strike: Modern Military Memoir",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Southwind · Buku & Majalah",
+          "summary": "Meja kecil beranda luar Moorings Restaurant, Southwind.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102849",
+          "mapHint": "Southwind (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_cowboy_prayer",
+          "title": "The Cowboy's Prayer Is To Die Young",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Meja tingkat atas pejabat Brian di Brian's Boat Works & Marina.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102850",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_passion_bc",
+          "title": "PASSION B.C.",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Kaunter bar luar Tiki Touchdown belakang kondominium Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115610",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_mag_dicked_space",
+          "title": "Dicked Down in Deep Space",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Meja rotan bulat di luar belakang kedai Psychic, selatan Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115611",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_bswap_1",
+          "title": "Book Swap 1",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Watson Bay · Buku & Majalah",
+          "summary": "Rak buku halaman depan di Beaumont Ave & Longship Dr, Watson Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091814",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_bswap_2",
+          "title": "Book Swap 2",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Key Lento · Buku & Majalah",
+          "summary": "Rak buku bentuk penyu depan rumah biru di Dolphin Dr, NE Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091815",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_bswap_7",
+          "title": "Book Swap 7",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Capri · Buku & Majalah",
+          "summary": "Rak buku bentuk keranda depan Halloween House di Fortuna & Viola St, Capri.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091820",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_clo_cone_castle",
+          "title": "Cone Castle Cap",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Grassrivers · Gaya & Tatu",
+          "summary": "Tergantung pada payung luar Cone Castle, Grassrivers.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099471",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_clo_bucket_hat",
+          "title": "Bucket Hat",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Grassrivers · Gaya & Tatu",
+          "summary": "Atas sangkar dekat tong di pulau terpencil Grassrivers.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099476",
+          "mapHint": "Grassrivers (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_clo_half_resp",
+          "title": "Half Respirator",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Capri · Gaya & Tatu",
+          "summary": "Meja kerja belakang rumah berwarna-warni di Vela Rota Drive, Capri.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099478",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_clo_us_aviators",
+          "title": "US Flag Aviators",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Permit Keys · Gaya & Tatu",
+          "summary": "Atas meja dalam bar terpencil terapung di laut Permit Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099479",
+          "mapHint": "Permit Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_clo_verdant_shades",
+          "title": "Verdant Shades",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Capri · Gaya & Tatu",
+          "summary": "Rasuk atas jambatan (panjat tangga di sebelah utara Capri).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099480",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_tat_freedom_raft",
+          "title": "Tattoo: The Freedom Raft",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Permit Keys · Gaya & Tatu",
+          "summary": "Majalah atas pelantar kayu pantai utara pulau tengah Permit Keys.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099465",
+          "mapHint": "Permit Keys (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_lucia_bun",
+          "title": "Lucia Hairstyle: High Bun & MyMy Clip",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Capri · Gaya & Tatu",
+          "summary": "Kusyen ruang tingkap tingkat 3 rumah agam di Coconut Cove Ct, Capri.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099426",
+          "mapHint": "Capri (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_lucia_sunset",
+          "title": "Makeup Style: Sunset Blush",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Key Lento · Gaya & Tatu",
+          "summary": "Atas katil rumah biru tepi air di Sunset Dr, barat Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099450",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_lucia_popstar",
+          "title": "Makeup Style: Pop Star",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Abismo Key · Gaya & Tatu",
+          "summary": "Bawah kerusi pintu belakang pejabat Lifeguard Abismo Key State Park.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099453",
+          "mapHint": "Abismo Key (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_jason_cornrows",
+          "title": "Jason Hairstyle: Red Braided Cornrows",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Key Lento · Gaya & Tatu",
+          "summary": "Di bumbung hotel oktagon tepi pantai Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099434",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_jason_goatee",
+          "title": "Facial Style: Square Goatee",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Key Lento · Gaya & Tatu",
+          "summary": "Atas katil rumah bergerak di Peach Palm Dr & Egret Ln, Key Lento.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099440",
+          "mapHint": "Key Lento (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_jason_horseshoe",
+          "title": "Facial Style: Cowboy Horseshoe Mustache",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Watson Bay · Gaya & Tatu",
+          "summary": "Kerusi bilik tidur tingkat atas rumah tepi air di Kingston Rd, Watson Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099441",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch1_at_sty_jason_chops",
+          "title": "Facial Style: Mutton Chops",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Watson Bay · Gaya & Tatu",
+          "summary": "Meja koridor lepas resepsi dalam pejabat Plaza Island, Watson Bay.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099443",
+          "mapHint": "Watson Bay (auto-pinpoint MapGenie)"
         }
       ],
       "carryOver": [
@@ -2002,6 +3617,933 @@
           "trackable": true,
           "spoilerSensitive": false,
           "hasMapLinks": false
+        },
+        {
+          "id": "ch2_at_kvga12_irons",
+          "title": "Final Chapter KVGA-12 Auto Shotgun",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Ambrosia · Senjata Unik",
+          "summary": "Dinding bilik senjata bawah tangga di Irons Building Supply, Ambrosia.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099383",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch2_at_explorers_knife",
+          "title": "Explorer's Knife (Melee)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Emerald Springs · Senjata Unik",
+          "summary": "Bahagian bawah tanah Sungai Emerald melalui Selkie Hole (bawa peralatan selam).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099327",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch2_at_buntosaurus_bat",
+          "title": "Buntosaurus Bat (Melee)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Frogswater · Senjata Unik",
+          "summary": "Dalam sangkar pemukul besbol Dino Golf tepi SR-32, Frogswater.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099322",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch2_at_convict_kalinga",
+          "title": "Convict Kalinga .50 Cal Pistol",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "Gellhorn · Senjata Unik",
+          "summary": "Terowong bawah tanah melalui bangsal betul-betul di utara Leonida State Prison.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099344",
+          "mapHint": "Gellhorn (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch2_at_ejs_k17_pistol",
+          "title": "EJ's K17 Service Pistol",
+          "tabs": [
+            "loot"
+          ],
+          "category": "weapon",
+          "windowLabel": "North Kelly County · Senjata Unik",
+          "summary": "Berhampiran mayat penunggang dirt bike di North Kelly County.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099332",
+          "mapHint": "North Kelly County (auto-pinpoint MapGenie)",
+          "weaponTier": "yellow",
+          "addedAt": "2026-12-28",
+          "addedInVersion": 4
+        },
+        {
+          "id": "ch2_at_op_gas_meth",
+          "title": "Op: Gas Station Meth Front",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Emerald Springs · Operasi / Safe",
+          "summary": "Operasi keselamatan rendah di 247 Gas (CR 62) — peti besi belakang pintu Staff Only.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091984",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_op_walker_farm",
+          "title": "Op: Walker Farm",
+          "tabs": [
+            "loot"
+          ],
+          "category": "op",
+          "windowLabel": "Frogswater · Operasi / Safe",
+          "summary": "Operasi ladang keselamatan tinggi — peti besi tepi komputer pintu utama utara.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091989",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_anti_sugar",
+          "title": "Curiosity: Anti Sugar Residence",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Ambrosia · Misteri & Seni",
+          "summary": "Imbas rumah tunggal dalam kawasan pembinaan barat Ambrosia.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091640",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_spaceship_house",
+          "title": "Curiosity: Spaceship House",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Ambrosia · Misteri & Seni",
+          "summary": "Imbas kapal angkasa atas bumbung rumah di Maple Ln & Cedar St, barat Ambrosia.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091700",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_camp_moonflower",
+          "title": "Curiosity: Camp Moonflower",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas papan tanda Camp Moonflower di Emerald Springs Dr.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091647",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_deserted_home",
+          "title": "Curiosity: Deserted Home",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas rumah terbiar dilitupi daun dekat paya di SW Emerald Springs.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091670",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_selkie_hole",
+          "title": "Curiosity: Selkie Hole",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas pancaran cahaya dari dok di dalam Selkie Hole, barat Emerald Springs.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091711",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_dino_golf",
+          "title": "Curiosity: Dino Golf",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Frogswater · Misteri & Seni",
+          "summary": "Imbas papan tanda Dino Adventure Golf terbiar di selatan Frogswater.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091653",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_cur_hovercraft_crash",
+          "title": "Curiosity: Hovercraft Crash",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Sandbars · Misteri & Seni",
+          "summary": "Imbas hovercraft remuk di hujung utara pulau selatan Sandbars.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091631",
+          "mapHint": "Sandbars (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_old_goliath",
+          "title": "Landmark: Old Goliath Tree",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Ambrosia · Misteri & Seni",
+          "summary": "Imbas pokok gergasi di Magnolia Rd & Sycamore Ave, NW Ambrosia.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091633",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_big_udder",
+          "title": "Landmark: Howe Dairy Farm's Big Udder",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas silo bercorak lembu di Howe Dairy Farm tepi CR 62.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091650",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_sky_ride",
+          "title": "Landmark: Sky Ride",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas puncak permainan taman tema tepi Sungai Emerald.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091662",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_tuckers_tower",
+          "title": "Landmark: Tucker's Citrus Water Tower",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Emerald Springs · Misteri & Seni",
+          "summary": "Imbas menara air di ladang Tucker's Citrus Farms, utara Emerald Springs.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091706",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_farmer_scrumpy",
+          "title": "Landmark: Farmer Scrumpy's Apple Orchard",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Manifest Canyon · Misteri & Seni",
+          "summary": "Imbas bangsal besar di tengah bukit kebun epal.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091635",
+          "mapHint": "Manifest Canyon (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_hoffman_obs",
+          "title": "Landmark: Hoffman Observatory",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "North Kelly County · Misteri & Seni",
+          "summary": "Imbas balai cerap terbiar tepi jalan tanah barat North Kelly County.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091632",
+          "mapHint": "North Kelly County (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_gellhorn_fair",
+          "title": "Landmark: Gellhorn Fun Fair",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Port Gellhorn · Misteri & Seni",
+          "summary": "Imbas tengah roda Ferris di Gellhorn Fun Fair terbiar, selatan Port Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091630",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_lm_wild_hog_radar",
+          "title": "Landmark: Wild Hog Point Radar Base",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Wild Hog Point · Misteri & Seni",
+          "summary": "Imbas kubah menara radar dekat lapangan terbang Wild Hog Point.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091715",
+          "mapHint": "Wild Hog Point (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_sc_buckskin_totem",
+          "title": "Sculpture: Buckskin Swamp Totem",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Buckskin Swamp · Misteri & Seni",
+          "summary": "Imbas tiang totem di belakang plak di pulau Buckskin Swamp.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091703",
+          "mapHint": "Buckskin Swamp (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_sc_thrillbilly_mascot",
+          "title": "Sculpture: Thrillbilly Mascot",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Frogswater · Misteri & Seni",
+          "summary": "Imbas arca orang tayar tepi litar Thrillbilly Mud Club, barat Frogswater.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091705",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_sc_monument_leonida",
+          "title": "Sculpture: Monument of Leonida",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Gellhorn · Misteri & Seni",
+          "summary": "Imbas tiang di tepi tebing hutan bahagian utara Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091675",
+          "mapHint": "Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_med_fallback_gellhorn",
+          "title": "Meditation Spot: Together Intro (Fallback)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "mystery",
+          "windowLabel": "Gellhorn · Misteri & Seni",
+          "summary": "Spot ganti untuk meditasi bersama jika terlepas dalam Chapter 1.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1097629",
+          "mapHint": "Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_peche_3",
+          "title": "Pêche 3",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Buckskin Swamp · Buku & Majalah",
+          "summary": "Rak majalah belakang kedai Cougar's Cave yang tutup di Cargo Rd.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091837",
+          "mapHint": "Buckskin Swamp (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_driveshaft_1",
+          "title": "Drive Shaft 1",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Draper Island · Buku & Majalah",
+          "summary": "Dalam kontena penghantaran kuning berkunci di Draper Island.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091833",
+          "mapHint": "Draper Island (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_trigger_happy_247",
+          "title": "Trigger Happy (247 Rack)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Emerald Springs · Buku & Majalah",
+          "summary": "Rak majalah stesen minyak 247 selatan CR 62.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102852",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_foiled_247",
+          "title": "Foiled (247 Rack)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Emerald Springs · Buku & Majalah",
+          "summary": "Rak majalah stesen minyak 247 selatan CR 62.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1102853",
+          "mapHint": "Emerald Springs (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_manly_gaze",
+          "title": "Manly Gaze",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Manifest Canyon · Buku & Majalah",
+          "summary": "Atas tong bilik belakang Farmer Scrumpy's Orchard dekat SR-73.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091838",
+          "mapHint": "Manifest Canyon (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_off_the_hook_3",
+          "title": "Off the Hook 3",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Port Gellhorn · Buku & Majalah",
+          "summary": "Almari ruang tamu rumah bergerak biru-putih di Washburn Ave.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091823",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_trigger_happy_3",
+          "title": "Trigger Happy 3",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Port Gellhorn · Buku & Majalah",
+          "summary": "Sofa dalam rumah bergerak merah-putih dekat Gellhorn Ave.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091826",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_dicked_space",
+          "title": "Dicked Down in Deep Space",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Port Gellhorn · Buku & Majalah",
+          "summary": "Almari bilik tidur rumah bergerak merah tepi sungai, Gellhorn Ave.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1101564",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_ashes_glory",
+          "title": "Ashes of Glory",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Port Gellhorn · Buku & Majalah",
+          "summary": "Meja lobi bangunan industri trak semi di timur Port Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115612",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_mag_help_me_backup",
+          "title": "Help Me Help You (Backup Copy)",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Port Gellhorn · Buku & Majalah",
+          "summary": "Meja makan dalam rumah berkunci di Port Gellhorn (salinan ke-2).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1115613",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_bswap_5",
+          "title": "Book Swap 5",
+          "tabs": [
+            "loot"
+          ],
+          "category": "book",
+          "windowLabel": "Ambrosia · Buku & Majalah",
+          "summary": "Rak buku bentuk bot di Reservoir St, Ambrosia.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1091818",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_clo_dino_cap",
+          "title": "Dino Golf Cap",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Frogswater · Gaya & Tatu",
+          "summary": "Di tanduk tengah patung triceratops terbiar di Dino Golf.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099475",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_clo_circles_shirt",
+          "title": "Circles of Hell Shirt",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "North Kelly County · Gaya & Tatu",
+          "summary": "Ganjaran cabaran Circles of Hell (sekaligus Hellspawn Comshot 12).",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099483",
+          "mapHint": "North Kelly County (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_mars_venus",
+          "title": "Tattoo: Men from Mars & Women from Venus",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Ambrosia · Gaya & Tatu",
+          "summary": "Majalah tepi kerusi laman depan Spaceship House, Cedar St.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099464",
+          "mapHint": "Ambrosia (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_teed_dino",
+          "title": "Tattoo: Tee'd Off Dino",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Frogswater · Gaya & Tatu",
+          "summary": "Meja tengah patio belakang pintu masuk Dino Golf.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099468",
+          "mapHint": "Frogswater (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_bridge_enlight",
+          "title": "Tattoo: The Bridge to Enlightenment",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Gellhorn · Gaya & Tatu",
+          "summary": "Antara dua khemah di bawah jambatan Frogswater & Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099458",
+          "mapHint": "Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_home_street",
+          "title": "Tattoo: Home Street Home",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Gellhorn · Gaya & Tatu",
+          "summary": "Depan karavan lama di kem hutan tepi Butternut Rd, Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099461",
+          "mapHint": "Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_tower_tarot",
+          "title": "Tattoo: Tower & High Priestess Tarot",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "North Kelly County · Gaya & Tatu",
+          "summary": "Atas tilam tingkat 1 balai cerap terbiar dekat Moonstone Hwy.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099455",
+          "mapHint": "North Kelly County (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_circles_skull",
+          "title": "Tattoo: Circles of Hell Skull",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Port Gellhorn · Gaya & Tatu",
+          "summary": "Bucu merah sebelah pintu sisi rumah Hellhole, Gellhorn Ave.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099454",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_tat_glide_die",
+          "title": "Tattoo: Glide or Die Hovercraft",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Sandbars · Gaya & Tatu",
+          "summary": "Pantai antara 2 kerusi dekat Hovercraft Crash di pulau selatan Sandbars.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099462",
+          "mapHint": "Sandbars (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_sty_lucia_blue_smoky",
+          "title": "Makeup Style: Blue Smoky",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Port Gellhorn · Gaya & Tatu",
+          "summary": "Bawah kerusi tepi kolam Easy Inn (I-404), NE Port Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099447",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
+        },
+        {
+          "id": "ch2_at_sty_jason_mullet",
+          "title": "Jason Hairstyle: Platinum Undercut Mullet",
+          "tabs": [
+            "loot"
+          ],
+          "category": "style",
+          "windowLabel": "Port Gellhorn · Gaya & Tatu",
+          "summary": "Bawah kerusi balkoni atas rumah petak warna tan, Port Gellhorn.",
+          "details": "Penemuan Tier 1 dari Atlas MapGenie — ditanda sebagai item Atlas opsional (tak ganggu bar progres missables utama).",
+          "confidence": "verified",
+          "confidenceLabel": "Atlas Sah",
+          "trackable": true,
+          "atlasOptional": true,
+          "spoilerSensitive": false,
+          "hasMapLinks": true,
+          "mapgenieId": "1099433",
+          "mapHint": "Port Gellhorn (auto-pinpoint MapGenie)"
         }
       ],
       "carryOver": [

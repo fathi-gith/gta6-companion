@@ -538,6 +538,13 @@ function bindEvents() {
           const activeBooks = chapter.items.filter((i) => i.category === 'book' && !skipSet.has(i.id));
           booksLabel.textContent = `${activeBooks.filter((b) => doneSet.has(b.id)).length} / ${activeBooks.length}`;
         }
+        const lootLabel = document.getElementById('loot-atlas-progress');
+        if (lootLabel) {
+          const customLootIds = (userState.customItems || []).filter((c) => c.targetTab === 'loot' && (!c.chapterId || c.chapterId === chapter.id)).map((c) => c.id);
+          const allLootIds = [...chapter.items.filter((i) => i.tabs.includes('loot')).map((i) => i.id), ...customLootIds];
+          const activeLootIds = allLootIds.filter((lid) => !skipSet.has(lid));
+          lootLabel.textContent = `${activeLootIds.filter((lid) => doneSet.has(lid)).length}/${activeLootIds.length}`;
+        }
       }
       return;
     }
@@ -575,6 +582,13 @@ function bindEvents() {
         if (booksLabel) {
           const activeBooks = chapter.items.filter((i) => i.category === 'book' && !skipSet.has(i.id));
           booksLabel.textContent = `${activeBooks.filter((b) => doneSet.has(b.id)).length} / ${activeBooks.length}`;
+        }
+        const lootLabel = document.getElementById('loot-atlas-progress');
+        if (lootLabel) {
+          const customLootIds = (userState.customItems || []).filter((c) => c.targetTab === 'loot' && (!c.chapterId || c.chapterId === chapter.id)).map((c) => c.id);
+          const allLootIds = [...chapter.items.filter((i) => i.tabs.includes('loot')).map((i) => i.id), ...customLootIds];
+          const activeLootIds = allLootIds.filter((lid) => !skipSet.has(lid));
+          lootLabel.textContent = `${activeLootIds.filter((lid) => doneSet.has(lid)).length}/${activeLootIds.length}`;
         }
       }
       return;
